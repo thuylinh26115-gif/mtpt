@@ -1,0 +1,3020 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#047857">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>MTPT Exam Master v6 (Final) — Ôn thi Môi trường & Phát triển</title>
+  <script>
+    // Apply saved or system dark mode immediately to prevent FOUC
+    try {
+      var s = JSON.parse(localStorage.getItem('mtpt_exam_master_v1') || 'null');
+      var d = s ? s.dark : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (d) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <style>
+    /* =====================================================================
+       OFFLINE-FIRST WCAG AA HIGH-CONTRAST DESIGN SYSTEM (NO EXTERNAL CDN)
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --text-muted: #64748b;
+      --brand: #047857;
+      --brand-hover: #065f46;
+      --brand-soft: #ecfdf5;
+      --brand-soft-border: #a7f3d0;
+      --brand-text: #065f46;
+      --teal: #0f766e;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --rose-text: #9f1239;
+      --blue-soft: #eff6ff;
+      --blue-text: #1e40af;
+      --purple-soft: #f3e8ff;
+      --purple-text: #6b21a8;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #e2e8f0;
+      --text-strong: #f8fafc;
+      --text-muted: #94a3b8;
+      --brand: #10b981;
+      --brand-hover: #059669;
+      --brand-soft: rgba(6, 78, 59, 0.42);
+      --brand-soft-border: #065f46;
+      --brand-text: #6ee7b7;
+      --teal: #14b8a6;
+      --amber-soft: rgba(69, 26, 3, 0.42);
+      --amber-border: rgba(146, 64, 14, 0.6);
+      --amber-text: #fcd34d;
+      --rose: #fb7185;
+      --rose-soft: rgba(76, 5, 25, 0.5);
+      --rose-border: #9f1239;
+      --rose-text: #fda4af;
+      --blue-soft: rgba(23, 37, 84, 0.45);
+      --blue-text: #93c5fd;
+      --purple-soft: rgba(88, 28, 135, 0.45);
+      --purple-text: #d8b4fe;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+    h1, h2, h3, h4, p { margin: 0; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+    /* Layout Helpers */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Spacing */
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+
+    /* Typography */
+    .text-xs { font-size: 0.75rem; line-height: 1.1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.65rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .muted { color: var(--text-muted); }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 640px) { .card { padding: 1.25rem; } }
+
+    .hero-card {
+      background: linear-gradient(135deg, #047857 0%, #0f766e 55%, #065f46 100%);
+      color: #ffffff;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .soft-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.65rem;
+    }
+
+    .amber-card {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-brand { background: var(--brand-soft); color: var(--brand-text); }
+    .badge-muted { background: var(--surface-2); color: var(--text-muted); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose-text); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber-text); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple-text); }
+
+    /* Buttons (WCAG AA Contrast) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      border-radius: 0.75rem;
+      padding: 0.65rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      transition: transform 0.12s, background-color 0.15s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+    .btn-sm { padding: 0.4rem 0.7rem; font-size: 0.75rem; border-radius: 0.55rem; }
+    .btn-primary { background: #047857; color: #fff; }
+    .btn-primary:hover { background: #065f46; }
+    .btn-teal { background: #0f766e; color: #fff; }
+    .btn-teal:hover { background: #115e59; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .dark .btn-dark { background: #047857; }
+    .btn-rose { background: #be123c; color: #fff; }
+    .btn-rose:hover { background: #9f1239; }
+    .btn-amber { background: #f59e0b; color: #0f172a; }
+    .btn-amber:hover { background: #d97706; }
+    .btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover { border-color: var(--brand); }
+    .btn-soft-brand { background: var(--brand-soft); color: var(--brand-text); border: 1px solid var(--brand-soft-border); }
+    .btn-soft-amber { background: var(--amber-soft); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .btn-soft-rose { background: var(--rose-soft); color: var(--rose-text); border: 1px solid var(--rose-border); }
+    .btn-locked { opacity: 0.45; }
+
+    /* Inputs */
+    .input {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-strong);
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+    }
+    .input:focus { border-color: var(--brand); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25); }
+    @media (pointer: coarse) {
+      .input, select, textarea { font-size: 16px !important; min-height: 44px; }
+      .btn, .nav-btn, .bnav-btn, .seg-tab, .pal-btn { min-height: 44px; }
+      .mcq-opt { min-height: 48px; }
+    }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      padding: 0.25rem;
+      border-radius: 0.75rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      gap: 0.15rem;
+    }
+    .seg-tab {
+      padding: 0.4rem 0.85rem;
+      border-radius: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .seg-tab.active {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Progress Bar */
+    .pbar-track { height: 0.5rem; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .pbar-fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
+
+    /* Grids */
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+
+    .resp-2 { grid-template-columns: 1fr; }
+    .resp-12 { grid-template-columns: 1fr; }
+    .sdg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .sm-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm-col-span-1 { grid-column: span 1 / span 1; }
+      .sdg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .sdg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .resp-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .resp-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg-span-4 { grid-column: span 4 / span 4; }
+      .lg-span-5 { grid-column: span 5 / span 5; }
+      .lg-span-6 { grid-column: span 6 / span 6; }
+      .lg-span-7 { grid-column: span 7 / span 7; }
+      .lg-span-8 { grid-column: span 8 / span 8; }
+      .lg-span-12 { grid-column: span 12 / span 12; }
+      .sdg-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+
+    /* Sidebar & Mobile Nav */
+    #desktop-sidebar {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 16rem;
+      height: 100vh; height: 100dvh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem;
+      z-index: 40;
+      overflow-y: auto;
+    }
+    @media (min-width: 1024px) {
+      #desktop-sidebar { display: flex; }
+      #mobile-header, #bottom-nav { display: none !important; }
+      #main-wrapper { margin-left: 16rem; padding-bottom: 2.5rem; }
+      .mcq-actions { bottom: 0.25rem !important; }
+      .palette-collapsed { max-height: none !important; }
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text-strong); }
+    .nav-btn.active { background: var(--brand-soft); color: var(--brand-text); font-weight: 700; }
+
+    #mobile-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: max(0.65rem, env(safe-area-inset-top)) 1rem 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #main-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+    main { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0.85rem; flex: 1; }
+    @media (min-width: 640px) { main { padding: 1.25rem; } }
+    @media (min-width: 1024px) { main { padding: 1.75rem; } }
+
+    #bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 0.35rem 0.25rem max(0.35rem, env(safe-area-inset-bottom)) 0.25rem;
+      z-index: 40;
+    }
+    .bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem 0.1rem;
+      border-radius: 0.65rem;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .bnav-btn.active { color: var(--brand); background: var(--brand-soft); font-weight: 700; }
+
+    /* 3D Flashcard */
+    .perspective-1000 { perspective: 1000px; }
+    .flashcard-container { width: 100%; height: 17.5rem; cursor: pointer; user-select: none; }
+    @media (min-width: 640px) { .flashcard-container { height: 19.5rem; } }
+    .transform-style-3d {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .backface-hidden {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .fc-front-face { background: var(--surface); border: 2px solid var(--brand-soft-border); box-shadow: var(--shadow-md); }
+    .fc-back-face { background: linear-gradient(135deg, #047857, #0f766e); color: #fff; box-shadow: var(--shadow-md); transform: rotateY(180deg); }
+
+    /* MCQ Specific */
+    .mcq-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 0.9rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      font-size: 0.875rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .mcq-opt:hover { border-color: var(--brand); }
+    .mcq-opt.selected { background: #047857; color: #fff; border-color: #047857; font-weight: 700; }
+    .mcq-opt.correct { background: var(--brand-soft); color: var(--brand-text); border-color: #047857; font-weight: 700; }
+    .mcq-opt.wrong { background: var(--rose-soft); color: var(--rose-text); border-color: #be123c; }
+
+    .mcq-actions {
+      position: sticky;
+      bottom: calc(3.8rem + env(safe-area-inset-bottom));
+      background: var(--surface);
+      z-index: 10;
+      padding: 0.5rem 0;
+      box-shadow: 0 -10px 10px -8px rgba(0, 0, 0, 0.14);
+    }
+
+    .palette-collapsed { max-height: 5.75rem; overflow: hidden; }
+    .pal-btn {
+      height: 2.3rem;
+      border-radius: 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .pal-btn.answered { background: #047857; color: #fff; }
+    .pal-btn.p-ok { background: #047857; color: #fff; }
+    .pal-btn.p-bad { background: #be123c; color: #fff; }
+    .pal-btn.flagged { box-shadow: 0 0 0 2px #fb7185; }
+    .pal-btn.current { box-shadow: 0 0 0 2px #f59e0b; }
+
+    /* Tables */
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    table.tbl th, table.tbl td { padding: 0.5rem; border: 1px solid var(--border); text-align: left; }
+    table.tbl th { background: var(--surface-2); font-weight: 700; }
+
+    /* Animations & SVG */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-anim { animation: slideUpFade 0.22s ease-out forwards; }
+    @keyframes pulseWarn { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .pulse-warn { animation: pulseWarn 0.9s ease-in-out infinite; color: #e11d48 !important; }
+    .dark .pulse-warn { color: #fb7185 !important; }
+
+    .svg-axis-label { fill: #475569; }
+    .dark .svg-axis-label { fill: #cbd5e1; }
+    .svg-axis-title-h { fill: #0f766e; }
+    .dark .svg-axis-title-h { fill: #5eead4; }
+    .svg-axis-title-e { fill: #047857; }
+    .dark .svg-axis-title-e { fill: #34d399; }
+
+    /* Modal & Toast */
+    #modal {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    #modal.open { display: flex; }
+    #toast-box {
+      position: fixed; bottom: 5rem; left: 50%; transform: translateX(-50%);
+      z-index: 55; pointer-events: none;
+    }
+    @media (min-width: 1024px) { #toast-box { bottom: 1.5rem; } }
+    #toast-msg {
+      padding: 0.6rem 1rem; border-radius: 0.75rem;
+      background: #0f172a; color: #fff; font-size: 0.85rem; font-weight: 600;
+      box-shadow: var(--shadow-lg);
+    }
+    .dark #toast-msg { background: #047857; }
+
+    /* =====================================================================
+       MOBILE LANDSCAPE OPTIMIZATION (max-height: 520px & orientation: landscape)
+       ===================================================================== */
+    @media (max-height: 520px) and (orientation: landscape) {
+      #bottom-nav, #mobile-header { display: none !important; }
+      #desktop-sidebar {
+        display: flex !important;
+        width: calc(4.2rem + env(safe-area-inset-left)) !important;
+        padding: 0.4rem 0.25rem 0.4rem max(0.25rem, env(safe-area-inset-left)) !important;
+        align-items: center;
+      }
+      #desktop-sidebar .sidebar-label,
+      #desktop-sidebar .sidebar-brand-row,
+      #desktop-sidebar .sidebar-footer-text { display: none !important; }
+      #desktop-sidebar .nav-btn { justify-content: center !important; padding: 0.45rem !important; }
+      #main-wrapper {
+        margin-left: calc(4.2rem + env(safe-area-inset-left)) !important;
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom)) !important;
+        padding-right: env(safe-area-inset-right);
+      }
+      .landscape-split {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 0.75rem !important;
+        align-items: start !important;
+      }
+      .landscape-split.hidden { display: none !important; }
+      .flashcard-container { height: calc(100dvh - 5.2rem) !important; min-height: 190px; }
+      .mcq-actions { bottom: max(0.25rem, env(safe-area-inset-bottom)) !important; }
+      .palette-collapsed { max-height: none !important; }
+    }
+
+    /* Print Styles for Cheat-sheet */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      #desktop-sidebar, #bottom-nav, #mobile-header, .no-print { display: none !important; }
+      #main-wrapper { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+      .print-break-inside-avoid { break-inside: avoid; page-break-inside: avoid; }
+      .card { border: 1px solid #94a3b8 !important; box-shadow: none !important; background: #fff !important; color: #000 !important; }
+      .card * { color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confirm Modal -->
+  <div id="modal">
+    <div class="card w-full space-y-3" style="max-width: 24rem;">
+      <h3 id="modal-title" class="font-extrabold text-base"></h3>
+      <p id="modal-msg" class="text-sm muted"></p>
+      <div class="grid grid-2 gap-2.5">
+        <button onclick="closeModal()" class="btn btn-soft">Quay lại</button>
+        <button id="modal-ok" class="btn btn-primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-box" class="hidden">
+    <div id="toast-msg" class="toast-anim"></div>
+  </div>
+
+  <!-- DESKTOP SIDEBAR & LANDSCAPE RAIL -->
+  <aside id="desktop-sidebar">
+    <div class="w-full">
+      <div class="sidebar-brand-row flex items-center gap-3" style="padding: 0.25rem 0.5rem; margin-bottom: 1.25rem;">
+        <div style="width:2.5rem;height:2.5rem;border-radius:0.75rem;background:linear-gradient(135deg,#047857,#0f766e);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">MT</div>
+        <div class="truncate">
+          <h1 class="font-extrabold text-base truncate">MTPT Master v6</h1>
+          <p class="text-xs font-semibold" style="color:var(--brand)">Thi 13:00 • 18/12</p>
+        </div>
+      </div>
+
+      <nav class="space-y-1.5">
+        <button onclick="switchSection('dashboard')" data-sec="dashboard" title="Tổng quan & Lộ trình" class="nav-btn">
+          <span class="text-lg">📊</span><span class="sidebar-label">Tổng quan & Lộ trình</span>
+        </button>
+        <button onclick="switchSection('bslsi')" data-sec="bslsi" title="Luyện BS & LSI" class="nav-btn">
+          <span class="text-lg">🧮</span><span class="sidebar-label">Luyện BS & LSI</span>
+        </button>
+        <button onclick="switchSection('sdgflash')" data-sec="sdgflash" title="17 SDGs & Flashcard" class="nav-btn">
+          <span class="text-lg">🌍</span><span class="sidebar-label">17 SDGs & Flashcard</span>
+        </button>
+        <button onclick="switchSection('mcq')" data-sec="mcq" title="Phòng thi Trắc nghiệm" class="nav-btn">
+          <span class="text-lg">📝</span><span class="sidebar-label">Phòng thi (66 câu)</span>
+        </button>
+        <button onclick="switchSection('cheatsheet')" data-sec="cheatsheet" title="Cheat-sheet 18/12" class="nav-btn">
+          <span class="text-lg">⚡</span><span class="sidebar-label">Cheat-sheet 18/12</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="w-full space-y-2" style="padding-top: 0.85rem; border-top: 1px solid var(--border);">
+      <button onclick="toggleDarkMode()" title="Đổi sáng/tối" class="nav-btn" style="background:var(--surface-2)">
+        <span class="dark-icon text-lg">🌙</span><span class="sidebar-label dark-text">Chế độ tối</span>
+      </button>
+      <button onclick="toggleFx()" title="Âm thanh / rung nhẹ" class="nav-btn" style="background:var(--surface-2)">
+        <span class="fx-icon text-lg">🔔</span><span class="sidebar-label">Âm thanh / rung nhẹ</span>
+      </button>
+      <div class="sidebar-footer-text text-xs muted" style="padding: 0 0.4rem; font-size: 11px;">
+        Phím tắt: 1-4/A-D chọn, Enter tiếp, F cắm cờ, Space lật thẻ.
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <div id="main-wrapper">
+    <!-- Top Header (Mobile Portrait) -->
+    <header id="mobile-header" class="no-print">
+      <div class="flex items-center gap-2.5">
+        <div style="width:2rem;height:2rem;border-radius:0.55rem;background:linear-gradient(135deg,#047857,#0f766e);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.75rem;">MT</div>
+        <div>
+          <div class="font-bold text-sm">MTPT Exam Master v6</div>
+          <div id="mini-countdown" class="text-xs font-semibold" style="color:var(--brand);font-size:11px;">Đang tải...</div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="toggleFx()" class="btn btn-soft btn-sm" aria-label="Âm thanh và rung"><span class="fx-icon">🔔</span></button>
+        <button onclick="toggleDarkMode()" class="btn btn-soft btn-sm" aria-label="Giao diện sáng tối"><span class="dark-icon">🌙</span></button>
+      </div>
+    </header>
+
+    <main>
+      <!-- =================================================================
+           SECTION 1: DASHBOARD (TỔNG QUAN & LỘ TRÌNH)
+           ================================================================= -->
+      <section id="sec-dashboard" class="app-section space-y-5">
+        <div class="landscape-split grid resp-12 gap-4">
+          <!-- Countdown Card -->
+          <div class="hero-card lg-span-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">⏰ Đếm ngược giờ G</span>
+              <span class="text-xs font-semibold" style="opacity:0.9;">13:00 • 18/12/2026</span>
+            </div>
+            <div class="grid grid-4 gap-2 text-center">
+              <div style="background:rgba(0,0,0,0.2);border-radius:0.75rem;padding:0.6rem;">
+                <div id="cd-days" class="text-2xl font-extrabold">00</div>
+                <div class="text-xs" style="opacity:0.85;">Ngày</div>
+              </div>
+              <div style="background:rgba(0,0,0,0.2);border-radius:0.75rem;padding:0.6rem;">
+                <div id="cd-hours" class="text-2xl font-extrabold">00</div>
+                <div class="text-xs" style="opacity:0.85;">Giờ</div>
+              </div>
+              <div style="background:rgba(0,0,0,0.2);border-radius:0.75rem;padding:0.6rem;">
+                <div id="cd-mins" class="text-2xl font-extrabold">00</div>
+                <div class="text-xs" style="opacity:0.85;">Phút</div>
+              </div>
+              <div style="background:rgba(0,0,0,0.2);border-radius:0.75rem;padding:0.6rem;">
+                <div id="cd-secs" class="text-2xl font-extrabold">00</div>
+                <div class="text-xs" style="opacity:0.85;">Giây</div>
+              </div>
+            </div>
+            <p class="text-xs" style="opacity:0.92;">
+              Sáng 18/12 thi <strong>ve3</strong> • Chiều 13h00 thi <strong>MTPT (60 câu / 60 phút)</strong>. Ưu tiên ăn trọn BS, LSI & 17 SDGs!
+            </p>
+          </div>
+
+          <!-- Score Goal Simulator -->
+          <div class="card lg-span-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-bold text-base">🎯 Mô phỏng mục tiêu điểm</h2>
+              <div id="sim-badge" class="badge badge-brand">Xếp loại: B</div>
+            </div>
+
+            <div class="grid sm-grid-2 gap-4">
+              <div>
+                <label class="text-xs font-semibold muted" style="display:block;margin-bottom:0.3rem;">Điểm quá trình (40%)</label>
+                <input id="sim-qt" type="text" value="6.2" readonly aria-readonly="true" class="input" title="Điểm quá trình cố định 6.2">
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold muted" style="margin-bottom:0.35rem;">
+                  <span>Số câu đúng cuối kỳ (60%)</span>
+                  <span id="sim-correct-label" class="font-bold" style="color:var(--brand)">46 / 60 câu</span>
+                </div>
+                <input id="sim-slider" type="range" min="0" max="60" value="46" oninput="updateScoreSim()" style="width:100%;accent-color:#047857;cursor:pointer;margin-top:0.35rem;">
+                <div class="flex justify-between text-xs muted" style="margin-top:0.25rem;">
+                  <button onclick="setSimCorrect(46)" class="text-xs font-semibold" style="text-decoration:underline;">Mốc B (46)</button>
+                  <button onclick="setSimCorrect(56)" class="text-xs font-semibold" style="text-decoration:underline;">Mốc B+ (56)</button>
+                  <button onclick="setSimCorrect(60)" class="text-xs font-semibold" style="text-decoration:underline;">Mốc A* (60)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-3 gap-2.5 text-center">
+              <div class="soft-box">
+                <div class="text-xs muted">Điểm thi (/10)</div>
+                <div id="sim-exam-score" class="text-xl font-extrabold">7.67</div>
+              </div>
+              <div class="soft-box" style="background:var(--brand-soft);border-color:var(--brand-soft-border);">
+                <div class="text-xs font-semibold" style="color:var(--brand-text);">Điểm tổng kết</div>
+                <div id="sim-final-score" class="text-xl font-extrabold" style="color:var(--brand-text);">7.08</div>
+                <div id="sim-round-note" class="text-xs muted" style="font-size:11px;">Làm tròn 1 số: 7.1</div>
+              </div>
+              <div class="soft-box">
+                <div class="text-xs muted">Trạng thái</div>
+                <div id="sim-status" class="text-sm font-bold" style="color:var(--brand);margin-top:0.35rem;">An toàn B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Hub 80/20 -->
+        <div class="card space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-base">📈 Tiến độ thuộc lòng (80/20)</h2>
+            <span id="pg-predict" class="badge badge-muted">Dự báo: chưa thi thử</span>
+          </div>
+          <div id="pg-body" class="space-y-2 text-xs"></div>
+          <div class="grid grid-2 sm-grid-3 gap-2.5">
+            <button id="pg-btn-wrong" onclick="goReview()" class="btn btn-rose">🔥 Ôn câu sai (0)</button>
+            <button id="pg-btn-due" onclick="goDueCards()" class="btn btn-amber">⏰ Thẻ đến hạn (0)</button>
+            <button id="pg-btn-sdg" onclick="goWeakSdgs()" class="btn btn-primary col-span-2 sm-col-span-1">🌍 Luyện SDGs (0/17)</button>
+          </div>
+        </div>
+
+        <!-- Action Plan & Room Checklist -->
+        <div class="landscape-split grid resp-12 gap-5">
+          <div class="card lg-span-7 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-bold text-base">📅 Action Plan (14/12 → 18/12)</h2>
+                <p class="text-xs muted">Chạm để đánh dấu hoàn thành (tự động lưu)</p>
+              </div>
+              <span id="plan-progress" class="badge badge-brand">0%</span>
+            </div>
+            <div id="action-plan-list" class="space-y-2.5"></div>
+          </div>
+
+          <div class="lg-span-5 space-y-4">
+            <div class="amber-card space-y-2">
+              <h3 class="font-bold text-sm">🔋 Chiến thuật 90 phút trưa 18/12 (11h30–13h00)</h3>
+              <div class="space-y-1.5 text-xs">
+                <div><strong>11:30–12:00:</strong> Ăn nhẹ, uống nước, xả não — <strong>tuyệt đối không dò đáp án ve3</strong>.</div>
+                <div><strong>12:00–12:20:</strong> <strong>Power Nap 20 phút</strong> (nhắm mắt reset vỏ não).</div>
+                <div><strong>12:20–12:40:</strong> Mở <button onclick="switchSection('cheatsheet')" class="font-bold" style="text-decoration:underline;">Cheat-sheet 18/12</button> đọc lướt 5 bảng sống còn.</div>
+                <div><strong>12:40–13:00:</strong> Kiểm tra máy tính cầm tay & di chuyển vào phòng thi.</div>
+              </div>
+            </div>
+
+            <div class="card space-y-2.5">
+              <h3 class="font-bold text-sm">🎒 Checklist phòng thi (Cô dặn)</h3>
+              <div id="room-checklist" class="space-y-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cross-device Sync JSON -->
+        <details class="card">
+          <summary class="font-bold text-sm muted" style="cursor:pointer;user-select:none;">🔄 Sao lưu / Đồng bộ tiến độ giữa Máy tính ↔ Điện thoại (JSON)</summary>
+          <div class="space-y-2.5" style="margin-top:0.75rem;">
+            <p class="text-xs muted">Bấm Xuất & Copy để gửi mã sang thiết bị khác, rồi dán vào ô dưới và bấm Nhập mã để giữ nguyên sổ lỗi, SRS & lịch sử thi.</p>
+            <textarea id="sync-area" class="input font-mono text-xs" style="min-height:74px;font-weight:400;" placeholder="Dán mã sao lưu JSON vào đây..."></textarea>
+            <div class="grid grid-3 gap-2">
+              <button onclick="exportProgress()" class="btn btn-primary btn-sm">📤 Xuất & Copy</button>
+              <button onclick="importProgress()" class="btn btn-teal btn-sm">📥 Nhập mã</button>
+              <button onclick="confirmResetProgress()" class="btn btn-soft-rose btn-sm">🗑️ Đặt lại</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- =================================================================
+           SECTION 2: PHÒNG LUYỆN BS & LSI + 1-STEP 10s FAST DRILL
+           ================================================================= -->
+      <section id="sec-bslsi" class="app-section hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-extrabold text-xl">🧮 Phòng luyện BS & LSI (Chương 6)</h2>
+            <p class="text-xs muted">Phân tầng đủ 5 vùng + Phản xạ gọi tên vùng 1 bước (&lt;10 giây)</p>
+          </div>
+          <div class="seg-tabs">
+            <button onclick="switchBsLsiTab('bs')" id="tab-btn-bs" class="seg-tab active">Thước đo BS</button>
+            <button onclick="switchBsLsiTab('lsi')" id="tab-btn-lsi" class="seg-tab">Bấm máy LSI</button>
+            <button onclick="switchBsLsiTab('fast')" id="tab-btn-fast" class="seg-tab">⚡ Phản xạ 10s</button>
+          </div>
+        </div>
+
+        <!-- TAB A: BS -->
+        <div id="panel-bs" class="landscape-split grid resp-12 gap-5">
+          <div class="card lg-span-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-bold">Nhập chỉ thị (Tỷ trọng = 20)</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="loadBsProject('A')" class="btn btn-soft-brand btn-sm">Dự án A</button>
+                <button onclick="loadBsProject('B')" class="btn btn-soft-brand btn-sm">Dự án B</button>
+                <button onclick="loadRandomBs()" class="btn btn-soft-amber btn-sm">🎲 Đề bẫy 5 vùng</button>
+              </div>
+            </div>
+
+            <div class="grid grid-2 gap-3">
+              <div class="space-y-2">
+                <div class="text-xs font-bold uppercase" style="color:var(--blue-text)">Phúc lợi xã hội (I_h)</div>
+                <div id="bs-ih-inputs" class="space-y-1.5"></div>
+                <div class="soft-box flex justify-between text-xs font-bold" style="background:var(--blue-soft);color:var(--blue-text);">
+                  <span>Tổng I_h:</span><span id="bs-ih-total">0.00</span>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="text-xs font-bold uppercase" style="color:var(--brand)">Phúc lợi sinh thái (I_e)</div>
+                <div id="bs-ie-inputs" class="space-y-1.5"></div>
+                <div class="soft-box flex justify-between text-xs font-bold" style="background:var(--brand-soft);color:var(--brand-text);">
+                  <span>Tổng I_e:</span><span id="bs-ie-total">0.00</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs muted">
+              * Tổng I_h = Σ(I_hi × 20), Tổng I_e = Σ(I_ei × 20). Mức bền vững chung bị khống chế bởi trục thấp hơn: <strong>min(I_h, I_e)</strong>.
+            </p>
+          </div>
+
+          <div class="card lg-span-6 flex flex-col items-center space-y-3">
+            <div class="w-full flex items-center justify-between">
+              <span class="text-sm font-bold">Biểu đồ Ma trận 5×5 BS</span>
+              <span id="bs-coord-badge" class="badge badge-muted font-mono">(0, 0)</span>
+            </div>
+            <div class="w-full" style="max-width: 330px; aspect-ratio: 1/1;">
+              <svg id="bs-svg" viewBox="0 0 320 320" class="w-full" style="height:100%;user-select:none;"></svg>
+            </div>
+            <div id="bs-result-box" class="w-full soft-box text-center">
+              <div class="text-xs uppercase font-semibold" style="opacity:0.8;">Kết luận vùng bền vững</div>
+              <div id="bs-region-name" class="text-base font-extrabold" style="margin-top:0.15rem;">—</div>
+              <div id="bs-region-rule" class="text-xs" style="margin-top:0.15rem;">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: LSI -->
+        <div id="panel-lsi" class="hidden landscape-split grid resp-12 gap-5">
+          <div class="card lg-span-7 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-sm">Đề bài LSI (Nath & Talay, 1998)</h3>
+              <div class="flex gap-2">
+                <button onclick="toggleLsiHint()" id="btn-lsi-hint" class="btn btn-soft-amber btn-sm">👁️ Hiện gợi ý trọng số</button>
+                <button onclick="generateLsiProblem()" class="btn btn-primary btn-sm">🎲 Đề mới (đủ 5 mức)</button>
+              </div>
+            </div>
+
+            <div class="soft-box flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <span>⏱️ Tốc độ bài này: <span id="lsi-timer" class="font-mono" style="color:var(--brand)">0s</span> <span class="muted font-medium">(mục tiêu &lt;45s)</span></span>
+              <span style="color:var(--amber-text)">🔥 Chuỗi đúng không gợi ý: <span id="lsi-streak" class="font-mono">0</span></span>
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Chỉ thị đơn (I_i)</th>
+                    <th class="text-center">Giá trị I_i</th>
+                    <th class="text-center">Trọng số C_i</th>
+                  </tr>
+                </thead>
+                <tbody id="lsi-table-body"></tbody>
+              </table>
+            </div>
+            <p class="text-xs muted">
+              ⚠️ Đề thi thật <strong>không cho sẵn trọng số C_i</strong> (tổng = 12). Hãy tự nhớ <strong>2 – 2 – 4 – 3 – 1</strong> rồi bấm máy!
+            </p>
+          </div>
+
+          <div class="card lg-span-5 space-y-3">
+            <h3 class="font-bold text-sm">Nhập kết quả bấm máy của bạn</h3>
+            <div>
+              <label class="text-xs font-semibold muted" style="display:block;margin-bottom:0.3rem;">Giá trị LSI (sai số cho phép ±0.01)</label>
+              <input id="lsi-user-val" type="text" inputmode="decimal" autocomplete="off" onkeydown="if(event.key==='Enter')checkLsiAnswer()" placeholder="VD: 0.725" class="input">
+            </div>
+            <div>
+              <label class="text-xs font-semibold muted" style="display:block;margin-bottom:0.35rem;">Chọn tên mức độ bền vững</label>
+              <div id="lsi-level-btns" class="space-y-1.5"></div>
+            </div>
+            <button onclick="checkLsiAnswer()" class="btn btn-primary w-full">✅ Kiểm tra kết quả</button>
+            <div id="lsi-feedback" class="hidden soft-box text-xs space-y-1.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB C: 1-STEP 10s FAST DRILL (BS + LSI REGION & WEIGHT REFLEX) -->
+        <div id="panel-fast" class="hidden space-y-4">
+          <div class="card space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-base">⚡ Phản xạ nhanh 1 bước (Mục tiêu &lt;10 giây/câu)</h3>
+                <p class="text-xs muted">Ép thuộc tên 5 vùng BS, 5 mức LSI & 5 trọng số 2-2-4-3-1 — chống mất điểm oan khi đã bấm đúng số</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-brand font-mono">⏱️ <span id="fast-timer">0.0s</span></span>
+                <span class="badge badge-amber font-mono">🔥 Chuỗi: <span id="fast-streak">0</span></span>
+              </div>
+            </div>
+
+            <div class="soft-box space-y-3" style="padding:1rem;">
+              <div class="flex items-center justify-between">
+                <span id="fast-type-badge" class="badge badge-brand">BS 1 bước</span>
+                <span class="text-xs muted">Chạm đáp án đúng nhanh nhất có thể</span>
+              </div>
+              <div id="fast-q" class="font-extrabold text-base sm:text-lg"></div>
+              <div id="fast-opts" class="grid sm-grid-2 gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECTION 3: 17 SDGs & FLASHCARDS 80/20 (32 CARDS)
+           ================================================================= -->
+      <section id="sec-sdgflash" class="app-section hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-extrabold text-xl">🌍 17 SDGs & Flashcards 80/20</h2>
+            <p class="text-xs muted">Luyện 17 mục tiêu 2 chiều & 32 thẻ SRS nước rút 4 ngày</p>
+          </div>
+          <div class="seg-tabs">
+            <button onclick="switchSdgFlashTab('sdg')" id="tab-btn-sdg" class="seg-tab active">17 SDGs</button>
+            <button onclick="switchSdgFlashTab('flash')" id="tab-btn-flash" class="seg-tab">Flashcards (32)</button>
+          </div>
+        </div>
+
+        <!-- TAB A: 17 SDGs -->
+        <div id="panel-sdg" class="space-y-4">
+          <div class="card flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-1">
+              <div class="text-xs font-medium">💡 Cô dặn: <strong>Chỉ học tên mục tiêu</strong>, không cần nhớ số liệu dẫn chứng.</div>
+              <div id="sdg-mastery-badge" class="text-xs font-bold" style="color:var(--brand)">Đã chắc: 0 / 17 SDGs</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="toggleSdgHideNames()" id="btn-sdg-hide" class="btn btn-soft btn-sm">🙈 Ẩn tên để tự nhẩm</button>
+              <button onclick="startSdgQuickQuiz(true)" class="btn btn-primary btn-sm">⚡ Luyện 2 chiều</button>
+            </div>
+          </div>
+
+          <div id="sdg-quiz-box" class="hidden card space-y-3" style="background:var(--brand-soft);border-color:var(--brand-soft-border);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-extrabold uppercase" style="color:var(--brand-text);">⚡ Thử thách 17 SDGs</span>
+                <span id="sdg-quiz-meta" class="text-xs font-bold"></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setSdgQuizMode('mix')" data-sdgm="mix" class="sdg-mode-btn btn btn-sm">2 chiều</button>
+                <button onclick="setSdgQuizMode('n2v')" data-sdgm="n2v" class="sdg-mode-btn btn btn-sm">Số→Tên</button>
+                <button onclick="setSdgQuizMode('v2n')" data-sdgm="v2n" class="sdg-mode-btn btn btn-sm">Tên→Số</button>
+                <button onclick="document.getElementById('sdg-quiz-box').classList.add('hidden')" class="btn btn-soft btn-sm">✕</button>
+              </div>
+            </div>
+            <div id="sdg-quiz-q" class="font-extrabold text-base"></div>
+            <div id="sdg-quiz-opts" class="grid sm-grid-2 gap-2"></div>
+          </div>
+
+          <div id="sdg-grid" class="grid sdg-grid gap-2.5"></div>
+        </div>
+
+        <!-- TAB B: FLASHCARDS -->
+        <div id="panel-flash" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="flash-filters" class="flex flex-wrap gap-1.5"></div>
+            <div id="flash-stats" class="text-xs font-bold" style="color:var(--brand)">Đã thuộc: 0 / 32</div>
+          </div>
+
+          <div class="landscape-split grid resp-12 gap-4 items-center">
+            <div class="lg-span-8">
+              <div onclick="if(Date.now()-fcSwiped>400)flipFlashcard()" class="flashcard-container perspective-1000">
+                <div id="flashcard-inner" class="transform-style-3d">
+                  <div class="backface-hidden fc-front-face">
+                    <div class="flex justify-between items-center">
+                      <span id="fc-tag" class="badge badge-brand">Chương</span>
+                      <span id="fc-counter" class="text-xs font-mono muted">1 / 32</span>
+                    </div>
+                    <div id="fc-front" class="flex-1 flex items-center justify-center text-center font-bold text-lg" style="overflow-y:auto;padding:0.5rem 0;"></div>
+                    <div class="text-center text-xs muted">Tự nhẩm đáp án rồi chạm hoặc nhấn Space để lật</div>
+                  </div>
+                  <div class="backface-hidden fc-back-face">
+                    <div class="flex justify-between items-center">
+                      <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Đáp án & Từ khóa bẫy</span>
+                      <span id="fc-status-badge" class="text-xs font-semibold"></span>
+                    </div>
+                    <div id="fc-back" class="flex-1 flex items-center justify-center text-center font-medium text-sm" style="overflow-y:auto;padding:0.5rem 0;"></div>
+                    <div id="fc-trap" class="text-xs text-center" style="background:rgba(0,0,0,0.22);padding:0.55rem;border-radius:0.65rem;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg-span-4 space-y-2.5">
+              <button id="btn-fc-flip" onclick="flipFlashcard()" class="btn btn-dark w-full">👁️ Lật thẻ kiểm tra đáp án</button>
+              <div class="grid grid-2 gap-2.5">
+                <button id="btn-fc-again" onclick="markFlashcard(false)" class="btn btn-soft-amber">🔄 Cần ôn lại</button>
+                <button id="btn-fc-good" onclick="markFlashcard(true)" class="btn btn-primary">✅ Đã thuộc</button>
+              </div>
+              <div id="fc-srs-hint" class="text-center text-xs muted">Lật thẻ trước khi chấm (SRS 4 ngày: 10p → 3g → 12g → 24g)</div>
+              <div class="grid grid-2 gap-2.5">
+                <button onclick="prevFlashcard()" class="btn btn-soft">← Thẻ trước</button>
+                <button onclick="nextFlashcard()" class="btn btn-soft">Thẻ tiếp →</button>
+              </div>
+              <button onclick="shuffleFlashcards()" class="btn btn-soft w-full btn-sm">🔀 Xáo trộn thẻ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECTION 4: PHÒNG THI TRẮC NGHIỆM (66 CÂU CỨNG CHUẨN SLIDE)
+           ================================================================= -->
+      <section id="sec-mcq" class="app-section hidden space-y-4">
+        <div id="mcq-setup" class="space-y-4">
+          <div>
+            <h2 class="font-extrabold text-xl">📝 Phòng thi Trắc nghiệm (66 câu chuẩn slide)</h2>
+            <p class="text-xs muted">Ngân hàng 66 câu bám sát slide Ch.1–7, Online 1–2 & bộ sinh phân tầng BS/LSI đủ 5 vùng</p>
+          </div>
+
+          <div class="landscape-split grid resp-2 gap-4">
+            <div class="card space-y-3">
+              <div class="flex items-center gap-2.5">
+                <span style="font-size:1.4rem;">🎯</span>
+                <div>
+                  <h3 class="font-bold text-base">Luyện tập theo chương</h3>
+                  <p class="text-xs muted">Chọn đáp án biết ngay đúng/sai & giải thích bẫy</p>
+                </div>
+              </div>
+              <select id="mcq-chapter-select" class="input" onchange="renderSetupExtras()">
+                <option value="ALL">Tất cả các chương (66 câu cứng)</option>
+                <option value="Ch.1-3">Chương 1 – 3 & Lỗi sai Online 1 (15 câu)</option>
+                <option value="Ch.4">Chương 4: Ô nhiễm môi trường (13 câu)</option>
+                <option value="Ch.5">Chương 5: Biến đổi khí hậu (15 câu)</option>
+                <option value="Ch.6">Chương 6: PTBV, 17 SDGs, BS & LSI (12 câu)</option>
+                <option value="Ch.7">Chương 7: Quản lý môi trường (11 câu)</option>
+                <option value="DYN-CALC">🎲 Bài tính phân tầng 5 vùng: LSI + BS (12 câu)</option>
+                <option value="DYN-SDG">🎲 17 SDGs ngẫu nhiên 2 chiều (số ↔ tên)</option>
+              </select>
+              <button onclick="startMcq('practice')" class="btn btn-primary w-full">Bắt đầu luyện tập</button>
+            </div>
+
+            <div class="card space-y-3">
+              <div class="flex items-center gap-2.5">
+                <span style="font-size:1.4rem;">⏱️</span>
+                <div>
+                  <h3 class="font-bold text-base">Thi thử bấm giờ (1 phút / câu)</h3>
+                  <p class="text-xs muted">Áp lực 60s/câu, quy đổi điểm tổng kết với QT 6.2</p>
+                </div>
+              </div>
+              <div class="grid grid-2 gap-2">
+                <button onclick="startMcq('exam', 60, null, 'full60')" class="btn btn-primary col-span-2">🎯 Đề FULL 60 câu chuẩn (60 phút)</button>
+                <button onclick="startMcq('exam', 60, null, 'mix60')" class="btn btn-teal col-span-2">🧮 Đề 60 câu trộn tính BS/LSI/SDG (60p)</button>
+                <button onclick="startMcq('exam', 20)" class="btn btn-soft">Đề nhanh 20 câu (20p)</button>
+                <button onclick="startMcq('exam', 35)" class="btn btn-dark">Đề tổng 35 câu (35p)</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-resume" onclick="resumeMcq()" class="hidden btn btn-amber w-full">▶️ Tiếp tục bài đang làm dở</button>
+          <button id="btn-review-wrong" onclick="startMcq('review')" class="btn btn-rose w-full">🔥 Chỉ ôn lại câu làm sai (0)</button>
+
+          <div class="card space-y-2.5">
+            <h3 class="font-bold text-sm">📈 Lịch sử thi thử gần đây</h3>
+            <div id="exam-history-list" class="text-xs muted">Chưa có lịch sử thi thử.</div>
+          </div>
+        </div>
+
+        <!-- Active Quiz -->
+        <div id="mcq-active" class="hidden space-y-3">
+          <div class="card flex flex-wrap items-center justify-between gap-2" style="padding:0.7rem 0.9rem;">
+            <div class="flex items-center gap-2">
+              <button onclick="exitMcq()" class="btn btn-soft btn-sm">← Thoát</button>
+              <span id="mcq-mode-badge" class="badge badge-brand">Luyện tập</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span id="mcq-timer" class="hidden font-mono font-extrabold text-sm" style="color:var(--rose)">60:00</span>
+              <span id="mcq-progress-text" class="text-xs font-bold muted">Câu 1 / 60</span>
+              <button id="btn-submit-exam" onclick="requestFinish()" class="hidden btn btn-primary btn-sm">Nộp bài</button>
+            </div>
+          </div>
+
+          <div id="mcq-pace" class="hidden card space-y-2" style="padding:0.7rem 0.9rem;">
+            <div>
+              <div class="flex justify-between text-xs font-bold" style="margin-bottom:0.25rem;">
+                <span id="pace-q">Câu này: 0s / 60s</span>
+                <span id="pace-total">—</span>
+              </div>
+              <div class="pbar-track"><div id="pace-bar" class="pbar-fill" style="width:0%;background:#10b981;"></div></div>
+            </div>
+            <div class="grid grid-2 gap-2">
+              <button id="btn-jump-unanswered" onclick="jumpNextUnanswered()" class="btn btn-soft btn-sm">⏭️ Chưa làm (0)</button>
+              <button id="btn-jump-flagged" onclick="jumpNextFlagged()" class="btn btn-soft-amber btn-sm">🚩 Cắm cờ (0)</button>
+            </div>
+          </div>
+
+          <div class="landscape-split grid resp-12 gap-4">
+            <div class="card lg-span-8 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span id="mcq-q-chap" class="text-xs font-extrabold uppercase" style="color:var(--brand)"></span>
+                  <span id="mcq-review-badge" class="hidden badge badge-rose"></span>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button id="btn-autonext" onclick="toggleAutoNext()" class="hidden btn btn-soft btn-sm"></button>
+                  <button id="btn-flag" onclick="toggleFlag()" class="hidden btn btn-soft btn-sm"></button>
+                </div>
+              </div>
+              <div id="mcq-q-text" class="font-bold text-base"></div>
+              <div id="mcq-options" class="space-y-2"></div>
+              <div id="mcq-explain" class="hidden soft-box text-xs" style="background:var(--brand-soft);border-color:var(--brand-soft-border);color:var(--brand-text);"></div>
+              <div class="mcq-actions flex justify-between gap-2">
+                <button onclick="navMcq(-1)" class="btn btn-soft">← Trước</button>
+                <button onclick="navMcq(1)" id="btn-mcq-next" class="btn btn-primary">Tiếp theo →</button>
+              </div>
+            </div>
+
+            <div class="card lg-span-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase muted">Bảng câu hỏi (Nhảy nhanh)</span>
+                <button id="btn-toggle-palette" onclick="togglePalette()" class="hidden text-xs font-bold" style="color:var(--brand);text-decoration:underline;">Mở rộng</button>
+              </div>
+              <div id="mcq-palette" class="grid grid-6 gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="mcq-result" class="hidden space-y-4">
+          <div class="card text-center space-y-3">
+            <div style="font-size:2rem;">🏆</div>
+            <h3 class="font-extrabold text-xl">Kết quả bài làm</h3>
+            <div class="grid grid-3 gap-2.5" style="max-width:32rem;margin:0 auto;">
+              <div class="soft-box">
+                <div class="text-xs muted">Số câu đúng</div>
+                <div id="res-correct" class="text-xl font-extrabold" style="color:var(--brand)">0/0</div>
+              </div>
+              <div class="soft-box">
+                <div class="text-xs muted">Điểm thi (/10)</div>
+                <div id="res-score10" class="text-xl font-extrabold">0.00</div>
+              </div>
+              <div class="soft-box" style="background:var(--brand-soft);border-color:var(--brand-soft-border);">
+                <div class="text-xs" style="color:var(--brand-text)">Tổng kết (QT 6.2)</div>
+                <div id="res-final" class="text-xl font-extrabold" style="color:var(--brand-text)">0.00</div>
+              </div>
+            </div>
+            <div id="res-extra" class="text-xs text-left space-y-1.5" style="max-width:32rem;margin:0 auto;"></div>
+            <div class="flex flex-wrap justify-center gap-2.5">
+              <button id="btn-retry-wrong" onclick="retryWrong()" class="hidden btn btn-rose">🔥 Ôn lại câu sai vừa gặp</button>
+              <button onclick="exitMcq()" class="btn btn-primary">Quay lại phòng thi</button>
+            </div>
+          </div>
+          <div id="res-wrong-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECTION 5: CHEAT-SHEET TRƯA 18/12
+           ================================================================= -->
+      <section id="sec-cheatsheet" class="app-section hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+          <div>
+            <h2 class="font-extrabold text-xl">⚡ Cheat-sheet Trưa 18/12 (Đọc trong 20 phút)</h2>
+            <p class="text-xs muted">5 bảng sống còn cô đọng 1 trang để nạp trí nhớ ngắn hạn</p>
+          </div>
+          <button onclick="window.print()" class="btn btn-primary">🖨️ In / Lưu PDF</button>
+        </div>
+
+        <div class="grid resp-2 gap-4">
+          <div class="card print-break-inside-avoid space-y-2">
+            <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">1. Trọng số LSI (2–2–4–3–1) & 5 Vùng BS / LSI</h3>
+            <p class="text-xs"><strong>LSI = Σ(I_i × C_i) / 12</strong>: C1=2 (VTN không phạm pháp), C2=2 (Sơ sinh không tử vong), <strong>C3=4 (Nước sạch)</strong>, C4=3 (Ngày không ONKK), C5=1 (Đất không ô nhiễm).</p>
+            <table class="tbl">
+              <thead><tr><th>Mức</th><th>Vùng BS (0–100, lấy trục thấp hơn)</th><th>Mức LSI (0–1.0)</th></tr></thead>
+              <tbody>
+                <tr><td class="text-center font-bold">1</td><td>0–20: Không bền vững</td><td>&lt;0.20: Không bền vững</td></tr>
+                <tr><td class="text-center font-bold">2</td><td>20–40: Không bền vững tiềm tàng</td><td>0.20–&lt;0.40: Kém bền vững</td></tr>
+                <tr><td class="text-center font-bold">3</td><td>40–60: Bền vững trung bình</td><td>0.40–&lt;0.60: Trung bình</td></tr>
+                <tr><td class="text-center font-bold">4</td><td>60–80: Bền vững tiềm năng</td><td>0.60–&lt;0.80: Khá bền vững</td></tr>
+                <tr><td class="text-center font-bold">5</td><td>80–100: Bền vững</td><td>0.80–1.0: Bền vững</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card print-break-inside-avoid space-y-2">
+            <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">2. Bẫy Chương 4 (Ô nhiễm) & Chương 5 (BĐKH)</h3>
+            <ul class="text-xs space-y-1.5" style="padding-left:1.1rem;margin:0;">
+              <li><strong>VN_WQI:</strong> Tối thiểu <strong>03 nhóm</strong>, bắt buộc <strong>nhóm IV</strong> (tối thiểu <strong>03 thông số</strong>). <strong>AQI:</strong> theo dõi không khí.</li>
+              <li><strong>BOD:</strong> Oxy VSV phân hủy chất hữu cơ dễ phân hủy sinh học. <strong>RO</strong> = công nghệ tiên tiến. <strong>Eutrophication:</strong> nước thừa nitrate & phosphate.</li>
+              <li><strong>5R:</strong> Refuse, Reduce, Reuse, Recycle, <strong>Rot</strong>. <strong>CTNH:</strong> Điện thoại hỏng, pin, hóa chất.</li>
+              <li><strong>Nhựa sinh học:</strong> <strong>PBS</strong> (phân hủy sinh học) vs <strong>Bio-PE</strong> (từ sinh khối nhưng <em>không</em> phân hủy sinh học).</li>
+              <li><strong>Ozon bình lưu (90%):</strong> Hấp thụ tia <strong>UV-B</strong>. <strong>N2O:</strong> vi khuẩn phân hủy nitrat trong đất/đại dương.</li>
+              <li><strong>BĐKH:</strong> <em>Nguyên nhân</em> (phá rừng, cháy rừng tự nhiên) ≠ <em>Biểu hiện</em> (đại dương ấm lên) ≠ <em>Tác động</em> (giảm ĐDSH, xâm nhập mặn, sa mạc hóa).</li>
+              <li><strong>Giảm thiểu</strong> (trồng rừng, năng lượng sạch, trung hòa carbon, NET ZERO mua tối đa 10% tín chỉ) ≠ <strong>Thích ứng</strong> (dạy bơi, không xây trong 3m đỉnh triều, giống cây phù hợp). <em>AI phân luồng GT</em> = Cả hai.</li>
+            </ul>
+          </div>
+
+          <div class="card print-break-inside-avoid space-y-2">
+            <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">3. 4 Nhóm công cụ Quản lý Môi trường (Chương 7)</h3>
+            <table class="tbl">
+              <tbody>
+                <tr><td class="font-bold" style="width:34%;">Luật pháp - Chính sách</td><td>Điều chỉnh vĩ mô (Luật quốc tế, quốc gia, văn bản dưới luật, chính sách, xử phạt).</td></tr>
+                <tr><td class="font-bold">Kinh tế</td><td>Thuế, phí MT, ký quỹ, giấy phép xả thải — tác động trực tiếp vào thu nhập/chi phí, <strong>hiệu quả cao nhất trong kinh tế thị trường</strong>.</td></tr>
+                <tr><td class="font-bold">Kỹ thuật quản lý</td><td>Công cụ hỗ trợ: ĐTM, quan trắc, giám sát, kiểm toán MT, GIS, xử lý chất thải.</td></tr>
+                <tr><td class="font-bold">Giáo dục - Truyền thông</td><td>Nâng cao nhận thức, đào tạo, truyền thông cộng đồng về BVMT.</td></tr>
+              </tbody>
+            </table>
+            <p class="text-xs muted">Đỉnh <strong>Thang QLMT</strong> = <em>Hệ sinh thái công nghiệp</em>. 3 nội dung theo tính chất: <em>Chất lượng, Kỹ thuật, Kế hoạch MT</em>. CTNH & CT bệnh viện: <em>thu gom và xử lý riêng</em>.</p>
+          </div>
+
+          <div class="card print-break-inside-avoid space-y-2">
+            <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">4. Bẫy Chương 1–3 (Năng lượng, ĐDSH & Chu trình)</h3>
+            <ul class="text-xs space-y-1.5" style="padding-left:1.1rem;margin:0;">
+              <li><strong>3 Phân hệ MT:</strong> Tự nhiên + Xã hội nhân văn + <strong>Nhân tạo</strong>. <strong>Thứ tự KT:</strong> Hái lượm → Săn bắt → Nông nghiệp → Công nghiệp.</li>
+              <li><strong>Dòng năng lượng:</strong> Đi <strong>1 chiều</strong>, tỏa nhiệt; <strong>Chu trình vật chất:</strong> Tuần hoàn (Hoàn hảo: C, N; Không hoàn hảo: P, S).</li>
+              <li><strong>Phân loại năng lượng:</strong> <strong>KHÔNG CÓ</strong> "không tái tạo & vĩnh cửu". <strong>Hạt nhân</strong> = không tái tạo & có giới hạn (4 thách thức: Nhiên liệu, chất thải, rủi ro, chi phí); <strong>Sinh khối</strong> = tái tạo & có giới hạn.</li>
+              <li><strong>Bẫy NL tái tạo:</strong> <em>Thủy điện</em> = đa mục tiêu nhưng hồ chứa vẫn phát thải CO2 & CH4; <em>Địa nhiệt</em> = vị trí khai thác hạn chế; <em>Gió</em> = ồn, hại chim; <em>Mặt trời</em> = tốn diện tích; <em>Sinh khối</em> = Biogas khó lưu trữ.</li>
+              <li><strong>Sinh vật ngoại lai:</strong> Biên độ sinh thái rộng, phát tán nhanh, cạnh tranh lớn. <strong>Kim tự tháp NL:</strong> Tiết kiệm → Dùng hiệu quả → Phát triển NL tái tạo.</li>
+            </ul>
+          </div>
+
+          <div class="card print-break-inside-avoid lg-span-12 space-y-2" style="grid-column: 1 / -1;">
+            <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">5. 17 SDGs (chỉ cần nhớ tên mục tiêu)</h3>
+            <ol id="cheat-sdg" class="grid sm-grid-2 gap-1.5 text-xs" style="padding-left:1.2rem;margin:0;"></ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MOBILE PORTRAIT BOTTOM NAV -->
+  <nav id="bottom-nav" class="no-print">
+    <button onclick="switchSection('dashboard')" data-sec="dashboard" class="bnav-btn">
+      <span class="text-lg">📊</span><span>Lộ trình</span>
+    </button>
+    <button onclick="switchSection('bslsi')" data-sec="bslsi" class="bnav-btn">
+      <span class="text-lg">🧮</span><span>BS & LSI</span>
+    </button>
+    <button onclick="switchSection('sdgflash')" data-sec="sdgflash" class="bnav-btn">
+      <span class="text-lg">🌍</span><span>SDGs/Thẻ</span>
+    </button>
+    <button onclick="switchSection('mcq')" data-sec="mcq" class="bnav-btn">
+      <span class="text-lg">📝</span><span>Thi 66 câu</span>
+    </button>
+    <button onclick="switchSection('cheatsheet')" data-sec="cheatsheet" class="bnav-btn">
+      <span class="text-lg">⚡</span><span>Tóm tắt</span>
+    </button>
+  </nav>
+
+  <script>
+    /* =====================================================================
+       STATE & PERSISTENCE (localStorage — giữ nguyên key mtpt_exam_master_v1)
+       ===================================================================== */
+    const STORE_KEY = 'mtpt_exam_master_v1';
+    const SESS_KEY = 'mtpt_session_v1';
+    const FIXED_QT_SCORE = 6.2;
+    const defaultState = {
+      dark: false,
+      qtScore: 6.2,
+      planChecked: {},
+      roomChecked: {},
+      flashMastered: {},
+      examHistory: [],
+      fx: true,
+      srs: {},
+      wrongBank: {},
+      chapStat: {},
+      dynMiss: {},
+      sdgStat: {},
+      lsiStreak: 0,
+      fastStreak: 0,
+      autoNext: false
+    };
+
+    const isRecord = v => !!v && typeof v === 'object' && !Array.isArray(v);
+    function normalizeState(source) {
+      const p = isRecord(source) ? source : {};
+      const state = { ...defaultState, ...p };
+
+      // Normalize dictionaries so older or partially corrupt saves cannot break UI code.
+      for (const key of ['planChecked', 'roomChecked', 'flashMastered', 'srs', 'wrongBank', 'chapStat', 'dynMiss', 'sdgStat']) {
+        state[key] = isRecord(p[key]) ? p[key] : {};
+      }
+      state.planChecked = Object.fromEntries(Object.entries(state.planChecked).map(([k, v]) => [k, v === true]));
+      state.roomChecked = Object.fromEntries(Object.entries(state.roomChecked).map(([k, v]) => [k, v === true]));
+      state.flashMastered = Object.fromEntries(Object.entries(state.flashMastered).map(([k, v]) => [k, v === true]));
+
+      for (const [id, v] of Object.entries(state.srs)) {
+        if (!isRecord(v)) { delete state.srs[id]; continue; }
+        state.srs[id] = {
+          box: Math.max(0, Math.min(3, Number.isFinite(Number(v.box)) ? Math.floor(Number(v.box)) : 0)),
+          due: Number.isFinite(Number(v.due)) ? Math.max(0, Number(v.due)) : 0,
+          miss: Number.isFinite(Number(v.miss)) ? Math.max(0, Math.floor(Number(v.miss))) : 0
+        };
+      }
+      for (const [id, v] of Object.entries(state.wrongBank)) {
+        if (!isRecord(v)) { delete state.wrongBank[id]; continue; }
+        state.wrongBank[id] = {
+          miss: Number.isFinite(Number(v.miss)) ? Math.max(0, Math.floor(Number(v.miss))) : 0,
+          streak: Number.isFinite(Number(v.streak)) ? Math.max(0, Math.floor(Number(v.streak))) : 0
+        };
+      }
+      for (const [key, v] of Object.entries(state.chapStat)) {
+        if (!isRecord(v)) { delete state.chapStat[key]; continue; }
+        state.chapStat[key] = {
+          c: Number.isFinite(Number(v.c)) ? Math.max(0, Number(v.c)) : 0,
+          t: Number.isFinite(Number(v.t)) ? Math.max(0, Number(v.t)) : 0
+        };
+      }
+      for (const [key, v] of Object.entries(state.dynMiss)) {
+        state.dynMiss[key] = Number.isFinite(Number(v)) ? Math.max(0, Math.floor(Number(v))) : 0;
+      }
+      for (const [key, v] of Object.entries(state.sdgStat)) {
+        if (!isRecord(v)) { delete state.sdgStat[key]; continue; }
+        state.sdgStat[key] = {
+          ok: Number.isFinite(Number(v.ok)) ? Math.max(0, Math.floor(Number(v.ok))) : 0,
+          miss: Number.isFinite(Number(v.miss)) ? Math.max(0, Math.floor(Number(v.miss))) : 0
+        };
+      }
+
+      state.examHistory = Array.isArray(p.examHistory)
+        ? p.examHistory.filter(h => isRecord(h) && Number.isFinite(Number(h.correct)) &&
+            Number.isFinite(Number(h.total)) && Number(h.total) > 0)
+            .slice(0, 8)
+            .map(h => ({
+              date: String(h.date || '').replace(/[<>&]/g, '').slice(0, 40),
+              correct: Math.max(0, Number(h.correct)),
+              total: Math.max(1, Number(h.total)),
+              score10: Number.isFinite(Number(h.score10)) ? Number(h.score10).toFixed(2) : '—',
+              final: Number.isFinite(Number(h.final)) ? Number(h.final).toFixed(2) : '—'
+            }))
+        : [];
+      state.dark = typeof p.dark === 'boolean' ? p.dark : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      state.fx = typeof p.fx === 'boolean' ? p.fx : true;
+      state.autoNext = p.autoNext === true;
+      state.lsiStreak = Number.isFinite(Number(p.lsiStreak)) ? Math.max(0, Math.floor(Number(p.lsiStreak))) : 0;
+      state.fastStreak = Number.isFinite(Number(p.fastStreak)) ? Math.max(0, Math.floor(Number(p.fastStreak))) : 0;
+
+      // Coursework is fixed by the user's exam setup; old saved/imported values cannot override it.
+      state.qtScore = FIXED_QT_SCORE;
+      return state;
+    }
+
+    let appState = loadState();
+    function loadState() {
+      let systemDark = false;
+      try {
+        systemDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return normalizeState({ ...defaultState, dark: systemDark });
+        return normalizeState(JSON.parse(raw));
+      } catch (e) {
+        return normalizeState({ ...defaultState, dark: systemDark });
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(appState)); return true; }
+      catch (e) {
+        warnStorageFailure('tiến độ');
+        return false;
+      }
+    }
+
+    // Strict decimal parser: supports Vietnamese comma, rejects trailing junk like "0.5a"
+    function strictNum(v) {
+      const s = String(v == null ? '' : v).trim().replace(',', '.');
+      if (!s || !/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+      return Number(s);
+    }
+    const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const shuf = a => {
+      const out = [...a];
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    };
+
+    let _ac = null;
+    function fx(kind) {
+      if (!appState.fx) return;
+      try {
+        if (navigator.vibrate) {
+          if (kind === 'ok') navigator.vibrate(15);
+          else if (kind === 'warn') navigator.vibrate([25, 35, 25]);
+          else navigator.vibrate([35, 40, 35]);
+        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          _ac = _ac || new AC();
+          if (_ac.state === 'suspended') _ac.resume();
+          const o = _ac.createOscillator(), g = _ac.createGain();
+          o.type = 'sine';
+          o.frequency.value = kind === 'ok' ? 880 : kind === 'warn' ? 520 : 220;
+          g.gain.value = 0.04;
+          o.connect(g); g.connect(_ac.destination);
+          o.start();
+          o.stop(_ac.currentTime + (kind === 'ok' ? 0.08 : kind === 'warn' ? 0.12 : 0.16));
+        }
+      } catch (e) {}
+    }
+
+    function applyFx() { document.querySelectorAll('.fx-icon').forEach(el => el.textContent = appState.fx ? '🔔' : '🔕'); }
+    function toggleFx() { appState.fx = !appState.fx; saveState(); applyFx(); showToast(appState.fx ? 'Bật âm thanh / rung nhẹ' : 'Tắt âm thanh / rung'); fx('ok'); }
+
+    function askConfirm(title, msg, okLabel, onOk) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-msg').textContent = msg;
+      const ok = document.getElementById('modal-ok');
+      ok.textContent = okLabel;
+      ok.onclick = () => { closeModal(); onOk(); };
+      document.getElementById('modal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+    function todayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+    function warnStorageFailure(scope) {
+      if (!window._saveWarn || Date.now() - window._saveWarn > 20000) {
+        window._saveWarn = Date.now();
+        try { showToast(`⚠️ Không lưu được ${scope}. Hãy xuất mã sao lưu và kiểm tra bộ nhớ trình duyệt.`); } catch (_) {}
+      }
+    }
+
+    /* =====================================================================
+       CROSS-DEVICE SYNC (PC <-> PHONE)
+       ===================================================================== */
+    function exportProgress() {
+      const box = document.getElementById('sync-area');
+      const data = JSON.stringify(appState);
+      box.value = data;
+      box.select();
+      try {
+        document.execCommand('copy');
+        showToast('✅ Đã xuất & sao chép mã tiến độ!');
+      } catch (e) {
+        showToast('Đã xuất mã — hãy copy trong ô bên trên');
+      }
+    }
+
+    function importProgress() {
+      const raw = document.getElementById('sync-area').value.trim();
+      if (!raw) { showToast('Hãy dán mã JSON vào ô trước!'); return; }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!isRecord(parsed)) throw new Error('bad');
+        appState = normalizeState(parsed);
+        saveState();
+        applyDarkMode(); applyFx();
+        document.getElementById('sim-qt').value = appState.qtScore;
+        updateScoreSim(); renderChecklists(); renderProgress(); renderSdgs();
+        renderExamHistory(); renderSetupExtras();
+        if (document.getElementById('lsi-streak')) document.getElementById('lsi-streak').textContent = appState.lsiStreak || 0;
+        if (document.getElementById('fast-streak')) document.getElementById('fast-streak').textContent = appState.fastStreak || 0;
+        setFlashFilter(flashFilter);
+        showToast('✅ Đã khôi phục tiến độ thành công!');
+      } catch (e) {
+        showToast('❌ Mã JSON không hợp lệ!');
+      }
+    }
+
+    function confirmResetProgress() {
+      askConfirm('Đặt lại toàn bộ tiến độ?', 'Xóa sổ câu sai, lịch sử thi, SRS và checklist (giữ nguyên điểm QT 6.2).', 'Xóa tiến độ', () => {
+        const keepDark = appState.dark, keepFx = appState.fx;
+        appState = { ...defaultState, dark: keepDark, fx: keepFx };
+        clearSession();
+        saveState();
+        document.getElementById('sim-qt').value = appState.qtScore;
+        updateScoreSim(); renderChecklists(); renderProgress(); renderSdgs();
+        renderExamHistory(); renderSetupExtras();
+        setFlashFilter('DUE');
+        showToast('Đã đặt lại tiến độ sạch sẽ!');
+      });
+    }
+
+    /* =====================================================================
+       DARK MODE & NAVIGATION
+       ===================================================================== */
+    function applyDarkMode() {
+      document.documentElement.classList.toggle('dark', appState.dark);
+      document.querySelectorAll('.dark-icon').forEach(el => el.textContent = appState.dark ? '☀️' : '🌙');
+      document.querySelectorAll('.dark-text').forEach(el => el.textContent = appState.dark ? 'Chế độ sáng' : 'Chế độ tối');
+    }
+    function toggleDarkMode() { appState.dark = !appState.dark; saveState(); applyDarkMode(); }
+
+    let currentSection = 'dashboard';
+    function switchSection(sec) {
+      currentSection = sec;
+      document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('sec-' + sec).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn[data-sec], .bnav-btn[data-sec]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sec === sec);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (sec === 'dashboard') renderProgress();
+      if (sec === 'bslsi') {
+        if (!document.getElementById('panel-lsi').classList.contains('hidden')) startLsiClock();
+        else stopLsiClock();
+        if (!document.getElementById('panel-fast').classList.contains('hidden')) {
+          if (!fastCurrent) nextFastDrill(); else startFastClock();
+        } else stopFastClock();
+      } else {
+        stopLsiClock();
+        stopFastClock();
+      }
+    }
+
+    /* =====================================================================
+       SECTION 1: DASHBOARD
+       ===================================================================== */
+    function updateCountdown() {
+      const target = new Date('2026-12-18T13:00:00+07:00').getTime();
+      let diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000); diff %= 86400000;
+      const h = Math.floor(diff / 3600000); diff %= 3600000;
+      const m = Math.floor(diff / 60000); diff %= 60000;
+      const s = Math.floor(diff / 1000);
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+      document.getElementById('mini-countdown').textContent = `Còn ${d} ngày ${h}g ${m}p tới giờ thi`;
+    }
+
+    function setSimCorrect(val) { document.getElementById('sim-slider').value = val; updateScoreSim(); }
+    function updateScoreSim() {
+      const qt = FIXED_QT_SCORE;
+      appState.qtScore = FIXED_QT_SCORE;
+      document.getElementById('sim-qt').value = FIXED_QT_SCORE.toFixed(1);
+
+      const correct = parseInt(document.getElementById('sim-slider').value, 10);
+      const exam10 = (correct / 60) * 10;
+      const finalScore = qt * 0.4 + exam10 * 0.6;
+      const rounded1 = Math.round(finalScore * 10) / 10;
+
+      document.getElementById('sim-correct-label').textContent = `${correct} / 60 câu`;
+      document.getElementById('sim-exam-score').textContent = exam10.toFixed(2);
+      document.getElementById('sim-final-score').textContent = finalScore.toFixed(2);
+      document.getElementById('sim-round-note').textContent = `Làm tròn 1 số: ${rounded1.toFixed(1)}`;
+
+      const badge = document.getElementById('sim-badge');
+      const status = document.getElementById('sim-status');
+      if (finalScore >= 8.5) {
+        badge.textContent = 'Xếp loại: A'; badge.className = 'badge badge-purple'; status.textContent = 'Xuất sắc (A)';
+      } else if (rounded1 >= 8.5) {
+        badge.textContent = 'B+ • Chạm làm tròn A (8.5)'; badge.className = 'badge badge-purple'; status.textContent = 'Chạm làm tròn A!';
+      } else if (finalScore >= 8.0) {
+        badge.textContent = 'Xếp loại: B+'; badge.className = 'badge badge-brand'; status.textContent = 'Đạt mục tiêu B+';
+      } else if (finalScore >= 7.0) {
+        badge.textContent = 'Xếp loại: B'; badge.className = 'badge badge-brand'; status.textContent = 'An toàn điểm B';
+      } else if (finalScore >= 5.5) {
+        badge.textContent = 'Xếp loại: C / C+'; badge.className = 'badge badge-amber'; status.textContent = 'Chưa đạt B';
+      } else {
+        badge.textContent = 'Cần cố gắng thêm'; badge.className = 'badge badge-rose'; status.textContent = 'Nguy cơ thấp';
+      }
+    }
+
+    const ACTION_PLAN = [
+      { id: 'd1', on: '2026-12-14', day: 'Ngày 1 (14/12 • 3h)', title: 'Chương 6: 17 SDGs + Bấm máy BS & LSI', desc: 'Thuộc tên 17 mục tiêu, trọng số LSI (2-2-4-3-1) & tên 5 vùng BS/LSI.' },
+      { id: 'd2', on: '2026-12-15', day: 'Ngày 2 (15/12 • 3h)', title: 'Chương 4 (Ô nhiễm MT) + Chương 5 (BĐKH)', desc: 'Nắm AQI/VN_WQI, BOD, 5R, nhựa sinh học; tách Nguyên nhân–Biểu hiện–Tác động & Giảm thiểu–Thích ứng.' },
+      { id: 'd3', on: '2026-12-16', day: 'Ngày 3 (16/12 • 3h)', title: 'Chương 7 (QLMT) + Vá lỗi Chương 1, 2, 3', desc: 'Phân biệt 4 nhóm công cụ QLMT; quét bẫy Online 1 (3 phân hệ, năng lượng, chu trình).' },
+      { id: 'd4', on: '2026-12-17', day: 'Ngày 4 (17/12 • 1–1.5h)', title: 'Đề thi thử 60 câu & Chốt Cheat-sheet', desc: 'Ưu tiên 70% thời gian cho ve3. Làm 1 đề mô phỏng bấm giờ & soát câu sai.' },
+      { id: 'd5', on: '2026-12-18', day: 'Trưa 18/12 (90 phút)', title: 'Nghỉ trưa chiến thuật (11h30 – 13h00)', desc: '30p ăn nhẹ xả não → 20p Power Nap → 20p đọc Cheat-sheet → 20p vào phòng thi.' }
+    ];
+
+    const ROOM_ITEMS = [
+      { id: 'r1', text: 'Mang máy tính cầm tay (cấm tuyệt đối điện thoại)' },
+      { id: 'r2', text: 'Bút mực hoặc bút chì đều tô phiếu được' },
+      { id: 'r3', text: 'Kiểm tra cùng 1 mã đề ở đầu trang & footer tất cả các trang' },
+      { id: 'r4', text: 'Ghi đủ Họ tên, MSSV, Mã đề lên CẢ đề thi và phiếu trả lời' },
+      { id: 'r5', text: 'Hết giờ kẹp nộp lại cả đề thi và phiếu trả lời' }
+    ];
+
+    function renderChecklists() {
+      let done = 0;
+      document.getElementById('action-plan-list').innerHTML = ACTION_PLAN.map(item => {
+        const ck = !!appState.planChecked[item.id];
+        if (ck) done++;
+        const isToday = item.on === todayStr();
+        return `
+          <label class="soft-box flex items-start gap-2.5" style="cursor:pointer;${ck ? 'background:var(--brand-soft);border-color:var(--brand-soft-border);' : ''}">
+            <input type="checkbox" ${ck ? 'checked' : ''} onchange="togglePlan('${item.id}')" style="margin-top:0.2rem;accent-color:#047857;width:1rem;height:1rem;flex-shrink:0;">
+            <div class="text-xs">
+              <div class="font-bold" style="color:var(--brand)">${item.day}${isToday ? ' <span class="badge badge-amber" style="font-size:10px;padding:0.1rem 0.4rem;">HÔM NAY</span>' : ''}</div>
+              <div class="font-bold text-sm" style="${ck ? 'text-decoration:line-through;opacity:0.6;' : ''}">${item.title}</div>
+              <div class="muted">${item.desc}</div>
+            </div>
+          </label>`;
+      }).join('');
+      document.getElementById('plan-progress').textContent = Math.round((done / ACTION_PLAN.length) * 100) + '%';
+
+      document.getElementById('room-checklist').innerHTML = ROOM_ITEMS.map(item => {
+        const ck = !!appState.roomChecked[item.id];
+        return `
+          <label class="flex items-center gap-2 text-xs" style="cursor:pointer;padding:0.25rem 0;">
+            <input type="checkbox" ${ck ? 'checked' : ''} onchange="toggleRoom('${item.id}')" style="accent-color:#047857;width:1rem;height:1rem;flex-shrink:0;">
+            <span style="${ck ? 'text-decoration:line-through;opacity:0.55;' : ''}">${item.text}</span>
+          </label>`;
+      }).join('');
+    }
+    function togglePlan(id) { appState.planChecked[id] = !appState.planChecked[id]; saveState(); renderChecklists(); }
+    function toggleRoom(id) { appState.roomChecked[id] = !appState.roomChecked[id]; saveState(); renderChecklists(); }
+
+    /* =====================================================================
+       SECTION 2: BS & LSI LAB + 1-STEP 10s FAST DRILL
+       ===================================================================== */
+    function switchBsLsiTab(tab) {
+      document.getElementById('panel-bs').classList.toggle('hidden', tab !== 'bs');
+      document.getElementById('panel-lsi').classList.toggle('hidden', tab !== 'lsi');
+      document.getElementById('panel-fast').classList.toggle('hidden', tab !== 'fast');
+      document.getElementById('tab-btn-bs').classList.toggle('active', tab === 'bs');
+      document.getElementById('tab-btn-lsi').classList.toggle('active', tab === 'lsi');
+      document.getElementById('tab-btn-fast').classList.toggle('active', tab === 'fast');
+
+      if (tab === 'lsi' && currentSection === 'bslsi') startLsiClock(); else stopLsiClock();
+      if (tab === 'fast' && currentSection === 'bslsi') {
+        if (!fastCurrent) nextFastDrill(); else startFastClock();
+      } else stopFastClock();
+    }
+
+    const BS_PROJECTS = {
+      A: { ih: [0.25, 0.20, 0.198, 0.198, 0.10], ie: [0.95, 0.160, 0.98, 0.40, 0.80] },
+      B: { ih: [0.60, 0.25, 0.90, 0.99, 0.15], ie: [0.86, 0.40, 0.197, 0.35, 0.95] }
+    };
+
+    function initBsInputs() {
+      const ihWrap = document.getElementById('bs-ih-inputs');
+      const ieWrap = document.getElementById('bs-ie-inputs');
+      ihWrap.innerHTML = ''; ieWrap.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        ihWrap.innerHTML += `<div class="flex items-center gap-2"><span class="text-xs font-mono font-bold muted" style="width:2rem;">Ih${i}</span><input id="bs-ih-${i}" type="text" inputmode="decimal" autocomplete="off" oninput="calcBs()" class="input font-mono text-xs" style="padding:0.35rem 0.5rem;"></div>`;
+        ieWrap.innerHTML += `<div class="flex items-center gap-2"><span class="text-xs font-mono font-bold muted" style="width:2rem;">Ie${i}</span><input id="bs-ie-${i}" type="text" inputmode="decimal" autocomplete="off" oninput="calcBs()" class="input font-mono text-xs" style="padding:0.35rem 0.5rem;"></div>`;
+      }
+      loadBsProject('A');
+    }
+
+    function loadBsProject(key) {
+      const p = BS_PROJECTS[key];
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`bs-ih-${i}`).value = p.ih[i - 1];
+        document.getElementById(`bs-ie-${i}`).value = p.ie[i - 1];
+      }
+      calcBs();
+      showToast(`Đã nạp dữ liệu Dự án ${key}`);
+    }
+
+    let _bsBandCursor = 0;
+    function genBsAxisValues(band) {
+      const lo = band * 0.2 + 0.025, hi = (band + 1) * 0.2 - 0.025;
+      for (let t = 0; t < 120; t++) {
+        const base = rnd(lo, hi);
+        const arr = [0, 0, 0, 0, 0].map(() => +clamp(base + rnd(-0.22, 0.22), 0.02, 0.99).toFixed(2));
+        const tot = arr.reduce((a, b) => a + b, 0) * 20;
+        if (tot >= band * 20 + 2 && tot <= (band + 1) * 20 - 2) return arr;
+      }
+      const mid = +(band * 0.2 + 0.1).toFixed(2);
+      return [mid, mid, mid, mid, mid];
+    }
+
+    function genBsPairStratified(band) {
+      const b = band != null ? band : Math.floor(Math.random() * 5);
+      const otherBand = (b < 4 && Math.random() < 0.78) ? (b + 1 + Math.floor(Math.random() * (4 - b))) : b;
+      const a1 = genBsAxisValues(b), a2 = genBsAxisValues(otherBand);
+      return Math.random() < 0.5 ? { ih: a1, ie: a2 } : { ih: a2, ie: a1 };
+    }
+
+    function loadRandomBs() {
+      const pair = genBsPairStratified(_bsBandCursor);
+      _bsBandCursor = (_bsBandCursor + 1) % 5;
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`bs-ih-${i}`).value = pair.ih[i - 1];
+        document.getElementById(`bs-ie-${i}`).value = pair.ie[i - 1];
+      }
+      calcBs();
+      showToast('Đã tạo đề bẫy phân tầng (đủ 5 vùng BS)');
+    }
+
+    function getBsRegion(minVal) {
+      if (minVal < 20) return { name: 'Vùng 1: Vùng không bền vững (0–20)', bg: 'var(--rose-soft)', bd: 'var(--rose-border)', tx: 'var(--rose-text)' };
+      if (minVal < 40) return { name: 'Vùng 2: Vùng không bền vững tiềm tàng (20–40)', bg: 'var(--amber-soft)', bd: 'var(--amber-border)', tx: 'var(--amber-text)' };
+      if (minVal < 60) return { name: 'Vùng 3: Vùng bền vững trung bình (40–60)', bg: 'var(--amber-soft)', bd: 'var(--amber-border)', tx: 'var(--amber-text)' };
+      if (minVal < 80) return { name: 'Vùng 4: Vùng bền vững tiềm năng (60–80)', bg: 'var(--brand-soft)', bd: 'var(--brand-soft-border)', tx: 'var(--brand-text)' };
+      return { name: 'Vùng 5: Vùng bền vững (80–100)', bg: 'var(--brand-soft)', bd: '#10b981', tx: 'var(--brand-text)' };
+    }
+
+    function calcBs() {
+      let sumIh = 0, sumIe = 0, invalid = false, missing = false;
+      for (let i = 1; i <= 5; i++) {
+        [['ih', 0], ['ie', 1]].forEach(([pre, k]) => {
+          const el = document.getElementById(`bs-${pre}-${i}`);
+          const raw = el.value.trim();
+          const v = raw === '' ? NaN : strictNum(raw);
+          const bad = !Number.isFinite(v) || v < 0 || v > 1;
+          el.style.borderColor = bad ? '#be123c' : '';
+          if (raw === '') missing = true;
+          if (bad) invalid = true;
+          else if (k === 0) sumIh += v * 20;
+          else sumIe += v * 20;
+        });
+      }
+      const box = document.getElementById('bs-result-box');
+      if (invalid) {
+        document.getElementById('bs-ih-total').textContent = '--';
+        document.getElementById('bs-ie-total').textContent = '--';
+        document.getElementById('bs-coord-badge').textContent = '(—)';
+        box.style.background = 'var(--rose-soft)'; box.style.borderColor = 'var(--rose-border)'; box.style.color = 'var(--rose-text)';
+        document.getElementById('bs-region-name').textContent = missing ? 'Chưa nhập đủ 10 chỉ thị' : 'Dữ liệu không hợp lệ';
+        document.getElementById('bs-region-rule').textContent = 'Mỗi chỉ thị phải nhập số hợp lệ trong khoảng 0–1 (ô viền đỏ cần nhập/sửa).';
+        document.getElementById('bs-svg').innerHTML = '';
+        return;
+      }
+      document.getElementById('bs-ih-total').textContent = sumIh.toFixed(2);
+      document.getElementById('bs-ie-total').textContent = sumIe.toFixed(2);
+      document.getElementById('bs-coord-badge').textContent = `(Ih: ${sumIh.toFixed(1)}, Ie: ${sumIe.toFixed(1)})`;
+
+      const minVal = Math.min(sumIh, sumIe);
+      const reg = getBsRegion(minVal);
+      box.style.background = reg.bg; box.style.borderColor = reg.bd; box.style.color = reg.tx;
+      document.getElementById('bs-region-name').textContent = reg.name;
+      document.getElementById('bs-region-rule').textContent = `Trục thấp hơn khống chế: min(${sumIh.toFixed(2)}, ${sumIe.toFixed(2)}) = ${minVal.toFixed(2)}`;
+      drawBsMatrix(sumIh, sumIe);
+    }
+
+    function drawBsMatrix(ih, ie) {
+      const svg = document.getElementById('bs-svg');
+      const x0 = 35, y0 = 25, size = 250;
+      const colors = ['#fecaca', '#fed7aa', '#fef08a', '#d9f99d', '#a7f3d0'];
+      let html = '';
+      for (let band = 0; band < 5; band++) {
+        const bx = x0 + (band * size) / 5;
+        const bw = size - (band * size) / 5;
+        html += `<rect x="${bx}" y="${y0}" width="${bw}" height="${bw}" fill="${colors[band]}" stroke="#94a3b8" stroke-width="0.8"/>`;
+      }
+      for (let band = 0; band < 5; band++) {
+        const cx = x0 + (band + 0.5) * (size / 5);
+        const cy = y0 + size - (band + 0.5) * (size / 5) + 4;
+        html += `<text x="${cx}" y="${cy}" font-size="13" text-anchor="middle" fill="#334155" fill-opacity="0.6" font-weight="800">${band + 1}</text>`;
+      }
+      for (let i = 0; i <= 5; i++) {
+        const val = i * 20;
+        const gx = x0 + (i * size) / 5;
+        const gy = y0 + size - (i * size) / 5;
+        html += `<line x1="${gx}" y1="${y0}" x2="${gx}" y2="${y0 + size}" stroke="#64748b" stroke-opacity="0.35" stroke-dasharray="3,3"/>`;
+        html += `<line x1="${x0}" y1="${gy}" x2="${x0 + size}" y2="${gy}" stroke="#64748b" stroke-opacity="0.35" stroke-dasharray="3,3"/>`;
+        html += `<text x="${gx}" y="${y0 + size + 16}" font-size="10" text-anchor="middle" class="svg-axis-label" font-weight="600">${val}</text>`;
+        html += `<text x="${x0 - 8}" y="${gy + 3}" font-size="10" text-anchor="end" class="svg-axis-label" font-weight="600">${val}</text>`;
+      }
+      html += `<text x="${x0 + size / 2}" y="${y0 + size + 32}" font-size="11" text-anchor="middle" class="svg-axis-title-h" font-weight="700">Phúc lợi xã hội (I_h)</text>`;
+      html += `<text x="12" y="${y0 + size / 2}" font-size="11" text-anchor="middle" class="svg-axis-title-e" font-weight="700" transform="rotate(-90 12 ${y0 + size / 2})">Phúc lợi sinh thái (I_e)</text>`;
+
+      const px = x0 + (ih / 100) * size;
+      const py = y0 + size - (ie / 100) * size;
+      html += `<line x1="${px}" y1="${y0 + size}" x2="${px}" y2="${py}" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+      html += `<line x1="${x0}" y1="${py}" x2="${px}" y2="${py}" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+      html += `<circle cx="${px}" cy="${py}" r="7" fill="#047857" stroke="#ffffff" stroke-width="2.5"/>`;
+      svg.innerHTML = html;
+    }
+
+    // LSI Logic (100% preserved 2-2-4-3-1)
+    const LSI_INDICATORS = [
+      { code: 'I1', name: 'Tỷ lệ trẻ vị thành niên không phạm pháp', w: 2 },
+      { code: 'I2', name: 'Tỷ lệ trẻ sơ sinh không tử vong', w: 2 },
+      { code: 'I3', name: 'Tỷ lệ số dân được dùng nước sạch', w: 4 },
+      { code: 'I4', name: 'Tỷ lệ số ngày không bị ô nhiễm khí trong năm', w: 3 },
+      { code: 'I5', name: 'Tỷ lệ diện tích đất không bị ô nhiễm', w: 1 }
+    ];
+    const LSI_LEVELS = [
+      { id: 0, label: 'Không bền vững (0.0 – <0.20)', min: 0, max: 0.2 },
+      { id: 1, label: 'Kém bền vững (0.20 – <0.40)', min: 0.2, max: 0.4 },
+      { id: 2, label: 'Trung bình (0.40 – <0.60)', min: 0.4, max: 0.6 },
+      { id: 3, label: 'Khá bền vững (0.60 – <0.80)', min: 0.6, max: 0.8 },
+      { id: 4, label: 'Bền vững (0.80 – 1.0)', min: 0.8, max: 1.01 }
+    ];
+    const LW = [2, 2, 4, 3, 1];
+    const lsiIdx = v => v < 0.2 ? 0 : v < 0.4 ? 1 : v < 0.6 ? 2 : v < 0.8 ? 3 : 4;
+
+    function genLsiValsForBand(band) {
+      const b = band != null ? band : Math.floor(Math.random() * 5);
+      const lo = b * 0.2 + 0.025, hi = (b + 1) * 0.2 - 0.025;
+      const spread = (b === 0 || b === 4) ? 0.14 : 0.28;
+      for (let t = 0; t < 250; t++) {
+        const base = rnd(lo, hi);
+        const v = [0, 0, 0, 0, 0].map(() => +clamp(base + rnd(-spread, spread), 0.02, 0.99).toFixed(2));
+        const ex = v.reduce((s, x, i) => s + x * LW[i], 0) / 12;
+        if (lsiIdx(ex) !== b) continue;
+        if ([0.2, 0.4, 0.6, 0.8].some(edge => Math.abs(ex - edge) < 0.015)) continue;
+        return { v, ex };
+      }
+      const mid = +(b * 0.2 + 0.10).toFixed(2);
+      const v = [
+        +clamp(mid - 0.04, 0.02, 0.99).toFixed(2),
+        +clamp(mid + 0.03, 0.02, 0.99).toFixed(2),
+        +clamp(mid + 0.02, 0.02, 0.99).toFixed(2),
+        +clamp(mid - 0.02, 0.02, 0.99).toFixed(2),
+        +clamp(mid + 0.05, 0.02, 0.99).toFixed(2)
+      ];
+      return { v, ex: v.reduce((s, x, i) => s + x * LW[i], 0) / 12 };
+    }
+
+    let currentLsiVals = [], lsiHintVisible = false, lsiUsedHint = false, lsiSolvedCurrent = false;
+    let selectedLsiLevel = null, lsiBandBag = [], lsiStartAt = 0, lsiClockId = null;
+
+    function nextLsiBand() {
+      if (!lsiBandBag.length) lsiBandBag = shuf([0, 1, 2, 3, 4]);
+      return lsiBandBag.pop();
+    }
+
+    function startLsiClock() {
+      stopLsiClock();
+      if (lsiSolvedCurrent) return;
+      if (!lsiStartAt) lsiStartAt = Date.now();
+      const tick = () => {
+        const sec = Math.max(0, Math.round((Date.now() - lsiStartAt) / 1000));
+        const el = document.getElementById('lsi-timer');
+        if (!el) return;
+        el.textContent = sec + 's';
+        el.style.color = sec <= 45 ? 'var(--brand)' : sec <= 60 ? '#d97706' : 'var(--rose)';
+      };
+      tick();
+      lsiClockId = setInterval(tick, 500);
+    }
+    function stopLsiClock() { clearInterval(lsiClockId); lsiClockId = null; }
+
+    function generateLsiProblem() {
+      currentLsiVals = genLsiValsForBand(nextLsiBand()).v;
+      lsiHintVisible = false; lsiUsedHint = false; lsiSolvedCurrent = false; selectedLsiLevel = null;
+      const viewingLsi = currentSection === 'bslsi' && !document.getElementById('panel-lsi').classList.contains('hidden');
+      lsiStartAt = viewingLsi ? Date.now() : 0;
+      document.getElementById('lsi-user-val').value = '';
+      document.getElementById('lsi-feedback').classList.add('hidden');
+      document.getElementById('btn-lsi-hint').textContent = '👁️ Hiện gợi ý trọng số';
+      document.getElementById('lsi-timer').textContent = '0s';
+      document.getElementById('lsi-streak').textContent = appState.lsiStreak || 0;
+      renderLsiTable();
+      renderLsiLevels();
+      if (viewingLsi) startLsiClock();
+    }
+
+    function toggleLsiHint() {
+      lsiHintVisible = !lsiHintVisible;
+      if (lsiHintVisible) lsiUsedHint = true;
+      document.getElementById('btn-lsi-hint').textContent = lsiHintVisible ? '🙈 Ẩn trọng số' : '👁️ Hiện gợi ý trọng số';
+      renderLsiTable();
+    }
+
+    function renderLsiTable() {
+      document.getElementById('lsi-table-body').innerHTML = LSI_INDICATORS.map((ind, idx) => `
+        <tr>
+          <td><strong style="color:var(--brand)">${ind.code}:</strong> ${ind.name}</td>
+          <td class="text-center font-mono font-bold text-sm">${currentLsiVals[idx].toFixed(2)}</td>
+          <td class="text-center font-mono font-bold" style="color:${lsiHintVisible ? '#d97706' : 'var(--text-muted)'}">${lsiHintVisible ? ind.w : '?'}</td>
+        </tr>`).join('');
+    }
+
+    function renderLsiLevels() {
+      document.getElementById('lsi-level-btns').innerHTML = LSI_LEVELS.map(lv => `
+        <button onclick="selectedLsiLevel=${lv.id};renderLsiLevels();" class="btn w-full ${selectedLsiLevel === lv.id ? 'btn-primary' : 'btn-soft'}" style="justify-content:flex-start;padding:0.5rem 0.75rem;font-size:0.8rem;">
+          ${lv.label}
+        </button>`).join('');
+    }
+
+    function checkLsiAnswer() {
+      const userVal = strictNum(document.getElementById('lsi-user-val').value);
+      if (isNaN(userVal) || selectedLsiLevel === null) {
+        showToast('Hãy nhập số LSI hợp lệ và chọn 1 mức độ bền vững!');
+        return;
+      }
+      const exactLsi = currentLsiVals.reduce((acc, v, i) => acc + v * LSI_INDICATORS[i].w, 0) / 12;
+      const correctLv = LSI_LEVELS.find(lv => exactLsi >= lv.min && exactLsi < lv.max) || LSI_LEVELS[4];
+      const numOk = Math.abs(userVal - exactLsi) <= 0.01 + 1e-9;
+      const lvOk = selectedLsiLevel === correctLv.id;
+      const elapsedSec = lsiStartAt ? Math.max(1, Math.round((Date.now() - lsiStartAt) / 1000)) : 1;
+
+      const fb = document.getElementById('lsi-feedback');
+      fb.classList.remove('hidden');
+      const steps = currentLsiVals.map((v, i) => `(${v}×${LSI_INDICATORS[i].w})`).join(' + ');
+
+      if (numOk && lvOk) {
+        fx('ok'); stopLsiClock();
+        if (!lsiSolvedCurrent) {
+          lsiSolvedCurrent = true;
+          if (!lsiUsedHint) {
+            appState.lsiStreak = (appState.lsiStreak || 0) + 1;
+            saveState();
+            document.getElementById('lsi-streak').textContent = appState.lsiStreak;
+          }
+        }
+        fb.style.background = 'var(--brand-soft)'; fb.style.borderColor = 'var(--brand-soft-border)'; fb.style.color = 'var(--brand-text)';
+        fb.innerHTML = `<div class="font-extrabold">🎉 CHÍNH XÁC TUYỆT ĐỐI! (${elapsedSec}s${lsiUsedHint ? ' • có xem gợi ý' : elapsedSec <= 45 ? ' • đạt chuẩn tốc độ!' : ''})</div>
+          <div>LSI = [${steps}] / 12 = <strong>${exactLsi.toFixed(3)}</strong></div>
+          <div>Mức độ: <strong>${correctLv.label}</strong></div>`;
+      } else {
+        fx('bad');
+        appState.lsiStreak = 0; saveState();
+        document.getElementById('lsi-streak').textContent = '0';
+        fb.style.background = 'var(--rose-soft)'; fb.style.borderColor = 'var(--rose-border)'; fb.style.color = 'var(--rose-text)';
+        fb.innerHTML = `<div class="font-extrabold">❌ CHƯA CHÍNH XÁC (${numOk ? 'Đúng số, sai tên mức' : lvOk ? 'Sai số, đúng tên mức' : 'Sai cả số và tên mức'})</div>
+          <div>Lời giải: [${steps}] / 12 = <strong>${exactLsi.toFixed(3)}</strong></div>
+          <div>Mức đúng: <strong>${correctLv.label}</strong></div>`;
+      }
+    }
+
+    // 1-Step 10s Fast Drill (BS Region, LSI Level, LSI Weight)
+    const BS_NAMES = ['Vùng không bền vững (0–20)', 'Vùng không bền vững tiềm tàng (20–40)', 'Vùng bền vững trung bình (40–60)', 'Vùng bền vững tiềm năng (60–80)', 'Vùng bền vững (80–100)'];
+    const LSI_NAMES = ['Không bền vững', 'Kém bền vững', 'Trung bình', 'Khá bền vững', 'Bền vững'];
+    const bsIdx = v => v < 20 ? 0 : v < 40 ? 1 : v < 60 ? 2 : v < 80 ? 3 : 4;
+
+    let fastCurrent = null, fastStartAt = 0, fastClockId = null, fastLocked = false, fastAdvanceTimer = null;
+    function startFastClock() {
+      stopFastClock();
+      fastStartAt = Date.now();
+      const tick = () => {
+        const s = ((Date.now() - fastStartAt) / 1000).toFixed(1);
+        const el = document.getElementById('fast-timer');
+        if (el) el.textContent = s + 's';
+      };
+      tick();
+      fastClockId = setInterval(tick, 100);
+    }
+    function stopFastClock() { clearInterval(fastClockId); fastClockId = null; }
+
+    function buildFastItem() {
+      const mode = Math.floor(Math.random() * 3);
+      if (mode === 0) {
+        // BS 1-step: given Ih and Ie, pick region name
+        const b = Math.floor(Math.random() * 5);
+        const other = (b < 4 && Math.random() < 0.75) ? (b + 1 + Math.floor(Math.random() * (4 - b))) : b;
+        const vLow = +(b * 20 + rnd(1.5, 18.5)).toFixed(2);
+        const vHigh = +(other * 20 + rnd(1.5, 18.5)).toFixed(2);
+        const [ih, ie] = Math.random() < 0.5 ? [vLow, vHigh] : [vHigh, vLow];
+        const correct = BS_NAMES[b];
+        const opts = shuf([correct, ...shuf(BS_NAMES.filter(x => x !== correct)).slice(0, 3)]);
+        return { tag: 'BS 1 bước (Trục thấp hơn)', q: `Dự án có tổng Ih = ${ih} và tổng Ie = ${ie}. Thuộc vùng nào của thước đo BS?`, opts, ans: opts.indexOf(correct) };
+      } else if (mode === 1) {
+        // LSI 1-step: given calculated LSI value, pick level name
+        const b = Math.floor(Math.random() * 5);
+        const val = +(b * 0.2 + rnd(0.015, 0.185)).toFixed(3);
+        const correct = LSI_NAMES[b];
+        const opts = shuf([correct, ...shuf(LSI_NAMES.filter(x => x !== correct)).slice(0, 3)]);
+        return { tag: 'LSI 1 bước (Gọi tên mức)', q: `Tính được chỉ số LSI = ${val}. Địa phương thuộc mức độ bền vững nào?`, opts, ans: opts.indexOf(correct) };
+      } else {
+        // LSI weight recall
+        const ind = pick(LSI_INDICATORS);
+        const opts = ['1', '2', '3', '4'];
+        return { tag: 'Trọng số LSI (2-2-4-3-1)', q: `Trọng số C_i của "${ind.name}" (${ind.code}) là bao nhiêu?`, opts, ans: opts.indexOf(String(ind.w)) };
+      }
+    }
+
+    function nextFastDrill() {
+      clearTimeout(fastAdvanceTimer); fastAdvanceTimer = null;
+      fastLocked = false;
+      fastCurrent = buildFastItem();
+      document.getElementById('fast-streak').textContent = appState.fastStreak || 0;
+      document.getElementById('fast-type-badge').textContent = fastCurrent.tag;
+      document.getElementById('fast-q').textContent = fastCurrent.q;
+      document.getElementById('fast-opts').innerHTML = fastCurrent.opts.map((o, i) => `
+        <button onclick="checkFastDrill(${i}, this)" class="mcq-opt font-semibold">${o}</button>
+      `).join('');
+      if (currentSection === 'bslsi' && !document.getElementById('panel-fast').classList.contains('hidden')) startFastClock();
+    }
+
+    function checkFastDrill(idx, btn) {
+      if (fastLocked || !fastCurrent) return;
+      if (idx === fastCurrent.ans) {
+        fastLocked = true;
+        stopFastClock();
+        const sec = ((Date.now() - fastStartAt) / 1000).toFixed(1);
+        appState.fastStreak = (appState.fastStreak || 0) + 1;
+        saveState();
+        document.getElementById('fast-streak').textContent = appState.fastStreak;
+        btn.classList.add('selected');
+        fx('ok');
+        showToast(`⚡ Chuẩn xác (${sec}s)! Câu tiếp...`);
+        clearTimeout(fastAdvanceTimer);
+        fastAdvanceTimer = setTimeout(() => {
+          fastAdvanceTimer = null;
+          if (currentSection === 'bslsi' && !document.getElementById('panel-fast').classList.contains('hidden')) {
+            nextFastDrill();
+          } else {
+            fastLocked = false;
+            fastCurrent = null;
+          }
+        }, 550);
+      } else {
+        appState.fastStreak = 0;
+        saveState();
+        document.getElementById('fast-streak').textContent = '0';
+        btn.classList.add('wrong');
+        fx('bad');
+        showToast('❌ Sai rồi — chọn lại cho đúng!');
+      }
+    }
+
+    /* =====================================================================
+       SECTION 3: 17 SDGs (2-WAY DRILL) & FLASHCARDS (32 CARDS, 4-DAY SRS)
+       ===================================================================== */
+    function switchSdgFlashTab(tab) {
+      const isSdg = tab === 'sdg';
+      document.getElementById('panel-sdg').classList.toggle('hidden', !isSdg);
+      document.getElementById('panel-flash').classList.toggle('hidden', isSdg);
+      document.getElementById('tab-btn-sdg').classList.toggle('active', isSdg);
+      document.getElementById('tab-btn-flash').classList.toggle('active', !isSdg);
+    }
+
+    const SDGS = [
+      { n: 1, vi: 'Xóa nghèo', en: 'No Poverty', c: '#E5243B' },
+      { n: 2, vi: 'Xóa đói', en: 'Zero Hunger', c: '#DDA63A' },
+      { n: 3, vi: 'Sức khỏe và cuộc sống tốt', en: 'Good Health and Well-being', c: '#4C9F38' },
+      { n: 4, vi: 'Giáo dục có chất lượng', en: 'Quality Education', c: '#C5192D' },
+      { n: 5, vi: 'Bình đẳng giới', en: 'Gender Equality', c: '#FF3A21' },
+      { n: 6, vi: 'Nước sạch và vệ sinh', en: 'Clean Water and Sanitation', c: '#26BDE2' },
+      { n: 7, vi: 'Năng lượng sạch với giá thành hợp lý', en: 'Affordable and Clean Energy', c: '#FCC30B' },
+      { n: 8, vi: 'Công việc tốt và tăng trưởng kinh tế', en: 'Decent Work and Economic Growth', c: '#A21942' },
+      { n: 9, vi: 'Công nghiệp, sáng tạo và phát triển hạ tầng', en: 'Industry, Innovation and Infrastructure', c: '#FD6925' },
+      { n: 10, vi: 'Giảm bất bình đẳng', en: 'Reduced Inequalities', c: '#DD1367' },
+      { n: 11, vi: 'Các thành phố và cộng đồng bền vững', en: 'Sustainable Cities and Communities', c: '#FD9D24' },
+      { n: 12, vi: 'Tiêu thụ và sản xuất có trách nhiệm', en: 'Responsible Consumption and Production', c: '#BF8B2E' },
+      { n: 13, vi: 'Hành động về khí hậu', en: 'Climate Action', c: '#3F7E44' },
+      { n: 14, vi: 'Tài nguyên và môi trường biển', en: 'Life Below Water', c: '#0A97D9' },
+      { n: 15, vi: 'Tài nguyên và môi trường trên đất liền', en: 'Life on Land', c: '#56C02B' },
+      { n: 16, vi: 'Hòa bình, công lý và các thể chế mạnh mẽ', en: 'Peace, Justice and Strong Institutions', c: '#00689D' },
+      { n: 17, vi: 'Quan hệ đối tác vì các mục tiêu', en: 'Partnerships for the Goals', c: '#19486A' }
+    ];
+
+    let sdgHideNames = false, sdgQuizMode = 'mix', sdgQuizStreak = 0, sdgQuizLocked = false;
+    function getSdgStat(n) { return appState.sdgStat[n] || (appState.sdgStat[n] = { ok: 0, miss: 0 }); }
+    function isSdgMastered(n) { const s = appState.sdgStat[n]; return !!(s && s.ok >= 2 && s.ok > s.miss); }
+    function sdgMasteredCount() { return SDGS.filter(g => isSdgMastered(g.n)).length; }
+
+    function toggleSdgHideNames() {
+      sdgHideNames = !sdgHideNames;
+      document.getElementById('btn-sdg-hide').textContent = sdgHideNames ? '👁️ Hiện lại tất cả tên' : '🙈 Ẩn tên để tự nhẩm';
+      renderSdgs();
+    }
+
+    function renderSdgs() {
+      const mCount = sdgMasteredCount();
+      const badge = document.getElementById('sdg-mastery-badge');
+      if (badge) badge.textContent = `Đã chắc: ${mCount} / 17 SDGs (✓ = đúng ≥2 lần, ! = từng nhầm)`;
+      document.getElementById('sdg-grid').innerHTML = SDGS.map(g => {
+        const st = appState.sdgStat[g.n];
+        const icon = isSdgMastered(g.n) ? '✓ ' : (st && st.miss > 0 ? '! ' : '');
+        return `
+          <div onclick="this.querySelector('.sdg-name').classList.toggle('hidden')" style="background:${g.c};color:#fff;border-radius:0.75rem;padding:0.75rem;min-height:104px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-extrabold" style="line-height:1;">${g.n}</span>
+              <span style="font-size:10px;font-weight:700;background:rgba(0,0,0,0.22);padding:0.15rem 0.35rem;border-radius:0.35rem;">${icon}SDG ${g.n}</span>
+            </div>
+            <div class="sdg-name ${sdgHideNames ? 'hidden' : ''}" style="margin-top:0.5rem;">
+              <div class="font-bold text-xs">${g.vi}</div>
+              <div style="font-size:10px;opacity:0.88;">${g.en}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function setSdgQuizMode(m) { sdgQuizMode = m; renderSdgQuizModeBtns(); startSdgQuickQuiz(false); }
+    function renderSdgQuizModeBtns() {
+      document.querySelectorAll('.sdg-mode-btn').forEach(b => {
+        const active = b.dataset.sdgm === sdgQuizMode;
+        b.className = 'sdg-mode-btn btn btn-sm ' + (active ? 'btn-primary' : 'btn-soft');
+      });
+    }
+
+    function pickWeightedSdg() {
+      const weak = SDGS.filter(g => !isSdgMastered(g.n) && g.n !== window._lastSdg);
+      const missed = weak.filter(g => (appState.sdgStat[g.n] || {}).miss > 0);
+      if (missed.length && Math.random() < 0.65) return pick(missed);
+      if (weak.length && Math.random() < 0.85) return pick(weak);
+      let t; do { t = pick(SDGS); } while (t.n === window._lastSdg);
+      return t;
+    }
+
+    function startSdgQuickQuiz(scrollIntoView) {
+      const box = document.getElementById('sdg-quiz-box');
+      box.classList.remove('hidden');
+      renderSdgQuizModeBtns();
+      sdgQuizLocked = false;
+      const target = pickWeightedSdg();
+      window._lastSdg = target.n;
+      const askNameToNum = sdgQuizMode === 'v2n' || (sdgQuizMode === 'mix' && Math.random() < 0.5);
+      const opts = shuf([target, ...shuf(SDGS.filter(s => s.n !== target.n)).slice(0, 3)]);
+      document.getElementById('sdg-quiz-meta').textContent = `Chuỗi đúng: ${sdgQuizStreak} • Chắc: ${sdgMasteredCount()}/17`;
+      document.getElementById('sdg-quiz-q').textContent = askNameToNum
+        ? `Mục tiêu "${target.vi}" (${target.en}) là SDG số mấy?`
+        : `Mục tiêu Phát triển Bền vững số ${target.n} (SDG ${target.n}) là gì?`;
+      document.getElementById('sdg-quiz-opts').innerHTML = opts.map(o => `
+        <button onclick="checkSdgQuiz(${o.n === target.n}, ${target.n}, this)" class="mcq-opt">
+          ${askNameToNum ? `<strong>SDG ${o.n}</strong>` : `${o.vi} <span class="muted text-xs">(${o.en})</span>`}
+        </button>`).join('');
+      if (scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function checkSdgQuiz(isRight, targetNum, btn) {
+      if (sdgQuizLocked) return;
+      const st = getSdgStat(targetNum);
+      if (isRight) {
+        sdgQuizLocked = true; st.ok++; sdgQuizStreak++; saveState(); renderSdgs();
+        btn.classList.add('selected'); fx('ok'); showToast('Chính xác! Đang tải câu tiếp...');
+        setTimeout(() => startSdgQuickQuiz(false), 650);
+      } else {
+        st.miss++; st.ok = Math.max(0, st.ok - 1); sdgQuizStreak = 0; saveState(); renderSdgs();
+        document.getElementById('sdg-quiz-meta').textContent = `Chuỗi đúng: 0 • Chắc: ${sdgMasteredCount()}/17`;
+        btn.classList.add('wrong'); fx('bad'); showToast('Chưa đúng — đã ưu tiên hỏi lại SDG này!');
+      }
+    }
+
+    // FLASHCARDS 80/20 (32 cards — 28 gốc + 4 thẻ tổng hợp slide mới)
+    const FLASHCARDS = [
+      { id: 'f1', cat: 'Ch.1-3', trapCat: true, q: 'Cấu trúc môi trường gồm mấy phân hệ? Kể tên.', a: '3 phân hệ: Phân hệ Tự nhiên, Phân hệ Xã hội - Nhân văn và Phân hệ Nhân tạo.', trap: 'Bẫy Online 1: Rất hay quên "Phân hệ Nhân tạo".' },
+      { id: 'f2', cat: 'Ch.1-3', trapCat: false, q: 'Phân bố Ozon (O3) trong khí quyển như thế nào?', a: '90% ở tầng Bình lưu (hấp thụ tia UV-B), chỉ 10% ở tầng Đối lưu.', trap: 'Đừng nhầm tầng Đối lưu chứa nhiều O3.' },
+      { id: 'f3', cat: 'Ch.1-3', trapCat: false, q: 'Phân biệt Dòng năng lượng và Chu trình vật chất trong hệ sinh thái?', a: 'Năng lượng đi 1 chiều và tỏa nhiệt ở mỗi bậc; Vật chất tuần hoàn khép kín (được bảo toàn).', trap: 'Tuyệt đối không chọn đáp án gộp cả 2 đều tuần hoàn.' },
+      { id: 'f4', cat: 'Ch.1-3', trapCat: false, q: 'Chu trình sinh địa hóa Hoàn hảo vs Không hoàn hảo?', a: 'Hoàn hảo: C, N (dạng khí chiếm ưu thế, nhanh). Không hoàn hảo: P, S (có chu kỳ lắng đọng đất đá, chậm).', trap: 'Nhớ nhanh: C-N (Khí/Hoàn hảo), P-S (Đất/Không hoàn hảo).' },
+      { id: 'f5', cat: 'Ch.1-3', trapCat: true, q: 'Thứ tự các hình thái kinh tế trong lịch sử phát triển xã hội loài người?', a: 'Hái lượm → Săn bắt → Nông nghiệp → Công nghiệp.', trap: 'Bẫy thứ tự: Hái lượm đi trước Săn bắt!' },
+      { id: 'f6', cat: 'Ch.1-3', trapCat: true, q: 'Phân loại năng lượng: Có tồn tại loại "Không tái tạo và vĩnh cửu" không?', a: 'KHÔNG! Năng lượng hạt nhân = Không tái tạo & có giới hạn; Sinh khối = Tái tạo & có giới hạn.', trap: 'Lỗi sai cũ Online 1.' },
+      { id: 'f7', cat: 'Ch.1-3', trapCat: false, q: 'Năng lượng Sơ cấp vs Năng lượng Thứ cấp?', a: 'Sơ cấp: khai thác trực tiếp (than, dầu, gió, mặt trời). Thứ cấp: sản xuất từ sơ cấp (điện năng, xăng đã lọc, ethanol).', trap: 'Điện năng luôn là năng lượng thứ cấp.' },
+      { id: 'f8', cat: 'Ch.1-3', trapCat: false, q: 'Quy tắc số 3 về Đa dạng sinh học và Tài nguyên rừng?', a: '3 cấp độ ĐDSH: Gen, Loài, Hệ sinh thái. 3 loại rừng: Phòng hộ, Đặc dụng, Sản xuất.', trap: 'Từ khóa "vị trí khai thác hạn chế" → Địa nhiệt.' },
+      { id: 'f9', cat: 'Ch.4', trapCat: false, q: 'Yêu cầu tối thiểu để tính chỉ số chất lượng nước VN_WQI?', a: 'Tối thiểu 03 nhóm thông số, trong đó BẮT BUỘC có nhóm IV (với tối thiểu 03 thông số).', trap: 'Nhớ bộ số: 03 nhóm / Nhóm IV / 03 thông số.' },
+      { id: 'f10', cat: 'Ch.4', trapCat: false, q: 'Chỉ số BOD dùng để đánh giá điều gì?', a: 'Lượng oxy vi sinh vật cần để phân hủy các chất hữu cơ DỄ PHÂN HỦY SINH HỌC trong nước.', trap: 'Khác COD (oxy hóa hóa học cả chất khó phân hủy).' },
+      { id: 'f11', cat: 'Ch.4', trapCat: true, q: 'Công nghệ tiên tiến trong xử lý nước thải hiện nay là gì?', a: 'RO (Thẩm thấu ngược - lọc màng bậc cao). Keo tụ-tạo bông và Xử lý sinh học là truyền thống.', trap: 'Bẫy Online 2: Đừng vội chọn "Cả 3 đáp án đều đúng".' },
+      { id: 'f12', cat: 'Ch.4', trapCat: true, q: 'Chữ R thứ 5 trong chiến lược quản lý chất thải 5R là gì?', a: 'Rot (Ủ phân hữu cơ). 5R = Refuse, Reduce, Reuse, Recycle, Rot.', trap: 'Hay bị bẫy thành Repair hoặc Recover.' },
+      { id: 'f13', cat: 'Ch.4', trapCat: true, q: 'Phân biệt nhựa sinh học PBS và Bio-PE?', a: 'PBS: phân hủy sinh học được. Bio-PE: sản xuất từ sinh khối nhưng KHÔNG phân hủy sinh học.', trap: 'Thấy tiền tố "Bio-" không có nghĩa là phân hủy sinh học!' },
+      { id: 'f14', cat: 'Ch.4', trapCat: false, q: 'Ví dụ điển hình của Chất thải nguy hại (CTNH) trong sinh hoạt?', a: 'Điện thoại hỏng (rác thải điện tử), pin, ắc quy, bóng đèn huỳnh quang, hóa chất.', trap: 'Rác thải điện tử luôn thuộc nhóm CTNH.' },
+      { id: 'f15', cat: 'Ch.5', trapCat: false, q: 'Tầng Ozon có vai trò bảo vệ Trái Đất khỏi tia bức xạ nào?', a: 'Hấp thụ tia cực tím UV-B gây hại cho sinh vật và con người.', trap: 'Chú ý chính xác là UV-B.' },
+      { id: 'f16', cat: 'Ch.5', trapCat: true, q: 'Phân biệt Nguyên nhân – Biểu hiện – Tác động của BĐKH?', a: 'Nguyên nhân: chặt phá rừng, cháy rừng, đốt hóa thạch. Biểu hiện: đại dương ấm lên, băng tan. Tác động: giảm ĐDSH, xâm nhập mặn, sa mạc hóa.', trap: 'Đề rất hay tráo "đại dương ấm lên" sang Tác động.' },
+      { id: 'f17', cat: 'Ch.5', trapCat: true, q: 'Phân biệt Giảm thiểu (Mitigation) vs Thích ứng (Adaptation)?', a: 'Giảm thiểu: cắt giảm phát thải KNK (trồng rừng, năng lượng sạch, trung hòa carbon). Thích ứng: điều chỉnh để chống chịu (dạy bơi, không xây trong 3m đỉnh triều).', trap: 'Kiên cố cột điện = Thích ứng; Trung hòa carbon = Giảm thiểu.' },
+      { id: 'f18', cat: 'Ch.5', trapCat: true, q: 'Giải pháp vừa Giảm thiểu vừa Thích ứng trong ngành giao thông?', a: 'Ứng dụng AI phân luồng giao thông thông minh theo thời gian thực (giảm ùn tắc/khí thải + né ngập lụt).', trap: 'Câu khó trong đề Online 2.' },
+      { id: 'f19', cat: 'Ch.6', trapCat: true, q: '5 trọng số C1..C5 trong công thức tính LSI (Nath & Talay)?', a: 'C1=2 (Trẻ VTN không phạm pháp), C2=2 (Sơ sinh không tử vong), C3=4 (Nước sạch), C4=3 (Ngày không ONKK), C5=1 (Đất không ô nhiễm). Tổng = 12.', trap: 'Đề thi KHÔNG cho sẵn trọng số! Nhớ dãy 2-2-4-3-1.' },
+      { id: 'f20', cat: 'Ch.6', trapCat: true, q: 'Nguyên tắc xác định vùng bền vững trong Thước đo BS?', a: 'Mức bền vững chung bị khống chế bởi TRỤC THẤP HƠN: min(Ih, Ie).', trap: 'Không lấy trung bình cộng của Ih và Ie!' },
+      { id: 'f21', cat: 'Ch.6', trapCat: true, q: 'Tên gọi chính xác 5 vùng của Thước đo BS (0–100)?', a: '1: Không bền vững (0-20); 2: Không bền vững tiềm tàng (20-40); 3: Bền vững trung bình (40-60); 4: Bền vững tiềm năng (60-80); 5: Bền vững (80-100).', trap: 'Cô dặn: Tính đúng số nhưng chọn nhầm tên vùng vẫn mất trọn điểm.' },
+      { id: 'f22', cat: 'Ch.6', trapCat: false, q: 'Tên gọi 5 mức độ bền vững của chỉ số LSI (0.0 – 1.0)?', a: '<0.20: Không BV; 0.20-<0.40: Kém BV; 0.40-<0.60: Trung bình; 0.60-<0.80: Khá BV; 0.80-1.0: Bền vững.', trap: 'Chú ý phân biệt tên mức LSI với tên vùng BS.' },
+      { id: 'f23', cat: 'Ch.7', trapCat: false, q: 'Kể tên 4 nhóm công cụ Quản lý Môi trường?', a: '1. Luật pháp - Chính sách; 2. Kinh tế; 3. Kỹ thuật quản lý; 4. Giáo dục - Truyền thông.', trap: 'Nắm rõ ví dụ từng nhóm để không chọn nhầm.' },
+      { id: 'f24', cat: 'Ch.7', trapCat: false, q: 'Nhóm công cụ nào phát huy hiệu quả cao nhất trong nền kinh tế thị trường?', a: 'Công cụ Kinh tế (thuế môi trường, phí xả thải, ký quỹ, giấy phép phát thải có thể chuyển nhượng).', trap: 'Tác động trực tiếp vào lợi ích tài chính của doanh nghiệp.' },
+      { id: 'f25', cat: 'Ch.7', trapCat: false, q: 'Phân biệt Công cụ Hành động vs Công cụ Hỗ trợ trong QLMT?', a: 'Hành động: tác động trực tiếp (quy định hành chính, xử phạt, công cụ kinh tế). Hỗ trợ: kỹ thuật không điều chỉnh trực tiếp (GIS, ĐTM, quan trắc, kiểm toán MT).', trap: 'ĐTM và GIS là công cụ Hỗ trợ (Kỹ thuật quản lý).' },
+      { id: 'f26', cat: 'Ch.1-3', trapCat: true, q: 'Kết hợp phân hệ Xã hội + Kinh tế mà bỏ qua Môi trường sẽ gây ra điều gì?', a: 'Gây ra ô nhiễm và suy thoái môi trường (phát triển không bền vững).', trap: 'Lỗi sai cũ bài Online 1.' },
+      { id: 'f27', cat: 'Ch.1-3', trapCat: true, q: 'Bẫy nhược điểm các nguồn NL: Thủy điện, Hạt nhân, Gió, Mặt trời, Sinh khối?', a: 'Thủy điện: hồ chứa phát thải CO2 & CH4; Hạt nhân: 4 thách thức (nhiên liệu, chất thải, rủi ro, chi phí); Gió: ồn, hại chim; Mặt trời: tốn diện tích; Sinh khối: Biogas khó lưu trữ.', trap: 'Đề hay bẫy "Thủy điện hoàn toàn không phát thải KNK" → SAI!' },
+      { id: 'f28', cat: 'Ch.1-3', trapCat: false, q: 'Bốn con số cần nhớ: O3 bình lưu, N2 khí quyển, nước ngọt, băng ở cực?', a: '90% O3 ở tầng bình lưu • 78% N2 trong khí quyển • 2.5% nước ngọt • 99% băng ở cực.', trap: 'Cheat-sheet mục 4 — học theo bộ 90 / 78 / 2.5 / 99.' },
+      { id: 'f29', cat: 'Ch.1-3', trapCat: true, q: 'Mô hình Kim tự tháp giải pháp năng lượng (3 tầng từ đáy lên đỉnh)?', a: 'Đáy: Tiết kiệm năng lượng → Giữa: Sử dụng năng lượng hiệu quả → Đỉnh: Phát triển năng lượng tái tạo.', trap: 'Đáp án đúng phải đủ cả 3 vế!' },
+      { id: 'f30', cat: 'Ch.1-3', trapCat: false, q: '3 đặc điểm nhận diện Sinh vật ngoại lai xâm hại?', a: '1. Biên độ sinh thái rộng; 2. Phát tán nhanh; 3. Khả năng cạnh tranh lớn.', trap: 'Từ khóa bắt đáp án nhanh Chương 3.' },
+      { id: 'f31', cat: 'Ch.5', trapCat: true, q: 'Quy tắc NET ZERO (Phát thải ròng bằng 0) cho phép mua tối đa bao nhiêu tín chỉ carbon?', a: 'Cắt giảm tối thiểu 90% phát thải thực tế, chỉ được mua tín chỉ bù đắp tối đa 10% (VD: 50.000 tấn → tối đa 5.000 tấn).', trap: 'Không phải 0% và cũng không phải 50%!' },
+      { id: 'f32', cat: 'Ch.7', trapCat: false, q: 'Đỉnh cao nhất của Thang quản lý môi trường (Chương 7) là gì?', a: 'Hệ sinh thái công nghiệp (tuần hoàn chất thải và năng lượng giữa các doanh nghiệp).', trap: 'Cao hơn Hệ quản lý môi trường và Giám sát/Kiểm toán.' }
+    ];
+
+    let flashFilter = 'DUE', filteredCards = [], flashIdx = 0, isFlipped = false, fcSwiped = 0, fcTransitioning = false, fcChangeTimer = null;
+    const SRS_STEPS = [10 * 60e3, 3 * 3600e3, 12 * 3600e3, 24 * 3600e3];
+    const SRS_LABELS = ['10 phút', '3 giờ', '12 giờ', '24 giờ'];
+    function srs(id) { return appState.srs[id] || (appState.srs[id] = { box: 0, due: 0, miss: 0 }); }
+    function isDue(c) { const s = appState.srs[c.id]; return !s || s.due <= Date.now(); }
+
+    function initFlashcards() {
+      const cats = ['DUE', 'ALL', 'Ch.1-3', 'Ch.4', 'Ch.5', 'Ch.6', 'Ch.7', 'Lỗi sai cũ'];
+      document.getElementById('flash-filters').innerHTML = cats.map(c => `<button onclick="setFlashFilter('${c}')" data-fcat="${c}" class="fc-filter-btn btn btn-sm"></button>`).join('');
+      setFlashFilter('DUE');
+      const el = document.querySelector('.flashcard-container');
+      let x0 = 0, y0 = 0;
+      el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      el.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          fcSwiped = Date.now();
+          if (dx < 0) nextFlashcard(); else prevFlashcard();
+        }
+      }, { passive: true });
+    }
+
+    function setFlashFilter(cat) {
+      clearTimeout(fcChangeTimer); fcChangeTimer = null;
+      fcTransitioning = false;
+      flashFilter = cat;
+      if (cat === 'ALL') filteredCards = [...FLASHCARDS];
+      else if (cat === 'DUE') filteredCards = FLASHCARDS.filter(isDue).sort((a, b) => ((appState.srs[b.id] || {}).miss || 0) - ((appState.srs[a.id] || {}).miss || 0));
+      else if (cat === 'Lỗi sai cũ') filteredCards = FLASHCARDS.filter(c => c.trapCat);
+      else filteredCards = FLASHCARDS.filter(c => c.cat === cat);
+      flashIdx = 0; isFlipped = false; fcTransitioning = false;
+      renderFlashcard();
+    }
+
+    function updateFcButtons() {
+      const hasCard = filteredCards.length > 0;
+      const flipBtn = document.getElementById('btn-fc-flip');
+      const againBtn = document.getElementById('btn-fc-again');
+      const goodBtn = document.getElementById('btn-fc-good');
+      const hint = document.getElementById('fc-srs-hint');
+      if (!hasCard) {
+        flipBtn.classList.add('btn-locked'); againBtn.classList.add('btn-locked'); goodBtn.classList.add('btn-locked');
+        hint.textContent = 'Đã hoàn thành hết thẻ trong mục này!';
+        return;
+      }
+      flipBtn.classList.remove('btn-locked');
+      flipBtn.textContent = isFlipped ? '↩️ Úp lại mặt câu hỏi' : '👁️ Lật thẻ kiểm tra đáp án';
+      againBtn.classList.toggle('btn-locked', !isFlipped);
+      goodBtn.classList.toggle('btn-locked', !isFlipped);
+      const st = srs(filteredCards[flashIdx].id);
+      const nextBox = Math.min(st.box + 1, 3);
+      hint.textContent = isFlipped
+        ? `Nếu Đã thuộc: hẹn ôn lại sau ${SRS_LABELS[nextBox]} • Cần ôn lại: sau 10 phút`
+        : 'Tự nhẩm rồi lật thẻ trước khi chấm thuộc (tránh thuộc ảo)';
+    }
+
+    function renderFlashcard() {
+      const masteredCount = FLASHCARDS.filter(c => appState.flashMastered[c.id]).length;
+      document.getElementById('flash-stats').textContent = `Đã thuộc: ${masteredCount} / ${FLASHCARDS.length} • Đến hạn: ${FLASHCARDS.filter(isDue).length}`;
+      document.querySelectorAll('.fc-filter-btn').forEach(b => {
+        const c = b.dataset.fcat;
+        b.textContent = c === 'ALL' ? 'Tất cả' : c === 'DUE' ? `⏰ Đến hạn (${FLASHCARDS.filter(isDue).length})` : c;
+        b.className = 'fc-filter-btn btn btn-sm ' + (c === flashFilter ? 'btn-primary' : 'btn-soft');
+      });
+      document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', isFlipped);
+      if (!filteredCards.length) {
+        document.getElementById('fc-tag').textContent = '🎉 Xong';
+        document.getElementById('fc-counter').textContent = '0 / 0';
+        document.getElementById('fc-front').textContent = 'Hết thẻ đến hạn! Chọn "Tất cả" để ôn thêm hoặc qua Phòng thi Trắc nghiệm.';
+        document.getElementById('fc-back').textContent = '';
+        document.getElementById('fc-trap').textContent = '';
+        document.getElementById('fc-status-badge').textContent = '';
+        updateFcButtons();
+        return;
+      }
+      const card = filteredCards[flashIdx];
+      document.getElementById('fc-tag').textContent = card.cat + (card.trapCat ? ' • ⚠️ Bẫy' : '');
+      document.getElementById('fc-counter').textContent = `${flashIdx + 1} / ${filteredCards.length}`;
+      document.getElementById('fc-front').textContent = card.q;
+      document.getElementById('fc-back').textContent = card.a;
+      document.getElementById('fc-trap').textContent = '💡 ' + card.trap;
+      document.getElementById('fc-status-badge').textContent = appState.flashMastered[card.id] ? '✅ Đã thuộc' : '🔄 Đang ôn';
+      updateFcButtons();
+    }
+
+    function changeCard(fn) {
+      if (fcTransitioning) return;
+      if (isFlipped) {
+        fcTransitioning = true;
+        isFlipped = false;
+        document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+        updateFcButtons();
+        fcChangeTimer = setTimeout(() => {
+          fcChangeTimer = null;
+          if (!fcTransitioning) return;
+          fn(); fcTransitioning = false; renderFlashcard();
+        }, 260);
+      } else { fn(); renderFlashcard(); }
+    }
+    function flipFlashcard() {
+      if (!filteredCards.length || fcTransitioning) return;
+      isFlipped = !isFlipped;
+      document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', isFlipped);
+      updateFcButtons();
+    }
+    function nextFlashcard() { if (filteredCards.length) changeCard(() => { flashIdx = (flashIdx + 1) % filteredCards.length; }); }
+    function prevFlashcard() { if (filteredCards.length) changeCard(() => { flashIdx = (flashIdx - 1 + filteredCards.length) % filteredCards.length; }); }
+    function shuffleFlashcards() {
+      clearTimeout(fcChangeTimer); fcChangeTimer = null; fcTransitioning = false;
+      filteredCards = shuf(filteredCards); flashIdx = 0; isFlipped = false;
+      renderFlashcard(); showToast('Đã xáo trộn bộ thẻ!');
+    }
+
+    function markFlashcard(status) {
+      const card = filteredCards[flashIdx];
+      if (!card || fcTransitioning) return;
+      if (!isFlipped) {
+        showToast('👁️ Hãy lật thẻ kiểm tra đáp án trước khi chấm!');
+        flipFlashcard();
+        return;
+      }
+      const s = srs(card.id);
+      if (status) { s.box = Math.min(s.box + 1, 3); s.due = Date.now() + SRS_STEPS[s.box]; appState.flashMastered[card.id] = true; }
+      else { s.box = 0; s.miss++; s.due = Date.now() + SRS_STEPS[0]; appState.flashMastered[card.id] = false; }
+      saveState();
+      fx(status ? 'ok' : 'bad');
+      showToast(status ? `Đã thuộc ✅ — hẹn ôn lại sau ${SRS_LABELS[s.box]}` : 'Cần ôn lại 🔄 — đưa về cuối vòng');
+      if (flashFilter === 'DUE') {
+        changeCard(() => {
+          filteredCards.splice(flashIdx, 1);
+          if (!status) filteredCards.push(card);
+          if (flashIdx >= filteredCards.length) flashIdx = 0;
+        });
+      } else nextFlashcard();
+    }
+
+    function renderCheatSdg() {
+      document.getElementById('cheat-sdg').innerHTML = SDGS.map(g => `<li><strong>${g.n}.</strong> ${g.vi}</li>`).join('');
+    }
+
+    /* =====================================================================
+       SECTION 4: MCQ EXAM BANK — 66 HARDCODED QUESTIONS FROM SLIDES
+       ===================================================================== */
+    const MCQ_BANK = [
+      // Ch.1-3 (10 gốc + 5 mới từ slide Ch.3 = 15 câu)
+      { cat: 'Ch.1-3', q: 'Cấu trúc của môi trường bao gồm 3 phân hệ nào sau đây?', opts: ['Tự nhiên, Xã hội nhân văn và Nhân tạo', 'Tự nhiên, Kinh tế và Sinh học', 'Khí quyển, Thủy quyển và Thạch quyển', 'Tự nhiên, Xã hội và Công nghiệp'], ans: 0, exp: 'Môi trường gồm 3 phân hệ: Tự nhiên, Xã hội - nhân văn và Nhân tạo (lỗi hay gặp là quên Phân hệ Nhân tạo).' },
+      { cat: 'Ch.1-3', q: 'Thứ tự đúng của các hình thái kinh tế trong lịch sử phát triển xã hội loài người là:', opts: ['Săn bắt → Hái lượm → Nông nghiệp → Công nghiệp', 'Hái lượm → Săn bắt → Nông nghiệp → Công nghiệp', 'Hái lượm → Nông nghiệp → Săn bắt → Công nghiệp', 'Nông nghiệp → Hái lượm → Săn bắt → Công nghiệp'], ans: 1, exp: 'Thứ tự chuẩn trong slide: Hái lượm → Săn bắt → Nông nghiệp → Công nghiệp.' },
+      { cat: 'Ch.1-3', q: 'Phát biểu nào sau đây ĐÚNG về dòng năng lượng và chu trình vật chất trong hệ sinh thái?', opts: ['Cả năng lượng và vật chất đều tuần hoàn khép kín', 'Năng lượng đi theo 1 chiều và tỏa nhiệt; vật chất tuần hoàn khép kín', 'Năng lượng tuần hoàn khép kín; vật chất đi theo 1 chiều', 'Sinh vật phân giải tạo ra năng lượng trực tiếp cho thực vật'], ans: 1, exp: 'Năng lượng luôn đi 1 chiều và tiêu hao dạng nhiệt; chỉ có vật chất vô cơ mới tuần hoàn khép kín.' },
+      { cat: 'Ch.1-3', q: 'Cặp nguyên tố nào sau đây thuộc Chu trình sinh địa hóa KHÔNG HOÀN HẢO?', opts: ['Cacbon (C) và Nitơ (N)', 'Photpho (P) và Lưu huỳnh (S)', 'Oxy (O) và Nitơ (N)', 'Cacbon (C) và Oxy (O)'], ans: 1, exp: 'Chu trình hoàn hảo là C, N (dạng khí chiếm ưu thế); không hoàn hảo là P, S (có chu kỳ lắng đọng đất đá).' },
+      { cat: 'Ch.1-3', q: 'Khoảng 90% lượng khí Ozon (O3) của khí quyển tập trung ở tầng nào?', opts: ['Tầng đối lưu', 'Tầng bình lưu', 'Tầng trung lưu', 'Tầng nhiệt'], ans: 1, exp: '90% O3 nằm ở tầng bình lưu (hấp thụ UV-B), chỉ 10% nằm ở tầng đối lưu.' },
+      { cat: 'Ch.1-3', q: 'Trong phân loại tài nguyên năng lượng, nhận định nào sau đây là CHÍNH XÁC?', opts: ['Năng lượng hạt nhân là năng lượng tái tạo và vĩnh cửu', 'Có tồn tại dạng năng lượng không tái tạo và vĩnh cửu', 'Năng lượng hạt nhân là không tái tạo và có giới hạn; Sinh khối là tái tạo và có giới hạn', 'Điện năng là dạng năng lượng sơ cấp'], ans: 2, exp: 'Không có loại "không tái tạo & vĩnh cửu". Hạt nhân = không tái tạo & có giới hạn; Sinh khối = tái tạo & có giới hạn.' },
+      { cat: 'Ch.1-3', q: 'Dạng năng lượng tái tạo nào có nhược điểm đặc thù là "vị trí khai thác bị hạn chế"?', opts: ['Năng lượng mặt trời', 'Năng lượng địa nhiệt', 'Năng lượng sinh khối', 'Năng lượng gió'], ans: 1, exp: 'Địa nhiệt chỉ khai thác hiệu quả ở các khu vực có hoạt động kiến tạo/mạch nước nóng địa chất phù hợp.' },
+      { cat: 'Ch.1-3', q: 'Khi phát triển chỉ kết hợp phân hệ Kinh tế và Xã hội mà bỏ qua Môi trường sẽ dẫn đến hậu quả gì?', opts: ['Phát triển bền vững toàn diện', 'Ô nhiễm và suy thoái môi trường', 'Tăng cường đa dạng sinh học', 'Ổn định hệ sinh thái tự nhiên'], ans: 1, exp: 'Phát triển bền vững bắt buộc cân bằng cả 3 trụ cột; bỏ qua môi trường sẽ gây ô nhiễm, suy thoái.' },
+      { cat: 'Ch.1-3', q: 'Tỷ lệ nước ngọt chiếm bao nhiêu phần trăm trong tổng lượng nước của thủy quyển?', opts: ['2,5%', '10%', '25%', '78%'], ans: 0, exp: 'Thủy quyển gồm 97,5% nước mặn và 2,5% nước ngọt (trong đó khoảng 69% là băng tuyết, 30% nước ngầm và 1% nước mặt).' },
+      { cat: 'Ch.1-3', q: 'Theo quy tắc số 3, 3 loại rừng chính ở Việt Nam gồm:', opts: ['Rừng nguyên sinh, rừng thứ sinh, rừng trồng', 'Rừng phòng hộ, rừng đặc dụng, rừng sản xuất', 'Rừng ngập mặn, rừng nhiệt đới, rừng ôn đới', 'Rừng đầu nguồn, rừng ven biển, rừng quốc gia'], ans: 1, exp: '3 loại rừng theo phân loại quản lý: Rừng phòng hộ, Rừng đặc dụng và Rừng sản xuất.' },
+      { cat: 'Ch.1-3', q: 'Phát biểu nào sau đây là NHƯỢC ĐIỂM (bẫy trắc nghiệm) của Năng lượng Thủy điện?', opts: ['Chi phí vận hành quá cao và không ổn định', 'Hồ chứa thủy điện vẫn phát thải khí nhà kính (CO2 và Metan) do ngập úng thực vật, gây xói mòn, lũ lụt', 'Khí Biogas khó lưu trữ và vận chuyển', 'Gây ô nhiễm tiếng ồn và nguy hại cho chim chóc'], ans: 1, exp: 'Thủy điện là năng lượng tái tạo đa mục tiêu nhưng hồ chứa vẫn phát thải CO2, CH4 và gây biến đổi dòng chảy/xói mòn.' },
+      { cat: 'Ch.1-3', q: 'Thách thức khi sử dụng Năng lượng Hạt nhân nằm ở 4 lĩnh vực nào?', opts: ['Nhiên liệu, chất thải phóng xạ, rủi ro tai nạn và chi phí cao', 'Tiếng ồn, diện tích rộng, thời tiết và vị trí khai thác', 'Phát thải CO2, mưa axit, khói mù quang hóa và cạn kiệt', 'Biogas khó lưu trữ, nguyên liệu phân tán, hiệu suất thấp và mùi hôi'], ans: 0, exp: 'Năng lượng hạt nhân không phát thải KNK nhưng đối mặt 4 thách thức: Nhiên liệu, chất thải, rủi ro và chi phí cao.' },
+      { cat: 'Ch.1-3', q: 'Ba đặc điểm cốt lõi của Sinh vật ngoại lai xâm hại là:', opts: ['Biên độ sinh thái hẹp, phát tán chậm, cạnh tranh yếu', 'Biên độ sinh thái rộng, phát tán nhanh, khả năng cạnh tranh lớn', 'Chỉ sống ở vùng cực, sinh sản chậm, không có thiên địch', 'Chỉ xuất hiện ở đô thị, dễ kiểm soát, có lợi cho nông nghiệp'], ans: 1, exp: 'Sinh vật ngoại lai xâm hại có biên độ sinh thái rộng, phát tán nhanh và khả năng cạnh tranh lớn lấn át loài bản địa.' },
+      { cat: 'Ch.1-3', q: 'Theo Mô hình Kim tự tháp giải pháp năng lượng (Chương 3), 3 tầng giải pháp từ đáy lên đỉnh gồm:', opts: ['Tiết kiệm năng lượng + Sử dụng năng lượng hiệu quả + Phát triển năng lượng tái tạo', 'Tăng khai thác than + Xây thủy điện + Nhập khẩu điện', 'Điện hạt nhân + Nhiệt điện khí + Thủy điện tích năng', 'Giảm giá điện + Trợ giá xăng dầu + Mở rộng lưới điện'], ans: 0, exp: 'Kim tự tháp giải pháp năng lượng gồm đủ 3 vế: Tiết kiệm năng lượng (đáy) → Sử dụng hiệu quả → Phát triển NL tái tạo (đỉnh).' },
+      { cat: 'Ch.1-3', q: 'Theo quy hoạch cơ cấu nguồn điện Việt Nam (slide Chương 3), xu hướng từ năm 2030 đến năm 2045 nào sau đây ĐÚNG?', opts: ['Nhiệt điện than tăng từ 18% lên 28%', 'Nhiệt điện than giảm (28% → 18%), Điện gió (14% → 22%) và Điện mặt trời (13% → 20%) tăng mạnh', 'Thủy điện tăng gấp đôi từ 9% lên 18%', 'Điện mặt trời giảm về 0%'], ans: 1, exp: 'Giai đoạn 2030 → 2045: Nhiệt điện than giảm (28% → 18%), Thủy điện giảm (18% → 9%), trong khi Điện gió (14% → 22%) và Điện mặt trời (13% → 20%) tăng mạnh.' },
+
+      // Ch.4 (13 câu)
+      { cat: 'Ch.4', q: 'Để tính chỉ số chất lượng nước Việt Nam (VN_WQI), cần tối thiểu bao nhiêu nhóm thông số và bắt buộc nhóm nào?', opts: ['Tối thiểu 02 nhóm, bắt buộc nhóm I', 'Tối thiểu 03 nhóm, bắt buộc nhóm IV với tối thiểu 03 thông số', 'Tối thiểu 04 nhóm, bắt buộc nhóm II', 'Tối thiểu 05 nhóm, không bắt buộc nhóm nào'], ans: 1, exp: 'Quy định VN_WQI: tối thiểu 03 nhóm thông số, bắt buộc có nhóm IV (thông số hữu cơ & dinh dưỡng) với tối thiểu 03 thông số.' },
+      { cat: 'Ch.4', q: 'Thông số BOD (Nhu cầu oxy sinh hóa) dùng để đo lường:', opts: ['Tổng chất rắn lơ lửng trong nước', 'Lượng oxy vi sinh vật cần để phân hủy chất hữu cơ dễ phân hủy sinh học', 'Lượng oxy hòa tan có sẵn trong nước', 'Tổng lượng kim loại nặng trong nước thải'], ans: 1, exp: 'BOD đặc trưng cho mức độ ô nhiễm chất hữu cơ dễ phân hủy sinh học.' },
+      { cat: 'Ch.4', q: 'Công nghệ TIÊN TIẾN trong xử lý nước thải hiện nay là:', opts: ['Keo tụ - Tạo bông', 'Xử lý sinh học', 'RO (Thẩm thấu ngược)', 'Cả 3 đáp án đều đúng'], ans: 2, exp: 'RO (lọc màng thẩm thấu ngược) là công nghệ tiên tiến bậc cao; Keo tụ-tạo bông và Xử lý sinh học là phương pháp truyền thống.' },
+      { cat: 'Ch.4', q: 'Trong chiến lược quản lý chất thải rắn 5R (Refuse, Reduce, Reuse, Recycle, ...), chữ R thứ 5 là:', opts: ['Repair (Sửa chữa)', 'Rot (Ủ phân hữu cơ)', 'Recover (Thu hồi)', 'Replace (Thay thế)'], ans: 1, exp: 'Chữ R thứ 5 trong 5R là Rot (Ủ phân rác hữu cơ).' },
+      { cat: 'Ch.4', q: 'Loại nhựa nào sau đây có nguồn gốc sinh khối nhưng KHÔNG phân hủy sinh học?', opts: ['PBS', 'PLA', 'Bio-PE', 'Tinh bột biến tính'], ans: 2, exp: 'Bio-PE sản xuất từ sinh khối (mía) nhưng cấu trúc hóa học giống PE truyền thống nên không phân hủy sinh học; PBS phân hủy sinh học được.' },
+      { cat: 'Ch.4', q: 'Vật dụng nào sau đây khi thải bỏ được xếp vào nhóm Chất thải nguy hại (CTNH)?', opts: ['Vỏ trái cây, rau củ', 'Giấy báo cũ', 'Điện thoại di động hỏng', 'Chai nhựa PET sạch'], ans: 2, exp: 'Điện thoại hỏng thuộc rác thải điện tử, chứa kim loại nặng và pin độc hại nên là CTNH.' },
+      { cat: 'Ch.4', q: 'Chất ô nhiễm nào sau đây là chất ô nhiễm THỨ CẤP trong không khí?', opts: ['CO phát thải trực tiếp từ ống khói xe', 'O3 tầng đối lưu hình thành do phản ứng quang hóa', 'Bụi đất đá từ công trường xây dựng', 'SO2 từ đốt than'], ans: 1, exp: 'Chất ô nhiễm thứ cấp không phát thải trực tiếp mà hình thành qua phản ứng hóa học trong khí quyển (như O3 mặt đất, mưa axit).' },
+      { cat: 'Ch.4', q: 'Chỉ số _______ được dùng để theo dõi chất lượng môi trường không khí?', opts: ['QCVN', 'WQI', 'AQI', 'TCVN'], ans: 2, exp: 'AQI (Air Quality Index) dùng để theo dõi chất lượng không khí; WQI dùng cho nước.' },
+      { cat: 'Ch.4', q: 'Hiện tượng Eutrophication (phú dưỡng hóa) xảy ra ở môi trường _____ khi lượng _____ và _____ bị dư thừa:', opts: ['khí / NOx / SO2', 'đất / amonia / nitrogen', 'nước / nitrate / phosphate', 'nước / amonia / phosphate'], ans: 2, exp: 'Phú dưỡng hóa xảy ra ở môi trường nước khi dư thừa chất dinh dưỡng nitrate và phosphate gây tảo nở hoa.' },
+      { cat: 'Ch.4', q: 'Chất phân tán dầu loại bỏ dầu khỏi bề mặt nước hoạt động bằng cách:', opts: ['Chia nhỏ các vệt dầu thành nhiều giọt nhỏ', 'Hấp phụ dầu lên bề mặt chất phân tán', 'Phân hủy các vệt dầu bằng phản ứng oxi hóa', 'Thúc đẩy bay hơi vệt dầu trên biển'], ans: 0, exp: 'Chất phân tán phá vỡ sức căng bề mặt, chia nhỏ vệt dầu thành nhiều giọt li ti để phân tán và phân hủy tự nhiên.' },
+      { cat: 'Ch.4', q: 'Tiêu chuẩn chất lượng nước thể hiện:', opts: ['Các chất vô cơ và hữu cơ trong nước', 'Các thông số hóa học của nước', 'Các thành phần của nguồn nước', 'Yêu cầu về chất lượng nước'], ans: 3, exp: 'Tiêu chuẩn chất lượng nước quy định các yêu cầu/ngưỡng giới hạn về chất lượng nước cho từng mục đích sử dụng.' },
+      { cat: 'Ch.4', q: 'Phân biệt Ô nhiễm môi trường (ONMT) và Suy thoái môi trường (STMT), phát biểu nào ĐÚNG?', opts: ['ONMT biểu hiện từ từ, STMT biểu hiện nhanh chóng', 'ONMT chủ yếu do xả thải chất ô nhiễm, STMT chủ yếu do khai thác quá mức', 'ONMT phân loại theo mức độ, STMT phân loại theo chất ô nhiễm', 'Cả hai chỉ giảm chất lượng không giảm số lượng'], ans: 1, exp: 'ONMT chủ yếu do đưa chất ô nhiễm vượt ngưỡng vào môi trường; STMT chủ yếu do khai thác tài nguyên quá mức làm suy giảm cả số lượng & chất lượng.' },
+      { cat: 'Ch.4', q: 'Nhựa nào sau đây được phân loại là nhựa sinh học có khả năng phân hủy sinh học?', opts: ['PVC', 'PBS', 'PET', 'PE'], ans: 1, exp: 'PBS (Polybutylene succinate) là nhựa sinh học có khả năng phân hủy sinh học; PVC, PET, PE là nhựa hóa thạch truyền thống.' },
+
+      // Ch.5 (15 câu)
+      { cat: 'Ch.5', q: 'Tầng Ozon ở bình lưu có vai trò đặc biệt quan trọng vì hấp thụ phần lớn tia bức xạ nào?', opts: ['Tia hồng ngoại', 'Tia UV-B', 'Sóng vô tuyến', 'Ánh sáng khả kiến'], ans: 1, exp: 'Tầng Ozon hấp thụ tia cực tím UV-B gây ung thư da và tổn hại sinh vật.' },
+      { cat: 'Ch.5', q: 'Hiện tượng "Đại dương ấm lên" được xếp vào nhóm nào khi phân tích Biến đổi khí hậu?', opts: ['Nguyên nhân của BĐKH', 'Biểu hiện của BĐKH', 'Giải pháp giảm thiểu', 'Giải pháp thích ứng'], ans: 1, exp: 'Chặt phá rừng/đốt hóa thạch = Nguyên nhân; Đại dương ấm lên/băng tan = Biểu hiện; Giảm ĐDSH/xâm nhập mặn = Tác động.' },
+      { cat: 'Ch.5', q: 'Hoạt động "Chặt phá rừng và cháy rừng tự nhiên" thuộc nhóm nào của Biến đổi khí hậu?', opts: ['Nguyên nhân của BĐKH', 'Biểu hiện của BĐKH', 'Tác động của BĐKH', 'Giải pháp thích ứng'], ans: 0, exp: 'Phá rừng/cháy rừng làm mất bể hấp thụ và phát thải CO2 nên là Nguyên nhân của BĐKH.' },
+      { cat: 'Ch.5', q: 'Giải pháp GIẢM THIỂU để ứng phó với biến đổi khí hậu trong hệ thống điện là:', opts: ['Kiên cố hóa hệ thống cột và đường dây dẫn điện', 'Trung hòa carbon', 'Sử dụng vật liệu xanh trong công trình đô thị', 'Nâng cao nền trạm biến áp chống ngập'], ans: 1, exp: 'Trung hòa carbon nhằm cắt giảm phát thải KNK (Giảm thiểu); Kiên cố hóa cột điện là Thích ứng.' },
+      { cat: 'Ch.5', q: 'Giải pháp nào sau đây vừa mang tính GIẢM THIỂU vừa mang tính THÍCH ỨNG với BĐKH trong ngành giao thông?', opts: ['Nâng cao nền đường, tạo hành lang thoát nước', 'Ứng dụng AI phân luồng giao thông thông minh theo thời gian thực', 'Quy hoạch cơ sở hạ tầng cho giao thông phi cơ giới', 'Chuyển đổi sang phương tiện thuần điện'], ans: 1, exp: 'AI phân luồng vừa giảm ùn tắc/khí thải (Giảm thiểu) vừa điều hướng tránh ngập lụt/sự cố thời tiết (Thích ứng).' },
+      { cat: 'Ch.5', q: 'Hoạt động "Dạy bơi cho trẻ em vùng lũ" và "Không xây dựng hạ tầng trong khoảng 3m so với đỉnh thủy triều" thuộc nhóm giải pháp nào?', opts: ['Giải pháp Giảm thiểu (Mitigation)', 'Giải pháp Thích ứng (Adaptation)', 'Giải pháp Trung hòa carbon', 'Giải pháp Kinh tế tuần hoàn'], ans: 1, exp: 'Cả hai đều giúp tăng cường khả năng chống chịu và thích nghi trước tác động BĐKH (Thích ứng).' },
+      { cat: 'Ch.5', q: 'Tác động "Xâm nhập mặn và suy giảm đa dạng sinh học" được xếp vào nhóm nào?', opts: ['Nguyên nhân của BĐKH', 'Biểu hiện của BĐKH', 'Tác động của BĐKH', 'Giải pháp giảm thiểu'], ans: 2, exp: 'Xâm nhập mặn và giảm ĐDSH là Tác động (hệ quả) của BĐKH lên hệ sinh thái và đời sống.' },
+      { cat: 'Ch.5', q: 'Chọn đáp án KHÔNG ĐÚNG: Khí nhà kính Mêtan (CH4) phát sinh chủ yếu từ:', opts: ['Cháy rừng', 'Các đầm lầy', 'Bãi chôn lấp chất thải rắn', 'Canh tác lúa nước'], ans: 0, exp: 'CH4 phát sinh chủ yếu từ quá trình phân hủy yếm khí ở đầm lầy, ruộng lúa nước, bãi chôn lấp rác và chăn nuôi (không phải cháy rừng).' },
+      { cat: 'Ch.5', q: 'Khí _____ được tạo ra khi vi khuẩn phân hủy các hợp chất nitrat trong đất và trong đại dương:', opts: ['CO2', 'CH4', 'H2O', 'N2O'], ans: 3, exp: 'N2O (Dinitơ oxit) sinh ra từ quá trình vi sinh vật phân hủy hợp chất nitrat/phân đạm trong đất và đại dương.' },
+      { cat: 'Ch.5', q: '"Cháy rừng do tự nhiên" và "Suy thoái rừng" thuộc nhóm nào của BĐKH toàn cầu?', opts: ['Nguyên nhân và tác động của BĐKH toàn cầu', 'Tác động và biểu hiện của BĐKH toàn cầu', 'Biểu hiện của BĐKH toàn cầu', 'Nguyên nhân và biểu hiện của BĐKH toàn cầu'], ans: 0, exp: 'Cháy rừng tự nhiên phát thải CO2 (Nguyên nhân), còn suy thoái rừng là hệ quả (Tác động) của BĐKH.' },
+      { cat: 'Ch.5', q: 'Hiện tượng "Sa mạc hóa" thuộc nhóm nào sau đây?', opts: ['Biểu hiện và tác động của BĐKH', 'Biểu hiện của BĐKH', 'Tác động của BĐKH toàn cầu', 'Nguyên nhân gây BĐKH'], ans: 2, exp: 'Sa mạc hóa là một trong các Tác động (hệ quả) nghiêm trọng của biến đổi khí hậu lên tài nguyên đất.' },
+      { cat: 'Ch.5', q: 'Chọn đáp án KHÔNG ĐÚNG: Nhóm giải pháp thích ứng với BĐKH trong ngành lâm nghiệp là:', opts: ['Tăng khả năng phục hồi của rừng', 'Làm cho rừng thích ứng với sự BĐKH', 'Tăng khả năng chống chịu', 'Tích cực trồng rừng'], ans: 3, exp: 'Tích cực trồng rừng để tăng bể hấp thụ carbon thuộc nhóm giải pháp GIẢM THIỂU, không phải thích ứng.' },
+      { cat: 'Ch.5', q: 'Nhóm giải pháp THÍCH ỨNG với BĐKH trong ngành nông nghiệp hiện nay là:', opts: ['Nghiên cứu, sử dụng giống cây trồng phù hợp', 'Giảm thải khí nhà kính', 'Sử dụng phân bón hữu cơ', 'Trồng cây để lưu giữ carbon'], ans: 0, exp: 'Chọn giống cây trồng chịu hạn/chịu mặn phù hợp giúp chống chịu tác động BĐKH (Thích ứng).' },
+      { cat: 'Ch.5', q: 'Dấu chân carbon của một sản phẩm được tính toán trong phạm vi nào?', opts: ['Toàn bộ vòng đời sản phẩm', 'Chỉ phát thải từ năng lượng sản xuất', 'Chỉ phát thải khai thác nguyên liệu thô', 'Chỉ quy trình sản xuất tại nhà máy'], ans: 0, exp: 'Product Carbon Footprint (PCF) tính tổng KNK phát sinh trong toàn bộ vòng đời sản phẩm (từ nôi đến mộ).' },
+      { cat: 'Ch.5', q: 'Một doanh nghiệp phát thải 50.000 tấn KNK/năm, nếu áp dụng phát thải ròng bằng 0 (NET ZERO) thì có được mua tín chỉ carbon không, tối đa bao nhiêu?', opts: ['Không vì tổng phát thải phải bằng 0', 'Có, được mua tối đa 5.000 tấn (10%)', 'Có, được mua tối đa 2.500 tấn (5%)', 'Không, bắt buộc đổi công nghệ để không phát thải'], ans: 1, exp: 'NET ZERO yêu cầu cắt giảm tối thiểu 90% phát thải thực tế và chỉ được mua tín chỉ bù đắp tối đa 10% (10% × 50.000 = 5.000 tấn).' },
+
+      // Ch.6 (12 câu)
+      { cat: 'Ch.6', q: 'Trong công thức tính Chỉ số bền vững địa phương LSI (Nath & Talay), trọng số C3 của chỉ thị "Tỷ lệ số dân được dùng nước sạch" bằng bao nhiêu?', opts: ['1', '2', '3', '4'], ans: 3, exp: 'Dãy trọng số chuẩn LSI là C1=2, C2=2, C3=4 (Nước sạch), C4=3, C5=1 (tổng = 12).' },
+      { cat: 'Ch.6', q: 'Một địa phương có 5 chỉ thị LSI lần lượt là I1=0.8, I2=0.9, I3=0.7, I4=0.6, I5=0.5. Giá trị LSI và mức độ bền vững là:', opts: ['LSI = 0.708 — Khá bền vững', 'LSI = 0.708 — Bền vững tiềm năng', 'LSI = 0.550 — Trung bình', 'LSI = 0.820 — Bền vững'], ans: 0, exp: 'LSI = (0.8×2 + 0.9×2 + 0.7×4 + 0.6×3 + 0.5×1)/12 = 8.5/12 = 0.708 → thuộc [0.60, 0.80): Khá bền vững.' },
+      { cat: 'Ch.6', q: 'Trong Thước đo độ bền vững BS, một dự án có tổng Phúc lợi xã hội Ih = 57.8 và Phúc lợi sinh thái Ie = 55.14. Dự án thuộc vùng nào?', opts: ['Vùng không bền vững tiềm tàng (20–40)', 'Vùng bền vững trung bình (40–60)', 'Vùng bền vững tiềm năng (60–80)', 'Vùng bền vững (80–100)'], ans: 1, exp: 'min(57.8, 55.14) = 55.14 thuộc khoảng 40–60 → Vùng bền vững trung bình.' },
+      { cat: 'Ch.6', q: 'Một dự án có tổng Ih = 18.92 và tổng Ie = 65.80. Theo nguyên tắc thước đo BS, dự án nằm ở vùng nào?', opts: ['Vùng không bền vững (0–20)', 'Vùng không bền vững tiềm tàng (20–40)', 'Vùng bền vững trung bình (40–60)', 'Vùng bền vững tiềm năng (60–80)'], ans: 0, exp: 'Nguyên tắc BS: trục thấp hơn khống chế. min(18.92, 65.80) = 18.92 → Vùng không bền vững (0–20).' },
+      { cat: 'Ch.6', q: 'Mục tiêu Phát triển Bền vững số 6 (SDG 6) có tên là gì?', opts: ['Năng lượng sạch với giá thành hợp lý', 'Nước sạch và vệ sinh', 'Bình đẳng giới', 'Hành động về khí hậu'], ans: 1, exp: 'SDG 6 = Nước sạch và vệ sinh (Clean Water and Sanitation).' },
+      { cat: 'Ch.6', q: 'Mục tiêu Phát triển Bền vững số 13 (SDG 13) có tên là gì?', opts: ['Tiêu thụ và sản xuất có trách nhiệm', 'Hành động về khí hậu', 'Tài nguyên và môi trường biển', 'Hòa bình, công lý và các thể chế mạnh mẽ'], ans: 1, exp: 'SDG 13 = Hành động về khí hậu (Climate Action).' },
+      { cat: 'Ch.6', q: 'Mục tiêu Phát triển Bền vững số 12 (SDG 12) có tên là gì?', opts: ['Các thành phố và cộng đồng bền vững', 'Tiêu thụ và sản xuất có trách nhiệm', 'Giảm bất bình đẳng', 'Quan hệ đối tác vì các mục tiêu'], ans: 1, exp: 'SDG 12 = Tiêu thụ và sản xuất có trách nhiệm (Responsible Consumption and Production).' },
+      { cat: 'Ch.6', q: 'Thước đo độ bền vững BS (Barometer of Sustainability) do tổ chức nào đề xuất và năm nào?', opts: ['IUCN năm 1994', 'Nath và Talay năm 1998', 'Liên Hợp Quốc năm 2015', 'UNESCO năm 1987'], ans: 0, exp: 'Thước đo BS do Liên minh Bảo tồn Thiên nhiên Quốc tế (IUCN) đề xuất năm 1994; LSI do Nath & Talay đề xuất năm 1998.' },
+      { cat: 'Ch.6', q: 'Khi so sánh độ bền vững các cộng đồng khác nhau (nông thôn, đô thị) bằng chỉ số LSI, nguyên tắc nào ĐÚNG?', opts: ['Bắt buộc dùng cùng 1 bộ chỉ thị giống hệt nhau', 'LSI gồm chỉ thị riêng cho từng kiểu hệ thống MT và có thể dùng chỉ thị tương đương thay thế', 'Chỉ áp dụng cho đô thị', 'Không cần trọng số'], ans: 1, exp: 'LSI linh hoạt theo từng kiểu hệ thống môi trường và cho phép thay thế bằng chỉ thị tương đương phù hợp địa phương.' },
+      { cat: 'Ch.6', q: 'Mục tiêu Phát triển Bền vững số 7 (SDG 7) và số 14 (SDG 14) lần lượt là:', opts: ['Nước sạch & vệ sinh / Tài nguyên đất liền', 'Năng lượng sạch với giá thành hợp lý / Tài nguyên và môi trường biển', 'Công việc tốt & tăng trưởng KT / Hành động về khí hậu', 'Giảm bất bình đẳng / Hòa bình, công lý'], ans: 1, exp: 'SDG 7 = Năng lượng sạch với giá thành hợp lý; SDG 14 = Tài nguyên và môi trường biển (Life Below Water).' },
+      { cat: 'Ch.6', q: 'Trong công thức LSI (Nath & Talay), tổng trọng số 5 chỉ thị bằng bao nhiêu và chỉ thị nào có trọng số lớn thứ hai (C = 3)?', opts: ['Tổng = 10 / I1', 'Tổng = 12 / I4 (Ngày không ô nhiễm khí)', 'Tổng = 12 / I3 (Nước sạch)', 'Tổng = 100 / I2'], ans: 1, exp: 'Tổng trọng số = 2+2+4+3+1 = 12. Trọng số lớn nhất là I3 (C=4), lớn thứ hai là I4 (C=3: Ngày không ô nhiễm khí).' },
+      { cat: 'Ch.6', q: 'Trong thước đo BS, một dự án có tổng Ih = 84.5 và tổng Ie = 62.0. Dự án thuộc vùng nào?', opts: ['Vùng bền vững (80–100)', 'Vùng bền vững tiềm năng (60–80)', 'Vùng bền vững trung bình (40–60)', 'Vùng không bền vững tiềm tàng (20–40)'], ans: 1, exp: 'Lấy trục thấp hơn: min(84.5, 62.0) = 62.0 thuộc khoảng 60–80 → Vùng bền vững tiềm năng.' },
+
+      // Ch.7 (10 gốc + 1 mới từ slide 1.6 = 11 câu)
+      { cat: 'Ch.7', q: 'Nhóm công cụ quản lý môi trường nào phát huy hiệu quả cao nhất trong nền kinh tế thị trường?', opts: ['Công cụ luật pháp - chính sách', 'Công cụ kinh tế (thuế, phí môi trường...)', 'Công cụ giáo dục - truyền thông', 'Công cụ kỹ thuật quan trắc'], ans: 1, exp: 'Công cụ kinh tế (thuế, phí, ký quỹ...) tác động trực tiếp vào chi phí/lợi nhuận nên rất hiệu quả trong kinh tế thị trường.' },
+      { cat: 'Ch.7', q: 'Đánh giá tác động môi trường (ĐTM), quan trắc môi trường, GIS và kiểm toán môi trường thuộc nhóm công cụ nào?', opts: ['Công cụ luật pháp - chính sách', 'Công cụ kinh tế', 'Công cụ kỹ thuật quản lý (Công cụ hỗ trợ)', 'Công cụ giáo dục'], ans: 2, exp: 'Đây là các công cụ kỹ thuật quản lý (công cụ hỗ trợ), không điều chỉnh trực tiếp hoạt động sản xuất.' },
+      { cat: 'Ch.7', q: 'Công cụ điều chỉnh vĩ mô giúp Nhà nước điều chỉnh các hoạt động sản xuất phát sinh ô nhiễm là:', opts: ['Pháp luật và chính sách', 'Hệ thống GIS', 'Chiến dịch truyền thông', 'Phân loại rác tại nguồn'], ans: 0, exp: 'Pháp luật và chính sách là công cụ điều chỉnh vĩ mô của Nhà nước.' },
+      { cat: 'Ch.7', q: 'Quy định hành chính, quy định xử phạt và công cụ kinh tế được xếp vào nhóm nào theo tính chất tác động?', opts: ['Công cụ hỗ trợ', 'Công cụ hành động', 'Công cụ kỹ thuật', 'Công cụ dự báo'], ans: 1, exp: 'Công cụ hành động có tác động trực tiếp tới hoạt động kinh tế - xã hội.' },
+      { cat: 'Ch.7', q: 'Hoạt động tuyên truyền, đào tạo nhằm nâng cao nhận thức cộng đồng về bảo vệ môi trường thuộc nhóm công cụ nào?', opts: ['Công cụ kinh tế', 'Công cụ kỹ thuật quản lý', 'Công cụ giáo dục - truyền thông', 'Công cụ luật pháp'], ans: 2, exp: 'Nâng cao nhận thức, đào tạo thuộc nhóm công cụ Giáo dục - Truyền thông.' },
+      { cat: 'Ch.7', q: 'Xét theo tính chất quản lý, quản lý môi trường được chia thành 3 nội dung nào?', opts: ['Quản lý chất lượng MT, quản lý kỹ thuật MT và quản lý kế hoạch MT', 'Quản lý đất, nước và không khí', 'Quản lý nhà nước, doanh nghiệp và cộng đồng', 'Quản lý hành chính, tài chính và nhân sự'], ans: 0, exp: 'Theo tính chất, QLMT gồm 3 nội dung: Quản lý chất lượng môi trường, Quản lý kỹ thuật môi trường và Quản lý kế hoạch môi trường.' },
+      { cat: 'Ch.7', q: 'Trong "Thang quản lý môi trường" (Chương 7), bậc cao nhất ở đỉnh thang là gì?', opts: ['Xử lý chất thải và nước thải', 'Giám sát và kiểm toán môi trường', 'Hệ quản lý môi trường', 'Hệ sinh thái công nghiệp'], ans: 3, exp: 'Đỉnh cao nhất của Thang quản lý môi trường là Hệ sinh thái công nghiệp (tuần hoàn chất thải/năng lượng giữa các nhà máy).' },
+      { cat: 'Ch.7', q: 'Công cụ Luật pháp – Chính sách trong quản lý môi trường bao gồm:', opts: ['Văn bản luật quốc tế, luật quốc gia, văn bản dưới luật, kế hoạch và chính sách MT', 'Thuế môi trường, phí xả thải và ký quỹ', 'ĐTM, quan trắc và xử lý chất thải', 'Tuyên truyền, giáo dục cộng đồng'], ans: 0, exp: 'Luật pháp – Chính sách gồm hệ thống văn bản luật quốc tế, luật quốc gia, văn bản dưới luật và các chiến lược/kế hoạch MT.' },
+      { cat: 'Ch.7', q: 'Công cụ Kinh tế trong quản lý môi trường tác động trực tiếp vào yếu tố nào?', opts: ['Thu nhập bằng tiền (chi phí/lợi nhuận) của hoạt động sản xuất kinh doanh', 'Chỉ kiểm soát kỹ thuật tại cửa xả', 'Chỉ vận động doanh nghiệp tự nguyện', 'Thay thế hoàn toàn pháp luật'], ans: 0, exp: 'Công cụ kinh tế đánh trực tiếp vào chi phí và lợi nhuận bằng tiền để khuyến khích giảm phát thải.' },
+      { cat: 'Ch.7', q: 'Theo xu hướng quản lý môi trường tại Việt Nam (Chương 7), chất thải nguy hại và chất thải bệnh viện phải được xử lý thế nào?', opts: ['Chôn lấp chung với rác sinh hoạt', 'Phải thu gom và xử lý riêng', 'Chỉ cần tái chế toàn bộ', 'Pha loãng trước khi xả thải'], ans: 1, exp: 'Chất thải nguy hại và chất thải y tế/bệnh viện bắt buộc phải phân loại, thu gom và xử lý riêng biệt.' },
+      { cat: 'Ch.7', q: 'Đặc trưng cốt lõi của Công cụ quản lý môi trường (Mục 1.6 slide Chương 7) là:', opts: ['Tổng hợp các biện pháp hoạt động về luật, chính sách, kinh tế, kỹ thuật, xã hội nhằm bảo vệ môi trường và phát triển kinh tế, xã hội', 'Chỉ bao gồm các quy định xử phạt hành chính của cơ quan nhà nước', 'Chỉ áp dụng các thiết bị quan trắc tự động tại nhà máy', 'Thay thế hoàn toàn luật bảo vệ môi trường bằng tự nguyện cộng đồng'], ans: 0, exp: 'Đặc trưng công cụ QLMT là sự tổng hợp đồng bộ các biện pháp luật, chính sách, kinh tế, kỹ thuật và xã hội để BVMT và phát triển KT-XH.' }
+    ];
+    MCQ_BANK.forEach((q, i) => { q.id = 'q' + i; });
+
+    let mcqMode = 'practice', mcqList = [], mcqIdx = 0, mcqAnswers = {}, mcqFlags = {}, qTimes = {}, qWarned = {};
+    let qStart = 0, mcqTimerId = null, mcqEndAt = 0, lastWrong = [], mcqFinished = false, paletteExpanded = false, _autoNextTimer = null;
+
+    const NO_SHUFFLE = /cả \d đáp án|tất cả các đáp án/i;
+    function prepQ(q) {
+      if (q.dyn) return q;
+      if (q.opts.some(o => NO_SHUFFLE.test(o)) || q.opts.every(o => /^[\d.,%\s]+$/.test(o))) return { ...q };
+      const order = shuf(q.opts.map((_, i) => i));
+      return { ...q, opts: order.map(i => q.opts[i]), ans: order.indexOf(q.ans) };
+    }
+
+    function mk(type, q, correct, wrongs, exp) {
+      const opts = shuf([correct, ...wrongs]);
+      return { cat: 'Ch.6', dyn: type, q, opts, ans: opts.indexOf(correct), exp };
+    }
+
+    function genLsi(forceBand) {
+      const b = forceBand != null ? forceBand : Math.floor(Math.random() * 5);
+      const f = (v, w) => v.reduce((s, x, i) => s + x * w[i], 0) / w.reduce((a, c) => a + c, 0);
+      for (let attempt = 0; attempt < 60; attempt++) {
+        const { v, ex } = genLsiValsForBand(b);
+        const cands = [
+          f(v, [1, 1, 1, 1, 1]), f(v, [2, 2, 3, 4, 1]), f(v, [4, 3, 2, 2, 1]), f(v, [1, 2, 3, 4, 2]),
+          clamp(ex + 0.065, 0.03, 0.98), clamp(ex - 0.065, 0.03, 0.98), clamp(ex + 0.12, 0.03, 0.98), clamp(ex - 0.12, 0.03, 0.98)
+        ];
+        const alts = [];
+        for (const c of cands) {
+          const c3 = +c.toFixed(3);
+          if (Math.abs(c3 - +ex.toFixed(3)) >= 0.015 && alts.every(a => Math.abs(c3 - +a.toFixed(3)) >= 0.015)) {
+            alts.push(c);
+            if (alts.length === 3) break;
+          }
+        }
+        if (alts.length === 3) {
+          const fmt = x => `LSI = ${x.toFixed(3)} — ${LSI_NAMES[lsiIdx(x)]}`;
+          return mk('lsi', `Một địa phương có 5 chỉ thị: I1=${v[0]}, I2=${v[1]}, I3=${v[2]}, I4=${v[3]}, I5=${v[4]}. Giá trị LSI (làm tròn 3 chữ số) và mức độ bền vững là:`,
+            fmt(ex), alts.map(fmt), `LSI = (${v.map((x, i) => x + '×' + LW[i]).join(' + ')})/12 = ${ex.toFixed(3)} → ${LSI_NAMES[lsiIdx(ex)]}. Trọng số 2-2-4-3-1.`);
+        }
+      }
+      const { v, ex } = genLsiValsForBand(b);
+      const alts = [clamp(ex + 0.06, 0.03, 0.97), clamp(ex - 0.06, 0.03, 0.97), clamp(ex + 0.13, 0.03, 0.97)];
+      const fmt = x => `LSI = ${x.toFixed(3)} — ${LSI_NAMES[lsiIdx(x)]}`;
+      return mk('lsi', `Một địa phương có 5 chỉ thị: I1=${v[0]}, I2=${v[1]}, I3=${v[2]}, I4=${v[3]}, I5=${v[4]}. Giá trị LSI (làm tròn 3 chữ số) và mức độ bền vững là:`,
+        fmt(ex), alts.map(fmt), `LSI = (${v.map((x, i) => x + '×' + LW[i]).join(' + ')})/12 = ${ex.toFixed(3)} → ${LSI_NAMES[lsiIdx(ex)]}. Trọng số 2-2-4-3-1.`);
+    }
+
+    function genBs(forceBand) {
+      const b = forceBand != null ? forceBand : Math.floor(Math.random() * 5);
+      const pair = genBsPairStratified(b);
+      const H = pair.ih.reduce((a, c) => a + c, 0) * 20;
+      const E = pair.ie.reduce((a, c) => a + c, 0) * 20;
+      const m = Math.min(H, E);
+      const correct = BS_NAMES[bsIdx(m)];
+      const trap = [BS_NAMES[bsIdx(Math.max(H, E))], BS_NAMES[bsIdx((H + E) / 2)]].filter((n, i, a) => n !== correct && a.indexOf(n) === i);
+      const wrongs = [...trap, ...shuf(BS_NAMES.filter(n => n !== correct && !trap.includes(n)))].slice(0, 3);
+      return mk('bs', `Dự án có I_h = ${pair.ih.join('; ')} và I_e = ${pair.ie.join('; ')} (mỗi chỉ thị tỷ trọng 20). Dự án thuộc vùng nào của thước đo BS?`,
+        correct, wrongs, `Tổng I_h = ${H.toFixed(2)}; Tổng I_e = ${E.toFixed(2)} → lấy trục thấp hơn: min = ${m.toFixed(2)} → ${correct}.`);
+    }
+
+    function genW() {
+      const i = Math.floor(Math.random() * 5), ind = LSI_INDICATORS[i], opts = ['1', '2', '3', '4'];
+      return { cat: 'Ch.6', dyn: 'w', q: `Trọng số C_i của chỉ thị "${ind.name}" trong công thức LSI là:`, opts, ans: opts.indexOf(String(ind.w)), exp: `Dãy trọng số C1..C5 = 2-2-4-3-1 (tổng 12). ${ind.code} có C = ${ind.w}.` };
+    }
+
+    function genSdg() {
+      const g = pick(SDGS), d = shuf(SDGS.filter(x => x.n !== g.n)).slice(0, 3);
+      if (Math.random() < 0.5) return mk('sdg', `Mục tiêu Phát triển Bền vững số ${g.n} (SDG ${g.n}) có tên là gì?`, g.vi, d.map(x => x.vi), `SDG ${g.n} = ${g.vi} (${g.en}).`);
+      return mk('sdg', `Mục tiêu "${g.vi}" là SDG số mấy?`, 'SDG ' + g.n, d.map(x => 'SDG ' + x.n), `${g.vi} (${g.en}) = SDG ${g.n}.`);
+    }
+
+    const GEN = { lsi: genLsi, bs: genBs, w: genW, sdg: genSdg };
+    function genSet(spec) {
+      const out = [], seen = new Set();
+      for (const k in spec) {
+        let n = spec[k], tries = 0, bi = 0;
+        const bands = (k === 'lsi' || k === 'bs') ? shuf([0, 1, 2, 3, 4]) : null;
+        while (n > 0 && tries++ < 300) {
+          const q = GEN[k](bands ? bands[bi % 5] : undefined);
+          if (seen.has(q.q)) continue;
+          seen.add(q.q); out.push(q); bi++; n--;
+        }
+      }
+      return shuf(out);
+    }
+
+    // Wrong bank & Stats
+    function wrongCount() { return Object.keys(appState.wrongBank).length + Object.values(appState.dynMiss).reduce((a, b) => a + b, 0); }
+    function recQ(q, ok) {
+      const cs = appState.chapStat[q.cat] || (appState.chapStat[q.cat] = { c: 0, t: 0 });
+      cs.t++; if (ok) cs.c++;
+      if (q.id) {
+        const w = appState.wrongBank;
+        if (!ok) { const e = w[q.id] || (w[q.id] = { miss: 0, streak: 0 }); e.miss++; e.streak = 0; }
+        else if (w[q.id]) { w[q.id].streak++; if (w[q.id].streak >= 2) delete w[q.id]; }
+      } else if (q.dyn) {
+        const d = appState.dynMiss[q.dyn] || 0;
+        appState.dynMiss[q.dyn] = ok ? Math.max(0, d - 1) : d + 1;
+      }
+      saveState();
+    }
+
+    function hasSession() { try { return !!localStorage.getItem(SESS_KEY); } catch (e) { return false; } }
+    function saveSession() {
+      try {
+        if (document.getElementById('mcq-active').classList.contains('hidden') || mcqFinished) return;
+        localStorage.setItem(SESS_KEY, JSON.stringify({
+          mode: mcqMode, list: mcqList, ans: mcqAnswers, flags: mcqFlags,
+          idx: mcqIdx, endAt: mcqEndAt, qt: qTimes, badge: document.getElementById('mcq-mode-badge').textContent
+        }));
+      } catch (e) {
+        warnStorageFailure('bài thi đang làm dở');
+      }
+    }
+    function clearSession() { try { localStorage.removeItem(SESS_KEY); } catch (e) {} }
+
+    function validSavedQuestion(q) {
+      return isRecord(q) && typeof q.q === 'string' && Array.isArray(q.opts) &&
+        q.opts.length === 4 && q.opts.every(x => typeof x === 'string') &&
+        Number.isInteger(q.ans) && q.ans >= 0 && q.ans < 4 &&
+        typeof q.exp === 'string' && typeof q.cat === 'string';
+    }
+    function resumeMcq() {
+      let s = null;
+      try { s = JSON.parse(localStorage.getItem(SESS_KEY)); } catch (e) {}
+      const valid = isRecord(s) &&
+        ['exam', 'practice', 'review'].includes(s.mode) &&
+        Array.isArray(s.list) && s.list.length > 0 && s.list.length <= 100 &&
+        s.list.every(validSavedQuestion) &&
+        Number.isInteger(s.idx) && s.idx >= 0 && s.idx < s.list.length &&
+        (s.mode !== 'exam' || (Number.isFinite(Number(s.endAt)) && Number(s.endAt) > 0));
+      if (!valid) {
+        clearSession(); renderSetupExtras();
+        showToast('⚠️ Bản lưu bài làm không hợp lệ đã được bỏ qua.');
+        return;
+      }
+
+      const normalizeIndexMap = (value, predicate) => {
+        if (!isRecord(value)) return {};
+        return Object.fromEntries(Object.entries(value).filter(([k, v]) => /^\d+$/.test(k) && predicate(v)));
+      };
+      clearInterval(mcqTimerId);
+      clearTimeout(_autoNextTimer);
+      mcqFinished = false;
+      mcqMode = s.mode;
+      mcqList = s.list;
+      mcqAnswers = normalizeIndexMap(s.ans, v => Number.isInteger(v) && v >= 0 && v < 4);
+      mcqFlags = normalizeIndexMap(s.flags, v => v === true);
+      mcqIdx = clamp(s.idx, 0, mcqList.length - 1);
+      mcqEndAt = Number(s.endAt) || 0;
+      qTimes = Object.fromEntries(Object.entries(isRecord(s.qt) ? s.qt : {})
+        .filter(([k, v]) => /^\d+$/.test(k) && Number.isFinite(Number(v)) && Number(v) >= 0)
+        .map(([k, v]) => [k, Number(v)]));
+      qWarned = {}; qStart = Date.now();
+      paletteExpanded = mcqList.length <= 25;
+      const isExam = mcqMode === 'exam';
+      document.getElementById('mcq-mode-badge').textContent = typeof s.badge === 'string' ? s.badge : 'Tiếp tục';
+      document.getElementById('mcq-timer').classList.toggle('hidden', !isExam);
+      document.getElementById('btn-submit-exam').classList.toggle('hidden', !isExam);
+      document.getElementById('mcq-pace').classList.toggle('hidden', !isExam);
+      document.getElementById('mcq-setup').classList.add('hidden');
+      document.getElementById('mcq-result').classList.add('hidden');
+      document.getElementById('mcq-active').classList.remove('hidden');
+      syncAwake();
+      renderMcqQuestion();
+      if (isExam) {
+        if (mcqEndAt <= Date.now()) { showToast('⏰ Bài thi đã hết giờ — tự nộp bài'); finishMcq(); return; }
+        tickMcq(); mcqTimerId = setInterval(tickMcq, 500);
+      }
+    }
+
+    function renderSetupExtras() {
+      document.getElementById('btn-resume').classList.toggle('hidden', !hasSession());
+      const ch = document.getElementById('mcq-chapter-select').value;
+      const byCh = /^Ch\./.test(ch);
+      const n = byCh
+        ? Object.keys(appState.wrongBank).filter(id => (MCQ_BANK.find(q => q.id === id) || {}).cat === ch).length
+          + (ch === 'Ch.6' ? Object.values(appState.dynMiss).reduce((a, b) => a + b, 0) : 0)
+        : wrongCount();
+      document.getElementById('btn-review-wrong').textContent = `🔥 Chỉ ôn lại câu làm sai${byCh ? ' • ' + ch : ''} (${n})`;
+    }
+
+    function renderProgress() {
+      const total = FLASHCARDS.length, m = FLASHCARDS.filter(c => appState.flashMastered[c.id]).length;
+      const due = FLASHCARDS.filter(isDue).length, sdgOk = sdgMasteredCount();
+      const row = (label, pct, txt, col) => `<div><div class="flex justify-between font-semibold" style="margin-bottom:0.2rem;"><span>${label}</span><span>${txt}</span></div><div class="pbar-track"><div class="pbar-fill" style="width:${pct}%;background:${col};"></div></div></div>`;
+      let h = row('🃏 Flashcard đã thuộc', Math.round(m / total * 100), `${m}/${total}`, '#047857');
+      h += row('🌍 17 SDGs đã chắc (≥2 lần đúng)', Math.round(sdgOk / 17 * 100), `${sdgOk}/17`, sdgOk >= 15 ? '#047857' : sdgOk >= 8 ? '#d97706' : '#be123c');
+      ['Ch.1-3', 'Ch.4', 'Ch.5', 'Ch.6', 'Ch.7'].forEach(c => {
+        const s = appState.chapStat[c], p = s && s.t ? Math.round(s.c / s.t * 100) : 0;
+        h += row(`📝 ${c} (tỷ lệ đúng)`, p, s && s.t ? `${p}% • ${s.t} lượt` : 'chưa làm', p >= 85 ? '#047857' : p >= 60 ? '#d97706' : '#be123c');
+      });
+      document.getElementById('pg-body').innerHTML = h;
+      document.getElementById('pg-btn-wrong').textContent = `🔥 Ôn câu sai (${wrongCount()})`;
+      document.getElementById('pg-btn-due').textContent = `⏰ Thẻ đến hạn (${due})`;
+      document.getElementById('pg-btn-sdg').textContent = `🌍 Luyện SDGs (${sdgOk}/17)`;
+      const last = appState.examHistory.slice(0, 3);
+      document.getElementById('pg-predict').textContent = last.length
+        ? `Dự báo ~${Math.round(last.reduce((a, x) => a + x.correct / x.total, 0) / last.length * 60)}/60 (mục tiêu 56+)` : 'Dự báo: chưa thi thử';
+    }
+
+    function goReview() { switchSection('mcq'); startMcq('review'); }
+    function goDueCards() { switchSection('sdgflash'); switchSdgFlashTab('flash'); setFlashFilter('DUE'); }
+    function goWeakSdgs() { switchSection('sdgflash'); switchSdgFlashTab('sdg'); startSdgQuickQuiz(true); }
+
+    function startMcq(mode, count = 20, preset = null, variant = '') {
+      mcqMode = mode; mcqAnswers = {}; mcqFlags = {}; qTimes = {}; qWarned = {}; mcqIdx = 0; mcqFinished = false;
+      clearInterval(mcqTimerId);
+      clearTimeout(_autoNextTimer);
+      let badge = '';
+      if (preset) { mcqList = preset; badge = 'Ôn câu sai'; }
+      else if (mode === 'practice') {
+        const chap = document.getElementById('mcq-chapter-select').value;
+        if (chap === 'DYN-CALC') mcqList = genSet({ lsi: 5, bs: 5, w: 2 });
+        else if (chap === 'DYN-SDG') mcqList = genSet({ sdg: 17 });
+        else { const base = chap === 'ALL' ? shuf(MCQ_BANK) : MCQ_BANK.filter(q => q.cat === chap); mcqList = base.map(prepQ); }
+        badge = 'Luyện tập: ' + (chap === 'ALL' ? `${MCQ_BANK.length} câu` : chap.startsWith('DYN') ? 'Phân tầng 5 vùng' : chap);
+      } else if (mode === 'review') {
+        const ch = document.getElementById('mcq-chapter-select').value;
+        const byCh = /^Ch\./.test(ch);
+        mcqList = Object.keys(appState.wrongBank)
+          .map(id => ({ q: MCQ_BANK.find(q => q.id === id), stats: appState.wrongBank[id] }))
+          .filter(x => x.q && (!byCh || x.q.cat === ch))
+          .sort((a, b) => (Number(b.stats.miss) || 0) - (Number(a.stats.miss) || 0) ||
+            (Number(a.stats.streak) || 0) - (Number(b.stats.streak) || 0))
+          .map(x => prepQ(x.q));
+        if (!byCh || ch === 'Ch.6') {
+          for (const t in appState.dynMiss) {
+            for (let k = 0; k < Math.min(appState.dynMiss[t], 3); k++) if (GEN[t]) mcqList.push(GEN[t]());
+          }
+        }
+        if (!mcqList.length) {
+          showToast(byCh ? `Chưa có câu sai nào ở ${ch}!` : 'Chưa có câu sai nào — hãy luyện/thi thử trước!');
+          return;
+        }
+        mcqList = shuf(mcqList);
+        badge = 'Ôn câu sai' + (byCh ? ' • ' + ch : '');
+      } else {
+        if (variant === 'full60') {
+          mcqList = shuf(MCQ_BANK).slice(0, 60).map(prepQ);
+          badge = 'Thi thử 60 câu chuẩn';
+        } else if (variant === 'mix60') {
+          mcqList = shuf([...shuf(MCQ_BANK).slice(0, 46).map(prepQ), ...genSet({ lsi: 5, bs: 5, w: 2, sdg: 2 })]);
+          badge = 'Thi thử 60 câu trộn tính';
+        } else {
+          mcqList = shuf(MCQ_BANK).slice(0, Math.min(count, MCQ_BANK.length)).map(prepQ);
+          badge = `Thi thử ${mcqList.length} câu`;
+        }
+      }
+
+      const isExam = mode === 'exam';
+      paletteExpanded = mcqList.length <= 25;
+      document.getElementById('mcq-mode-badge').textContent = badge;
+      document.getElementById('mcq-timer').classList.toggle('hidden', !isExam);
+      document.getElementById('btn-submit-exam').classList.toggle('hidden', !isExam);
+      document.getElementById('mcq-pace').classList.toggle('hidden', !isExam);
+      qStart = Date.now();
+      if (isExam) {
+        mcqEndAt = Date.now() + mcqList.length * 60000;
+        tickMcq();
+        mcqTimerId = setInterval(tickMcq, 500);
+      }
+      document.getElementById('mcq-setup').classList.add('hidden');
+      document.getElementById('mcq-result').classList.add('hidden');
+      document.getElementById('mcq-active').classList.remove('hidden');
+      syncAwake();
+      renderMcqQuestion();
+      window.scrollTo({ top: 0 });
+    }
+
+    function tickMcq() {
+      if (mcqFinished) return;
+      const now = Date.now();
+      const left = Math.max(0, Math.round((mcqEndAt - now) / 1000));
+      document.getElementById('mcq-timer').textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+      const qEl = (now - qStart + (qTimes[mcqIdx] || 0)) / 1000;
+      const totalEl = (now - (mcqEndAt - mcqList.length * 60000)) / 1000;
+      const ans = Object.keys(mcqAnswers).length, expected = Math.floor(totalEl / 60);
+
+      const bar = document.getElementById('pace-bar');
+      bar.style.width = Math.min(100, qEl / 60 * 100) + '%';
+      bar.style.background = qEl < 45 ? '#047857' : qEl < 60 ? '#d97706' : '#be123c';
+      const paceQEl = document.getElementById('pace-q');
+      paceQEl.textContent = `Câu này: ${Math.round(qEl)}s / 60s`;
+      paceQEl.classList.toggle('pulse-warn', qEl >= 60);
+
+      if (qEl >= 60 && !qWarned[mcqIdx] && mcqAnswers[mcqIdx] === undefined) {
+        qWarned[mcqIdx] = true;
+        fx('warn');
+        showToast('⏱️ Quá 60s câu này — cắm cờ & đi tiếp để giữ nhịp!');
+      }
+      document.getElementById('pace-total').textContent = ans >= expected
+        ? `✅ Kịp nhịp (${ans}/${mcqList.length})`
+        : `⚠️ Chậm ${expected - ans} câu — ưu tiên câu dễ`;
+      if (left <= 0) { showToast('⏰ Hết giờ — tự động nộp bài'); finishMcq(); }
+    }
+
+    function flushQ() { const n = Date.now(); qTimes[mcqIdx] = (qTimes[mcqIdx] || 0) + (n - qStart); qStart = n; }
+    function goQ(i) { clearTimeout(_autoNextTimer); flushQ(); mcqIdx = i; renderMcqQuestion(); }
+
+    function updateExamTriage() {
+      if (mcqMode !== 'exam') return;
+      let un = 0, fl = 0;
+      for (let i = 0; i < mcqList.length; i++) {
+        if (mcqAnswers[i] === undefined) un++;
+        if (mcqFlags[i]) fl++;
+      }
+      document.getElementById('btn-jump-unanswered').textContent = `⏭️ Chưa làm (${un})`;
+      document.getElementById('btn-jump-flagged').textContent = `🚩 Cắm cờ (${fl})`;
+    }
+
+    function jumpNextUnanswered() {
+      for (let step = 1; step <= mcqList.length; step++) {
+        const idx = (mcqIdx + step) % mcqList.length;
+        if (mcqAnswers[idx] === undefined) { goQ(idx); window.scrollTo({ top: 0 }); return; }
+      }
+      showToast('✅ Bạn đã làm đủ tất cả các câu!');
+    }
+
+    function jumpNextFlagged() {
+      for (let step = 1; step <= mcqList.length; step++) {
+        const idx = (mcqIdx + step) % mcqList.length;
+        if (mcqFlags[idx]) { goQ(idx); window.scrollTo({ top: 0 }); return; }
+      }
+      showToast('Không có câu nào đang cắm cờ.');
+    }
+
+    function togglePalette() { paletteExpanded = !paletteExpanded; renderMcqPalette(); }
+
+    function renderMcqQuestion() {
+      const q = mcqList[mcqIdx], imm = mcqMode !== 'exam';
+      document.getElementById('mcq-progress-text').textContent = `Câu ${mcqIdx + 1} / ${mcqList.length}` + (imm ? '' : ` • đã làm ${Object.keys(mcqAnswers).length}`);
+      document.getElementById('mcq-q-chap').textContent = q.cat + (q.dyn ? ' • câu tính' : '');
+      document.getElementById('mcq-q-text').textContent = `Câu ${mcqIdx + 1}: ${q.q}`;
+
+      const revBadge = document.getElementById('mcq-review-badge');
+      if (mcqMode === 'review' && q.id) {
+        const w = appState.wrongBank[q.id];
+        revBadge.classList.remove('hidden');
+        revBadge.textContent = w ? `Sổ lỗi: Đúng ${w.streak}/2 để xóa` : '✓ Đã xóa khỏi sổ lỗi!';
+      } else revBadge.classList.add('hidden');
+
+      const fb = document.getElementById('btn-flag');
+      fb.classList.toggle('hidden', imm);
+      fb.textContent = mcqFlags[mcqIdx] ? '🚩 Đã cắm cờ' : '🏳️ Cắm cờ';
+
+      const an = document.getElementById('btn-autonext');
+      an.classList.toggle('hidden', imm);
+      an.className = 'btn btn-sm ' + (appState.autoNext ? 'btn-soft-brand' : 'btn-soft');
+      an.textContent = appState.autoNext ? '⚡ Tự sang câu: BẬT' : '⚡ Tự sang câu: TẮT';
+
+      const chosen = mcqAnswers[mcqIdx], letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('mcq-options').innerHTML = q.opts.map((opt, i) => {
+        let cls = 'mcq-opt';
+        if (imm && chosen !== undefined) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+        } else if (!imm && chosen === i) cls += ' selected';
+        return `<button onclick="selectMcqOption(${i})" class="${cls}"><span class="font-mono font-bold shrink-0">${letters[i]}.</span><span>${opt}</span></button>`;
+      }).join('');
+
+      const expEl = document.getElementById('mcq-explain');
+      if (imm && chosen !== undefined) {
+        expEl.classList.remove('hidden');
+        expEl.innerHTML = `<strong>${chosen === q.ans ? '✅ Chính xác!' : '❌ Chưa đúng!'}</strong> ${q.exp}`;
+      } else expEl.classList.add('hidden');
+
+      document.getElementById('btn-mcq-next').textContent = (mcqIdx === mcqList.length - 1)
+        ? (mcqMode === 'exam' ? 'Nộp bài ✓' : 'Hoàn thành ✓') : 'Tiếp theo →';
+      updateExamTriage();
+      renderMcqPalette();
+      saveSession();
+    }
+
+    function selectMcqOption(optIdx) {
+      const imm = mcqMode !== 'exam';
+      if (imm && mcqAnswers[mcqIdx] !== undefined) return;
+      clearTimeout(_autoNextTimer);
+      if (!imm && mcqAnswers[mcqIdx] === optIdx) {
+        delete mcqAnswers[mcqIdx];
+        renderMcqQuestion();
+        return;
+      }
+      mcqAnswers[mcqIdx] = optIdx;
+      if (imm) {
+        const ok = optIdx === mcqList[mcqIdx].ans;
+        recQ(mcqList[mcqIdx], ok);
+        fx(ok ? 'ok' : 'bad');
+      } else if (appState.autoNext && mcqIdx < mcqList.length - 1) {
+        renderMcqQuestion();
+        const currentIdx = mcqIdx;
+        _autoNextTimer = setTimeout(() => {
+          if (mcqIdx === currentIdx && !mcqFinished) {
+            goQ(currentIdx + 1);
+            window.scrollTo({ top: 0 });
+          }
+        }, 280);
+        return;
+      }
+      renderMcqQuestion();
+    }
+    function toggleFlag() {
+      clearTimeout(_autoNextTimer); _autoNextTimer = null;
+      mcqFlags[mcqIdx] = !mcqFlags[mcqIdx];
+      renderMcqQuestion();
+    }
+    function toggleAutoNext() {
+      appState.autoNext = !appState.autoNext;
+      if (!appState.autoNext) { clearTimeout(_autoNextTimer); _autoNextTimer = null; }
+      saveState();
+      renderMcqQuestion();
+      showToast(appState.autoNext ? '⚡ Đã BẬT tự chuyển câu sau khi chọn' : 'Đã TẮT tự chuyển câu');
+    }
+    function navMcq(dir) {
+      const next = mcqIdx + dir;
+      if (next < 0) return;
+      if (next >= mcqList.length) { requestFinish(); return; }
+      goQ(next); window.scrollTo({ top: 0 });
+    }
+
+    function renderMcqPalette() {
+      const pal = document.getElementById('mcq-palette');
+      const tog = document.getElementById('btn-toggle-palette');
+      const needCollapse = mcqList.length > 25;
+      tog.classList.toggle('hidden', !needCollapse);
+      tog.textContent = paletteExpanded ? 'Thu gọn' : `Mở đủ ${mcqList.length} câu`;
+      pal.classList.toggle('palette-collapsed', needCollapse && !paletteExpanded);
+      pal.innerHTML = mcqList.map((q, i) => {
+        const chosen = mcqAnswers[i];
+        let cls = 'pal-btn';
+        if (chosen !== undefined) cls += (mcqMode !== 'exam' ? (chosen === q.ans ? ' p-ok' : ' p-bad') : ' answered');
+        if (mcqFlags[i]) cls += ' flagged';
+        if (i === mcqIdx) cls += ' current';
+        return `<button onclick="goQ(${i})" class="${cls}">${i + 1}${mcqFlags[i] ? '🚩' : ''}</button>`;
+      }).join('');
+    }
+
+    function requestFinish() {
+      clearTimeout(_autoNextTimer); _autoNextTimer = null;
+      if (mcqMode !== 'exam') { finishMcq(); return; }
+      const un = mcqList.length - Object.keys(mcqAnswers).length;
+      const fl = Object.values(mcqFlags).filter(Boolean).length;
+      askConfirm('Nộp bài thi thử?', `Còn ${un} câu chưa làm` + (fl ? `, ${fl} câu đang cắm cờ` : '') + '. Nộp ngay?', 'Nộp bài', finishMcq);
+    }
+
+    function finishMcq() {
+      if (mcqFinished) return;
+      mcqFinished = true;
+      clearTimeout(_autoNextTimer);
+      syncAwake();
+      closeModal();
+      clearInterval(mcqTimerId);
+      clearSession();
+      flushQ();
+      document.getElementById('mcq-pace').classList.add('hidden');
+
+      let correct = 0;
+      const wrongs = [], byCat = {};
+      mcqList.forEach((q, i) => {
+        const ok = mcqAnswers[i] === q.ans;
+        const b = byCat[q.cat] || (byCat[q.cat] = { c: 0, t: 0 });
+        b.t++;
+        if (ok) { correct++; b.c++; } else wrongs.push({ idx: i + 1, q, chosen: mcqAnswers[i] });
+        if (mcqMode === 'exam') recQ(q, ok);
+      });
+      lastWrong = wrongs.map(w => w.q);
+
+      const score10 = (correct / mcqList.length) * 10;
+      const isExam = mcqMode === 'exam';
+      const finalScore = isExam ? appState.qtScore * 0.4 + score10 * 0.6 : null;
+      const rounded1 = isExam ? Math.round(finalScore * 10) / 10 : null;
+      document.getElementById('res-correct').textContent = `${correct}/${mcqList.length}`;
+      document.getElementById('res-score10').textContent = score10.toFixed(2);
+      document.getElementById('res-final').textContent = isExam ? finalScore.toFixed(2) : '—';
+
+      const scoreLabel = document.querySelector('#mcq-result .grid-3 .soft-box:nth-child(2) .text-xs');
+      const finalLabel = document.querySelector('#mcq-result .grid-3 .soft-box:last-child .text-xs');
+      if (scoreLabel) scoreLabel.textContent = isExam ? 'Điểm thi (/10)' : 'Điểm luyện tập (/10)';
+      if (finalLabel) finalLabel.textContent = isExam ? `Tổng kết (QT ${appState.qtScore})` : 'Chế độ ôn tập (Không cộng QT)';
+
+      const proj = Math.round(correct / mcqList.length * 60);
+      const grade = isExam
+        ? (finalScore >= 8.5 ? 'A' : rounded1 >= 8.5 ? 'B+ (làm tròn 8.5 A*)' : finalScore >= 8.0 ? 'B+' : finalScore >= 7.0 ? 'B' : finalScore >= 5.5 ? 'C / C+' : 'dưới C')
+        : '';
+      const slow = Object.entries(qTimes).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('res-extra').innerHTML =
+        (isExam
+          ? `<div class="font-bold">Quy đổi thang 60 câu: ≈ ${proj}/60 → xếp loại ${grade} (QT ${appState.qtScore})</div>`
+          : `<div class="font-bold">Điểm luyện tập: ${score10.toFixed(2)}/10 • Không cộng điểm quá trình.</div>`) +
+        Object.entries(byCat).map(([k, b]) => `<div class="flex justify-between"><span>${k}</span><span class="font-bold" style="color:${b.c / b.t < 0.7 ? 'var(--rose)' : 'var(--brand)'}">${b.c}/${b.t}</span></div>`).join('') +
+        (slow ? `<div class="muted">⏱️ Câu tốn nhiều thời gian nhất: câu ${+slow[0] + 1} (${Math.round(slow[1] / 1000)}s)</div>` : '');
+
+      if (isExam) {
+        appState.examHistory.unshift({
+          date: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }),
+          correct, total: mcqList.length, score10: score10.toFixed(2), final: finalScore.toFixed(2)
+        });
+        appState.examHistory = appState.examHistory.slice(0, 8);
+        saveState();
+        renderExamHistory();
+      }
+
+      const wrongEl = document.getElementById('res-wrong-list');
+      if (!wrongs.length) {
+        wrongEl.innerHTML = `<div class="card text-center font-bold" style="background:var(--brand-soft);color:var(--brand-text);">🎉 Xuất sắc! Bạn không sai câu nào!</div>`;
+      } else {
+        wrongEl.innerHTML = `<h4 class="font-bold text-sm">🔍 Xem lại ${wrongs.length} câu chưa đúng:</h4>` + wrongs.map(w => `
+          <div class="card text-xs space-y-1.5" style="border-color:var(--rose-border);">
+            <div class="font-bold text-sm">Câu ${w.idx}: ${w.q.q}</div>
+            <div style="color:var(--rose)">Bạn chọn: ${w.chosen !== undefined ? w.q.opts[w.chosen] : 'Chưa chọn'}</div>
+            <div class="font-bold" style="color:var(--brand)">Đáp án đúng: ${w.q.opts[w.q.ans]}</div>
+            <div class="muted">💡 ${w.q.exp}</div>
+          </div>`).join('');
+      }
+      document.getElementById('btn-retry-wrong').classList.toggle('hidden', !wrongs.length);
+      document.getElementById('mcq-active').classList.add('hidden');
+      document.getElementById('mcq-result').classList.remove('hidden');
+      renderSetupExtras();
+      window.scrollTo({ top: 0 });
+    }
+
+    function retryWrong() { if (lastWrong.length) startMcq('review', 0, shuf(lastWrong).map(prepQ)); }
+    function exitMcq() {
+      const active = !document.getElementById('mcq-active').classList.contains('hidden');
+      const doExit = () => {
+        clearTimeout(_autoNextTimer); clearInterval(mcqTimerId); clearSession(); mcqFinished = true;
+        syncAwake();
+        document.getElementById('mcq-active').classList.add('hidden');
+        document.getElementById('mcq-result').classList.add('hidden');
+        document.getElementById('mcq-setup').classList.remove('hidden');
+        renderSetupExtras();
+      };
+      if (active && mcqMode === 'exam') askConfirm('Thoát bài thi thử?', 'Bài đang làm dở sẽ không được lưu.', 'Thoát', doExit);
+      else doExit();
+    }
+
+    function renderExamHistory() {
+      const el = document.getElementById('exam-history-list');
+      if (!appState.examHistory.length) { el.innerHTML = 'Chưa có lịch sử thi thử.'; return; }
+      el.innerHTML = `<div class="space-y-2">` + appState.examHistory.map(h => `
+        <div class="soft-box flex items-center justify-between">
+          <span class="font-medium">${h.date} • ${h.correct}/${h.total} câu</span>
+          <span class="font-bold" style="color:var(--brand)">Thi: ${h.score10} | TK: ${h.final}</span>
+        </div>`).join('') + `</div>`;
+    }
+
+    /* =====================================================================
+       KEYBOARD SHORTCUTS & PAGEHIDE AUTO-SAVE + SCREEN WAKE LOCK
+       ===================================================================== */
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('modal').classList.contains('open')) { if (e.key === 'Escape') closeModal(); return; }
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      if (currentSection === 'sdgflash' && !document.getElementById('panel-flash').classList.contains('hidden')) {
+        if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+        if (e.key === 'ArrowRight') nextFlashcard();
+        if (e.key === 'ArrowLeft') prevFlashcard();
+        if (e.key === '1') markFlashcard(false);
+        if (e.key === '2') markFlashcard(true);
+      }
+
+      if (currentSection === 'mcq' && !document.getElementById('mcq-active').classList.contains('hidden')) {
+        const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+        const k = e.key.toLowerCase();
+        if (keyMap[k] !== undefined) { e.preventDefault(); selectMcqOption(keyMap[k]); }
+        else if (k === 'f' && mcqMode === 'exam') { e.preventDefault(); toggleFlag(); }
+        else if (e.key === 'Enter') { e.preventDefault(); navMcq(1); }
+      }
+    });
+
+    function persistActiveSession() {
+      if (!document.getElementById('mcq-active').classList.contains('hidden') && !mcqFinished) {
+        flushQ(); saveSession();
+      }
+      syncAwake();
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') persistActiveSession(); else syncAwake(); });
+    window.addEventListener('pagehide', persistActiveSession);
+    window.addEventListener('beforeunload', (e) => {
+      const activeExam = mcqMode === 'exam' && !mcqFinished &&
+        !document.getElementById('mcq-active').classList.contains('hidden');
+      if (!activeExam) return;
+      persistActiveSession();
+      e.preventDefault();
+      e.returnValue = '';
+    });
+
+    // Keep screen awake during active mock exams (Screen Wake Lock API)
+    let _wl = null, _wlBusy = false;
+    async function syncAwake() {
+      if (_wlBusy) return;
+      _wlBusy = true;
+      const need = mcqMode === 'exam' && !mcqFinished && !document.getElementById('mcq-active').classList.contains('hidden');
+      try {
+        if (need && !_wl && 'wakeLock' in navigator && document.visibilityState === 'visible') {
+          _wl = await navigator.wakeLock.request('screen');
+          _wl.addEventListener('release', () => { _wl = null; });
+        } else if (!need && _wl) {
+          await _wl.release();
+          _wl = null;
+        }
+      } catch (e) {
+        _wl = null;
+      }
+      _wlBusy = false;
+    }
+    setInterval(syncAwake, 2000);
+
+    /* =====================================================================
+       INIT ON LOAD
+       ===================================================================== */
+    window.onload = function () {
+      applyDarkMode();
+      applyFx();
+      document.getElementById('sim-qt').value = appState.qtScore;
+      updateScoreSim();
+      renderChecklists();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      initBsInputs();
+      switchBsLsiTab('bs');
+      generateLsiProblem();
+      nextFastDrill();
+
+      renderSdgs();
+      renderCheatSdg();
+      initFlashcards();
+      switchSdgFlashTab('sdg');
+
+      // Touch swipe left/right on MCQ screen
+      let sx = 0, sy = 0;
+      const act = document.getElementById('mcq-active');
+      act.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      act.addEventListener('touchend', e => {
+        if (e.target.closest('#mcq-palette') || e.target.closest('.mcq-actions')) return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) {
+          if (dx < 0 && mcqIdx < mcqList.length - 1) { goQ(mcqIdx + 1); window.scrollTo({ top: 0 }); }
+          else if (dx > 0 && mcqIdx > 0) { goQ(mcqIdx - 1); window.scrollTo({ top: 0 }); }
+        }
+      }, { passive: true });
+
+      renderExamHistory();
+      renderSetupExtras();
+      switchSection('dashboard');
+      if (hasSession()) setTimeout(() => showToast('▶️ Có bài thi dở — vào Phòng thi để tiếp tục'), 600);
+    };
+  </script>
+</body>
+</html>
