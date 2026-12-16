@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#047857">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>MTPT Exam Master v6 (Final) — Ôn thi Môi trường & Phát triển</title>
+  <title>MTPT Exam Master v8 (Hiểu Bản Chất 80/20) — Ôn thi Môi trường & Phát triển</title>
   <script>
     // Apply saved or system dark mode immediately to prevent FOUC
     try {
@@ -535,6 +535,95 @@
       .palette-collapsed { max-height: none !important; }
     }
 
+
+    /* Visual Memory Diagrams & Zoom Modal */
+    .flashcard-container { height: 21rem; }
+    @media (min-width: 640px) { .flashcard-container { height: 23rem; } }
+    .vis-box {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid var(--border-strong);
+      border-radius: 0.75rem;
+      padding: 0.45rem;
+      margin-top: 0.45rem;
+      cursor: zoom-in;
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .vis-box:hover { box-shadow: var(--shadow-md); }
+    .vis-box svg { width: 100%; height: auto; max-height: 128px; display: block; margin: 0 auto; }
+    .vis-gallery-card .vis-box svg { max-height: 185px; }
+    .vis-zoom-hint {
+      position: absolute; top: 4px; right: 6px;
+      font-size: 10px; font-weight: 700;
+      background: rgba(15, 23, 42, 0.72); color: #fff;
+      padding: 1px 6px; border-radius: 999px; pointer-events: none;
+    }
+    #vis-modal {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(2, 6, 23, 0.78);
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    #vis-modal.open { display: flex; }
+    #vis-modal-svg svg { width: 100%; height: auto; max-height: 62vh; display: block; margin: 0 auto; }
+    .photo-card img {
+      width: 100%; height: 135px; object-fit: cover; border-radius: 0.65rem;
+      border: 1px solid var(--border); display: block;
+    }
+
+    /* Deep Explain ("Hiểu bản chất") & Active Recall ("Tự giải thích lại") */
+    .deep-wrap { margin-top: 0.45rem; text-align: left; }
+    .deep-toggle {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.35rem 0.65rem; border-radius: 0.55rem;
+      font-size: 0.75rem; font-weight: 700;
+      background: rgba(15, 23, 42, 0.08); color: inherit;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+    }
+    .dark .deep-toggle { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); }
+    .fc-back-face .deep-toggle { background: rgba(0, 0, 0, 0.26); color: #fff; border-color: rgba(255, 255, 255, 0.28); }
+    .deep-panel {
+      margin-top: 0.4rem; padding: 0.65rem 0.75rem; border-radius: 0.65rem;
+      background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1;
+      font-size: 0.76rem; line-height: 1.45;
+    }
+    .dark .deep-panel { background: #0f172a; color: #e2e8f0; border-color: #334155; }
+    .fc-back-face .deep-panel { background: #ffffff; color: #1e293b; border-color: #cbd5e1; }
+    .deep-panel > div + div { margin-top: 0.35rem; }
+    .deep-trap { background: #fff1f2; color: #9f1239; padding: 0.4rem 0.55rem; border-radius: 0.5rem; border: 1px solid #fecdd3; }
+    .dark .deep-trap { background: rgba(76, 5, 25, 0.55); color: #fda4af; border-color: #9f1239; }
+    .fc-back-face .deep-trap { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
+    .recall-opt {
+      width: 100%; text-align: left; padding: 0.45rem 0.6rem; border-radius: 0.55rem;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b;
+      font-size: 0.75rem; font-weight: 600; display: block; margin-top: 0.35rem;
+    }
+    .dark .recall-opt { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+    .recall-opt.r-ok { background: #ecfdf5 !important; color: #065f46 !important; border-color: #047857 !important; }
+    .recall-opt.r-bad { background: #fff1f2 !important; color: #9f1239 !important; border-color: #be123c !important; }
+
+    /* Mini Từ điển (Glossary) & Lộ trình Người mới (Đợt 3) */
+    .term-link {
+      display: inline; padding: 0 2px; margin: 0; border: none; background: transparent;
+      color: #047857; font-weight: 700; text-decoration: underline dotted;
+      text-underline-offset: 2px; cursor: pointer; font-size: inherit; line-height: inherit;
+    }
+    .dark .term-link { color: #34d399; }
+    .fc-back-face .deep-panel .term-link { color: #047857; }
+    #term-modal {
+      position: fixed; inset: 0; z-index: 75;
+      background: rgba(2, 6, 23, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    #term-modal.open { display: flex; }
+    .beg-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 0.75rem; padding: 0.65rem 0.75rem;
+    }
+    .beg-card.done { background: var(--brand-soft); border-color: var(--brand-soft-border); }
+    .beg-card summary { cursor: pointer; list-style: none; }
+    .beg-card summary::-webkit-details-marker { display: none; }
+
     /* Print Styles for Cheat-sheet */
     @media print {
       body { background: #fff !important; color: #000 !important; }
@@ -560,6 +649,37 @@
     </div>
   </div>
 
+
+  <!-- Visual Diagram Zoom Modal -->
+  <div id="vis-modal" onclick="if(event.target===this)closeVisModal()">
+    <div class="card w-full space-y-3" style="max-width: 42rem; background: #ffffff; color: #0f172a;">
+      <div class="flex items-center justify-between gap-2">
+        <span id="vis-modal-title" class="font-extrabold text-sm" style="color:#047857;">Sơ đồ ghi nhớ trực quan</span>
+        <button onclick="closeVisModal()" class="btn btn-soft btn-sm" style="background:#f1f5f9;color:#0f172a;">✕ Đóng</button>
+      </div>
+      <div id="vis-modal-svg"></div>
+      <p id="vis-modal-cap" class="text-xs font-medium" style="color:#334155;"></p>
+    </div>
+  </div>
+
+  <!-- Glossary Term Popup Modal (Đợt 3) -->
+  <div id="term-modal" onclick="if(event.target===this)closeTermModal()">
+    <div class="card w-full space-y-3" style="max-width: 28rem;">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="tm-title" class="font-extrabold text-base" style="color:var(--brand)">Thuật ngữ</span>
+          <span id="tm-chap" class="badge badge-brand">Chương</span>
+        </div>
+        <button onclick="closeTermModal()" class="btn btn-soft btn-sm">✕</button>
+      </div>
+      <div id="tm-def" class="text-sm font-medium"></div>
+      <div id="tm-ex" class="soft-box text-xs"></div>
+      <div class="flex justify-end">
+        <button onclick="closeTermModal();openGlossaryPanel()" class="btn btn-soft-brand btn-sm">📖 Mở toàn bộ Mini Từ điển</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toast-box" class="hidden">
     <div id="toast-msg" class="toast-anim"></div>
@@ -571,7 +691,7 @@
       <div class="sidebar-brand-row flex items-center gap-3" style="padding: 0.25rem 0.5rem; margin-bottom: 1.25rem;">
         <div style="width:2.5rem;height:2.5rem;border-radius:0.75rem;background:linear-gradient(135deg,#047857,#0f766e);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">MT</div>
         <div class="truncate">
-          <h1 class="font-extrabold text-base truncate">MTPT Master v6</h1>
+          <h1 class="font-extrabold text-base truncate">MTPT Master v8</h1>
           <p class="text-xs font-semibold" style="color:var(--brand)">Thi 13:00 • 18/12</p>
         </div>
       </div>
@@ -590,7 +710,7 @@
           <span class="text-lg">📝</span><span class="sidebar-label">Phòng thi (66 câu)</span>
         </button>
         <button onclick="switchSection('cheatsheet')" data-sec="cheatsheet" title="Cheat-sheet 18/12" class="nav-btn">
-          <span class="text-lg">⚡</span><span class="sidebar-label">Cheat-sheet 18/12</span>
+          <span class="text-lg">⚡</span><span class="sidebar-label">Sơ đồ & Cheat-sheet</span>
         </button>
       </nav>
     </div>
@@ -615,7 +735,7 @@
       <div class="flex items-center gap-2.5">
         <div style="width:2rem;height:2rem;border-radius:0.55rem;background:linear-gradient(135deg,#047857,#0f766e);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.75rem;">MT</div>
         <div>
-          <div class="font-bold text-sm">MTPT Exam Master v6</div>
+          <div class="font-bold text-sm">MTPT Master v8 • Hiểu Bản Chất</div>
           <div id="mini-countdown" class="text-xs font-semibold" style="color:var(--brand);font-size:11px;">Đang tải...</div>
         </div>
       </div>
@@ -716,6 +836,22 @@
             <button id="pg-btn-due" onclick="goDueCards()" class="btn btn-amber">⏰ Thẻ đến hạn (0)</button>
             <button id="pg-btn-sdg" onclick="goWeakSdgs()" class="btn btn-primary col-span-2 sm-col-span-1">🌍 Luyện SDGs (0/17)</button>
           </div>
+        </div>
+
+        <!-- Bắt đầu từ đây: Lộ trình 2 ngày cho người mới (Đợt 3) -->
+        <div class="card space-y-3" id="beginner-hub">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-base">🧭 Bắt đầu từ đây — Lộ trình 2 ngày cho người mới</h2>
+              <p class="text-xs muted">Xếp 7 chương từ dễ hiểu nhất → trọng tâm tính toán, kèm 5 ý lõi, 3 bẫy hay sai &amp; nút mở thẳng bài luyện</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="beg-progress" class="badge badge-brand">0%</span>
+              <button onclick="openGlossaryPanel()" class="btn btn-soft-brand btn-sm">📖 Từ điển (38)</button>
+            </div>
+          </div>
+          <div id="beg-schedule" class="grid sm-grid-2 gap-2.5"></div>
+          <div id="beg-chapters" class="space-y-2"></div>
         </div>
 
         <!-- Action Plan & Room Checklist -->
@@ -971,12 +1107,16 @@
                     <div class="text-center text-xs muted">Tự nhẩm đáp án rồi chạm hoặc nhấn Space để lật</div>
                   </div>
                   <div class="backface-hidden fc-back-face">
-                    <div class="flex justify-between items-center">
-                      <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Đáp án & Từ khóa bẫy</span>
+                    <div class="flex justify-between items-center shrink-0">
+                      <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Đáp án & Sơ đồ gợi nhớ</span>
                       <span id="fc-status-badge" class="text-xs font-semibold"></span>
                     </div>
-                    <div id="fc-back" class="flex-1 flex items-center justify-center text-center font-medium text-sm" style="overflow-y:auto;padding:0.5rem 0;"></div>
-                    <div id="fc-trap" class="text-xs text-center" style="background:rgba(0,0,0,0.22);padding:0.55rem;border-radius:0.65rem;"></div>
+                    <div style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0.35rem 0;display:flex;flex-direction:column;gap:0.35rem;">
+                      <div id="fc-back" class="text-center font-semibold text-sm" style="margin-top:auto;flex-shrink:0;"></div>
+                      <div id="fc-vis-slot" onclick="event.stopPropagation()" style="flex-shrink:0;"></div>
+                      <div id="fc-deep-slot" onclick="event.stopPropagation()" style="margin-bottom:auto;flex-shrink:0;"></div>
+                    </div>
+                    <div id="fc-trap" class="text-xs text-center shrink-0" style="background:rgba(0,0,0,0.24);padding:0.5rem;border-radius:0.65rem;"></div>
                   </div>
                 </div>
               </div>
@@ -1151,10 +1291,44 @@
       <section id="sec-cheatsheet" class="app-section hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 no-print">
           <div>
-            <h2 class="font-extrabold text-xl">⚡ Cheat-sheet Trưa 18/12 (Đọc trong 20 phút)</h2>
-            <p class="text-xs muted">5 bảng sống còn cô đọng 1 trang để nạp trí nhớ ngắn hạn</p>
+            <h2 class="font-extrabold text-xl">⚡ Sơ đồ Trực quan & Cheat-sheet 18/12</h2>
+            <p class="text-xs muted">15 sơ đồ tư duy 80/20 + 5 bảng sống còn (chạm vào sơ đồ bất kỳ để phóng to)</p>
           </div>
           <button onclick="window.print()" class="btn btn-primary">🖨️ In / Lưu PDF</button>
+        </div>
+
+        <!-- Mini Từ điển Thuật ngữ (Đợt 3) -->
+        <div id="glossary-panel" class="card space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">📖 Mini Từ điển Thuật ngữ cho người mới (<span id="gloss-count">38</span> mục)</h3>
+              <p class="text-xs muted">Gõ từ khóa để tra nhanh — hoặc bấm trực tiếp vào từ gạch chân trong phần giải thích</p>
+            </div>
+            <div id="gloss-chap-filters" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <input id="gloss-search" type="search" oninput="renderGlossary()" placeholder="Tìm thuật ngữ: BOD, VN_WQI, RO, phú dưỡng, Net Zero, BS, LSI, ĐTM..." class="input">
+          <div id="gloss-list" class="grid sm-grid-2 gap-2.5" style="max-height:22rem;overflow-y:auto;"></div>
+        </div>
+
+        <!-- Visual Mnemonic Gallery -->
+        <div class="card space-y-3 print-break-inside-avoid">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">🖼️ Thư viện 15 Sơ đồ Gợi nhớ 80/20 (Chạm để phóng to)</h3>
+              <p class="text-xs muted">Mỗi sơ đồ khóa chặt 1 cụm bẫy trắc nghiệm thường gặp trong đề thi</p>
+            </div>
+            <div id="vis-gallery-filters" class="flex flex-wrap gap-1.5 no-print"></div>
+          </div>
+          <div id="vis-gallery-grid" class="grid sm-grid-2 gap-3"></div>
+        </div>
+
+        <!-- Real-world Visual Anchors (Wikimedia Commons with SVG fallback) -->
+        <div class="card space-y-3 no-print">
+          <div>
+            <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">📸 Hình ảnh Hiện tượng Thực tế (Nhớ nhanh Ch.4 – Ch.6)</h3>
+            <p class="text-xs muted">Gắn khái niệm trừu tượng với hình ảnh thực tế (tự động dùng sơ đồ vector nếu mất mạng)</p>
+          </div>
+          <div id="real-photo-grid" class="grid sm-grid-2 gap-3"></div>
         </div>
 
         <div class="grid resp-2 gap-4">
@@ -1234,11 +1408,2140 @@
       <span class="text-lg">📝</span><span>Thi 66 câu</span>
     </button>
     <button onclick="switchSection('cheatsheet')" data-sec="cheatsheet" class="bnav-btn">
-      <span class="text-lg">⚡</span><span>Tóm tắt</span>
+      <span class="text-lg">⚡</span><span>Sơ đồ</span>
     </button>
   </nav>
 
   <script>
+
+    /* =====================================================================
+       VISUAL MEMORY SYSTEM (14 VIETNAMESE SVG INFOGRAPHICS + REAL PHOTOS)
+       ===================================================================== */
+    const VISUAL_DIAGRAMS = {
+      v_3sys: {
+        cat: 'Ch.1-3',
+        title: '3 Phân hệ Môi trường & Bẫy bỏ qua Môi trường',
+        cap: 'Môi trường gồm đủ 3 phân hệ: Tự nhiên + Xã hội-Nhân văn + NHÂN TẠO. Nếu kết hợp XH + KT mà bỏ qua MT → Ô nhiễm & Suy thoái.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <circle cx="95" cy="65" r="46" fill="#10b981" fill-opacity="0.22" stroke="#047857" stroke-width="2"/>
+          <text x="95" y="58" font-size="11" font-weight="800" text-anchor="middle" fill="#065f46">1. TỰ NHIÊN</text>
+          <text x="95" y="72" font-size="9" text-anchor="middle" fill="#065f46">(Đất, nước, khí, SV)</text>
+          <circle cx="175" cy="65" r="46" fill="#3b82f6" fill-opacity="0.2" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="175" y="58" font-size="11" font-weight="800" text-anchor="middle" fill="#1e40af">2. XÃ HỘI - NV</text>
+          <text x="175" y="72" font-size="9" text-anchor="middle" fill="#1e40af">(Dân số, luật, VH)</text>
+          <circle cx="135" cy="108" r="42" fill="#f59e0b" fill-opacity="0.28" stroke="#b45309" stroke-width="2.5"/>
+          <text x="135" y="112" font-size="11" font-weight="800" text-anchor="middle" fill="#92400e">3. NHÂN TẠO ★</text>
+          <text x="135" y="125" font-size="8.5" text-anchor="middle" fill="#92400e">(KCN, đô thị, cầu đường)</text>
+          <rect x="242" y="20" width="166" height="115" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+          <text x="325" y="42" font-size="10.5" font-weight="800" text-anchor="middle" fill="#9f1239">⚠️ BẪY ONLINE 1</text>
+          <text x="325" y="62" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">Chỉ kết hợp XH + KT</text>
+          <text x="325" y="77" font-size="10" font-weight="700" text-anchor="middle" fill="#be123c">(bỏ qua Môi trường)</text>
+          <text x="325" y="96" font-size="12" font-weight="800" text-anchor="middle" fill="#be123c">⬇</text>
+          <text x="325" y="113" font-size="10.5" font-weight="800" text-anchor="middle" fill="#9f1239">Ô NHIỄM &amp; SUY THOÁI</text>
+          <text x="325" y="127" font-size="9" text-anchor="middle" fill="#881337">MÔI TRƯỜNG</text>
+        </svg>`
+      },
+      v_atmo: {
+        cat: 'Ch.1-3',
+        title: '4 Tầng Khí quyển & Tầng Ozon (90% Bình lưu)',
+        cap: 'Từ dưới lên: Đối lưu (10% O3, hiệu ứng nhà kính) → Bình lưu (90% O3 ở 20–30km, chặn tia UV-B) → Trung gian → Nhiệt.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="14" y="12" width="235" height="28" rx="5" fill="#e0e7ff" stroke="#4338ca"/>
+          <text x="131" y="30" font-size="10" font-weight="700" text-anchor="middle" fill="#312e81">4. Tầng Nhiệt (trên cùng)</text>
+          <rect x="14" y="44" width="235" height="28" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+          <text x="131" y="62" font-size="10" font-weight="700" text-anchor="middle" fill="#1e3a8a">3. Tầng Trung gian</text>
+          <rect x="14" y="76" width="235" height="34" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+          <text x="131" y="91" font-size="10.5" font-weight="800" text-anchor="middle" fill="#065f46">2. Tầng Bình lưu: 90% O3 ★</text>
+          <text x="131" y="104" font-size="9" font-weight="600" text-anchor="middle" fill="#065f46">Cao 20–30km • Chặn tia UV-B</text>
+          <rect x="14" y="114" width="235" height="30" rx="5" fill="#fef3c7" stroke="#b45309"/>
+          <text x="131" y="133" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">1. Tầng Đối lưu (10% O3 • Hiệu ứng NK)</text>
+          <rect x="262" y="14" width="144" height="128" rx="8" fill="#ecfdf5" stroke="#059669"/>
+          <text x="334" y="36" font-size="10.5" font-weight="800" text-anchor="middle" fill="#065f46">☀️ BỨC XẠ UV-B</text>
+          <text x="334" y="55" font-size="10" font-weight="700" text-anchor="middle" fill="#047857">Bị O3 bình lưu</text>
+          <text x="334" y="70" font-size="10" font-weight="700" text-anchor="middle" fill="#047857">hấp thụ 90–95%</text>
+          <line x1="276" y1="84" x2="392" y2="84" stroke="#a7f3d0"/>
+          <text x="334" y="103" font-size="9.5" font-weight="700" text-anchor="middle" fill="#be123c">Thủ phạm thủng O3:</text>
+          <text x="334" y="120" font-size="12" font-weight="800" text-anchor="middle" fill="#be123c">Khí CFCs</text>
+        </svg>`
+      },
+      v_flow: {
+        cat: 'Ch.1-3',
+        title: 'Dòng Năng lượng (1 chiều) vs Chu trình Vật chất (Tuần hoàn)',
+        cap: 'Năng lượng đi 1 chiều và tỏa nhiệt. Vật chất tuần hoàn khép kín: Hoàn hảo = C, N (khí); Không hoàn hảo = P, S (đất đá).',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="12" y="12" width="396" height="58" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="24" y="30" font-size="10.5" font-weight="800" fill="#92400e">⚡ DÒNG NĂNG LƯỢNG: ĐI 1 CHIỀU &amp; TỎA NHIỆT (Không tuần hoàn)</text>
+          <text x="210" y="53" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">☀️ Mặt trời ➔ 🌱 SV Sản xuất ➔ 🦌 SV Tiêu thụ ➔ 🍄 Phân giải ➔ 🔥 Nhiệt</text>
+          <rect x="12" y="80" width="192" height="63" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="108" y="99" font-size="10.5" font-weight="800" text-anchor="middle" fill="#065f46">🔄 CHU TRÌNH HOÀN HẢO</text>
+          <text x="108" y="117" font-size="12" font-weight="800" text-anchor="middle" fill="#047857">Cacbon (C) &amp; Nitơ (N)</text>
+          <text x="108" y="133" font-size="9.5" text-anchor="middle" fill="#065f46">Dạng khí chiếm ưu thế • Nhanh</text>
+          <rect x="216" y="80" width="192" height="63" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="312" y="99" font-size="10.5" font-weight="800" text-anchor="middle" fill="#1e40af">🪨 KHÔNG HOÀN HẢO</text>
+          <text x="312" y="117" font-size="12" font-weight="800" text-anchor="middle" fill="#1d4ed8">Photpho (P) &amp; Lưu huỳnh (S)</text>
+          <text x="312" y="133" font-size="9.5" text-anchor="middle" fill="#1e40af">Lắng đọng đất đá • Chậm</text>
+        </svg>`
+      },
+      v_econ: {
+        cat: 'Ch.1-3',
+        title: 'Thứ tự 4 Hình thái Kinh tế Lịch sử & 3 Loại Rừng',
+        cap: 'Bẫy thứ tự: Hái lượm đi trước Săn bắt! 3 loại rừng: Phòng hộ, Đặc dụng, Sản xuất. 3 cấp ĐDSH: Gen, Loài, Hệ sinh thái.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <text x="210" y="24" font-size="11" font-weight="800" text-anchor="middle" fill="#0f172a">THỨ TỰ HÌNH THÁI KINH TẾ LOÀI NGƯỜI (Bẫy đảo 1 &amp; 2)</text>
+          <rect x="14" y="36" width="88" height="44" rx="7" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>
+          <text x="58" y="55" font-size="10" font-weight="800" text-anchor="middle" fill="#065f46">1. HÁI LƯỢM</text>
+          <text x="58" y="70" font-size="8.5" text-anchor="middle" fill="#065f46">(Đi đầu tiên!)</text>
+          <text x="109" y="62" font-size="13" font-weight="800" text-anchor="middle" fill="#047857">➔</text>
+          <rect x="116" y="36" width="88" height="44" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="160" y="55" font-size="10" font-weight="800" text-anchor="middle" fill="#0369a1">2. SĂN BẮT</text>
+          <text x="160" y="70" font-size="8.5" text-anchor="middle" fill="#0369a1">(Sau hái lượm)</text>
+          <text x="211" y="62" font-size="13" font-weight="800" text-anchor="middle" fill="#0284c7">➔</text>
+          <rect x="218" y="36" width="90" height="44" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="263" y="55" font-size="10" font-weight="800" text-anchor="middle" fill="#92400e">3. NÔNG NGHIỆP</text>
+          <text x="263" y="70" font-size="8.5" text-anchor="middle" fill="#92400e">(Trồng trọt)</text>
+          <text x="315" y="62" font-size="13" font-weight="800" text-anchor="middle" fill="#d97706">➔</text>
+          <rect x="322" y="36" width="84" height="44" rx="7" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8"/>
+          <text x="364" y="55" font-size="10" font-weight="800" text-anchor="middle" fill="#6b21a8">4. CÔNG NGHIỆP</text>
+          <text x="364" y="70" font-size="8.5" text-anchor="middle" fill="#6b21a8">(Hiện đại)</text>
+          <rect x="14" y="92" width="192" height="50" rx="7" fill="#ecfdf5" stroke="#059669"/>
+          <text x="110" y="111" font-size="10" font-weight="800" text-anchor="middle" fill="#065f46">🌲 3 LOẠI RỪNG VIỆT NAM</text>
+          <text x="110" y="128" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e293b">Phòng hộ • Đặc dụng • Sản xuất</text>
+          <rect x="214" y="92" width="192" height="50" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="310" y="111" font-size="10" font-weight="800" text-anchor="middle" fill="#1e40af">🧬 3 CẤP ĐỘ ĐA DẠNG SINH HỌC</text>
+          <text x="310" y="128" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e293b">Gen • Loài • Hệ sinh thái</text>
+        </svg>`
+      },
+      v_energy: {
+        cat: 'Ch.1-3',
+        title: 'Ma trận Phân loại Năng lượng & Sơ cấp vs Thứ cấp',
+        cap: 'KHÔNG CÓ "không tái tạo & vĩnh cửu"! Hạt nhân = không tái tạo & có giới hạn; Sinh khối = tái tạo & có giới hạn. Điện năng = Thứ cấp.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="12" y="12" width="132" height="62" rx="7" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="78" y="30" font-size="9.5" font-weight="800" text-anchor="middle" fill="#065f46">TÁI TẠO &amp; VĨNH CỬU</text>
+          <text x="78" y="48" font-size="9.2" text-anchor="middle" fill="#1e293b">Mặt trời, Gió, Địa nhiệt,</text>
+          <text x="78" y="61" font-size="9.2" text-anchor="middle" fill="#1e293b">Dòng chảy &amp; Sóng biển</text>
+          <rect x="152" y="12" width="132" height="62" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="218" y="30" font-size="9.5" font-weight="800" text-anchor="middle" fill="#1e40af">TÁI TẠO &amp; GIỚI HẠN</text>
+          <text x="218" y="49" font-size="10.5" font-weight="800" text-anchor="middle" fill="#1d4ed8">Sinh khối (Biomass)</text>
+          <text x="218" y="62" font-size="9" text-anchor="middle" fill="#1e293b">(Gỗ, bã mía, rác hữu cơ)</text>
+          <rect x="12" y="82" width="132" height="62" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+          <text x="78" y="100" font-size="9.5" font-weight="800" text-anchor="middle" fill="#92400e">KHÔNG TT &amp; GIỚI HẠN</text>
+          <text x="78" y="118" font-size="10.5" font-weight="800" text-anchor="middle" fill="#92400e">Hạt nhân (U-235)</text>
+          <text x="78" y="132" font-size="9" text-anchor="middle" fill="#1e293b">Than, Dầu mỏ, Khí đốt</text>
+          <rect x="152" y="82" width="132" height="62" rx="7" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+          <line x1="158" y1="88" x2="278" y2="138" stroke="#be123c" stroke-width="2"/>
+          <text x="218" y="104" font-size="9.5" font-weight="800" text-anchor="middle" fill="#9f1239">KHÔNG TT &amp; VĨNH CỬU</text>
+          <text x="218" y="124" font-size="11" font-weight="800" text-anchor="middle" fill="#be123c">❌ KHÔNG TỒN TẠI!</text>
+          <rect x="294" y="12" width="114" height="132" rx="7" fill="#f1f5f9" stroke="#475569"/>
+          <text x="351" y="34" font-size="10" font-weight="800" text-anchor="middle" fill="#0f172a">SƠ CẤP</text>
+          <text x="351" y="48" font-size="8.5" text-anchor="middle" fill="#475569">Than, dầu, gió, nắng</text>
+          <text x="351" y="72" font-size="14" font-weight="800" text-anchor="middle" fill="#047857">⬇ Biến đổi</text>
+          <text x="351" y="96" font-size="10" font-weight="800" text-anchor="middle" fill="#047857">THỨ CẤP ★</text>
+          <text x="351" y="112" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e293b">Điện năng, Xăng,</text>
+          <text x="351" y="126" font-size="9" text-anchor="middle" fill="#1e293b">Ethanol, Biogas</text>
+        </svg>`
+      },
+      v_pyramid: {
+        cat: 'Ch.1-3',
+        title: 'Kim tự tháp Giải pháp Năng lượng & Bẫy Nhược điểm',
+        cap: 'Đáy: Tiết kiệm NL → Giữa: Dùng hiệu quả → Đỉnh: Phát triển NL tái tạo. Bẫy: Thủy điện vẫn thải CO2/CH4; Địa nhiệt hạn chế vị trí.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <polygon points="105,16 55,54 155,54" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+          <text x="105" y="46" font-size="8.5" font-weight="800" text-anchor="middle" fill="#fff">3. NL Tái tạo</text>
+          <polygon points="50,58 160,58 182,96 28,96" fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
+          <text x="105" y="81" font-size="9.5" font-weight="800" text-anchor="middle" fill="#fff">2. Sử dụng NL hiệu quả</text>
+          <polygon points="23,100 187,100 208,140 2,140" fill="#047857" stroke="#065f46" stroke-width="1.5"/>
+          <text x="105" y="124" font-size="10" font-weight="800" text-anchor="middle" fill="#fff">1. TIẾT KIỆM NĂNG LƯỢNG (Đáy)</text>
+          <rect x="216" y="14" width="192" height="128" rx="8" fill="#fffbeb" stroke="#d97706"/>
+          <text x="312" y="32" font-size="10" font-weight="800" text-anchor="middle" fill="#92400e">🎯 TỪ KHÓA NHƯỢC ĐIỂM NL</text>
+          <text x="224" y="50" font-size="9" fill="#1e293b">• <tspan font-weight="700">Thủy điện:</tspan> Hồ chứa thải CO2, CH4</text>
+          <text x="224" y="67" font-size="9" fill="#1e293b">• <tspan font-weight="700">Địa nhiệt:</tspan> Vị trí khai thác hạn chế</text>
+          <text x="224" y="84" font-size="9" fill="#1e293b">• <tspan font-weight="700">Gió:</tspan> Ồn, nguy hại chim chóc</text>
+          <text x="224" y="101" font-size="9" fill="#1e293b">• <tspan font-weight="700">Mặt trời:</tspan> Tốn diện tích rộng</text>
+          <text x="224" y="118" font-size="9" fill="#1e293b">• <tspan font-weight="700">Sinh khối:</tspan> Biogas khó lưu trữ</text>
+          <text x="224" y="135" font-size="9" fill="#be123c">• <tspan font-weight="700">Hạt nhân:</tspan> Nhiên liệu, thải, rủi ro, phí</text>
+        </svg>`
+      },
+      v_water5r: {
+        cat: 'Ch.4-5',
+        title: 'Nước (VN_WQI 03/IV/03, BOD, RO) & Rác 5R (+ ROT)',
+        cap: 'VN_WQI: ≥03 nhóm, bắt buộc Nhóm IV (≥03 thông số). RO = công nghệ tiên tiến. 5R = Refuse, Reduce, Reuse, Recycle, ROT. PBS ≠ Bio-PE.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="12" y="12" width="194" height="131" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="109" y="31" font-size="10.5" font-weight="800" text-anchor="middle" fill="#1e40af">💧 CHƯƠNG 4: NƯỚC &amp; KHÍ</text>
+          <text x="22" y="50" font-size="9.5" fill="#1e293b">• <tspan font-weight="800" fill="#1d4ed8">VN_WQI:</tspan> Bộ số <tspan font-weight="800">03 / IV / 03</tspan></text>
+          <text x="22" y="67" font-size="9.5" fill="#1e293b">• <tspan font-weight="800">BOD:</tspan> Oxy VSV ăn HC dễ phân hủy</text>
+          <text x="22" y="84" font-size="9.5" fill="#1e293b">• <tspan font-weight="800" fill="#047857">RO:</tspan> Công nghệ xử lý tiên tiến</text>
+          <text x="22" y="101" font-size="9.5" fill="#1e293b">• <tspan font-weight="800">Phú dưỡng:</tspan> Nước + NO3⁻ + PO4³⁻</text>
+          <text x="22" y="118" font-size="9.5" fill="#1e293b">• <tspan font-weight="800">AQI:</tspan> Không khí | <tspan font-weight="800">O3 mặt đất:</tspan> Thứ cấp</text>
+          <text x="22" y="135" font-size="9.5" fill="#1e293b">• <tspan font-weight="800">Chất phân tán:</tspan> Chia dầu thành giọt nhỏ</text>
+          <rect x="214" y="12" width="194" height="131" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="311" y="31" font-size="10.5" font-weight="800" text-anchor="middle" fill="#065f46">♻️ CHẤT THẢI &amp; NHỰA 5R</text>
+          <text x="224" y="51" font-size="9.5" fill="#1e293b">• <tspan font-weight="800" fill="#047857">5R:</tspan> Refuse, Reduce, Reuse,</text>
+          <text x="234" y="65" font-size="9.5" font-weight="800" fill="#047857">Recycle &amp; ROT (Ủ phân)</text>
+          <text x="224" y="84" font-size="9.5" fill="#1e293b">• <tspan font-weight="800" fill="#047857">PBS:</tspan> Nhựa sinh học phân hủy SH</text>
+          <text x="224" y="101" font-size="9.5" fill="#1e293b">• <tspan font-weight="800" fill="#be123c">Bio-PE:</tspan> Gốc sinh khối nhưng</text>
+          <text x="234" y="115" font-size="9.5" font-weight="800" fill="#be123c">KHÔNG phân hủy sinh học!</text>
+          <text x="224" y="134" font-size="9.5" fill="#1e293b">• <tspan font-weight="800" fill="#be123c">CTNH:</tspan> Điện thoại hỏng, pin</text>
+        </svg>`
+      },
+      v_cc3: {
+        cat: 'Ch.4-5',
+        title: 'Biến đổi Khí hậu: Nguyên nhân → Biểu hiện → Tác động',
+        cap: 'Tách 3 cột: Nguyên nhân (phá rừng, cháy rừng, chăn nuôi) → Biểu hiện (đại dương ấm lên, băng tan) → Tác động (xâm nhập mặn, sa mạc hóa, giảm ĐDSH).',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="10" y="14" width="126" height="127" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+          <text x="73" y="33" font-size="10" font-weight="800" text-anchor="middle" fill="#9f1239">1. NGUYÊN NHÂN</text>
+          <text x="18" y="52" font-size="9" fill="#1e293b">• Chặt phá rừng</text>
+          <text x="18" y="68" font-size="9" fill="#1e293b">• Cháy rừng tự nhiên</text>
+          <text x="18" y="84" font-size="9" fill="#1e293b">• Đốt NL hóa thạch</text>
+          <text x="18" y="100" font-size="9" fill="#1e293b">• Chăn nuôi không VS</text>
+          <text x="18" y="118" font-size="8.5" font-weight="700" fill="#be123c">CH4: đầm lầy, lúa nước</text>
+          <text x="18" y="132" font-size="8.5" font-weight="700" fill="#be123c">N2O: VK phân hủy nitrat</text>
+          <text x="143" y="82" font-size="13" font-weight="800" text-anchor="middle" fill="#64748b">➔</text>
+          <rect x="150" y="14" width="120" height="127" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="210" y="33" font-size="10" font-weight="800" text-anchor="middle" fill="#92400e">2. BIỂU HIỆN</text>
+          <text x="158" y="56" font-size="9.5" font-weight="800" fill="#b45309">• Đại dương ấm lên ★</text>
+          <text x="158" y="75" font-size="9" fill="#1e293b">• Nhiệt độ TB tăng</text>
+          <text x="158" y="93" font-size="9" fill="#1e293b">• Băng tan hai cực</text>
+          <text x="158" y="111" font-size="9" fill="#1e293b">• Mực nước biển dâng</text>
+          <text x="158" y="129" font-size="9" fill="#1e293b">• Thời tiết cực đoan</text>
+          <text x="277" y="82" font-size="13" font-weight="800" text-anchor="middle" fill="#64748b">➔</text>
+          <rect x="284" y="14" width="126" height="127" rx="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
+          <text x="347" y="33" font-size="10" font-weight="800" text-anchor="middle" fill="#6b21a8">3. TÁC ĐỘNG</text>
+          <text x="292" y="54" font-size="9" fill="#1e293b">• Giảm đa dạng SH</text>
+          <text x="292" y="71" font-size="9" fill="#1e293b">• Xâm nhập mặn</text>
+          <text x="292" y="88" font-size="9" fill="#1e293b">• Sa mạc hóa</text>
+          <text x="292" y="105" font-size="9" fill="#1e293b">• Thiếu nước sạch</text>
+          <text x="292" y="124" font-size="8.5" font-weight="700" fill="#6b21a8">* Suy thoái rừng: vừa là</text>
+          <text x="292" y="136" font-size="8.5" font-weight="700" fill="#6b21a8">Nguyên nhân &amp; Tác động</text>
+        </svg>`
+      },
+      v_ccact: {
+        cat: 'Ch.4-5',
+        title: 'Giảm thiểu vs Thích ứng & Quy tắc NET ZERO (90% + 10%)',
+        cap: 'Giảm thiểu = giảm KNK (trồng rừng, NL sạch, trung hòa carbon). Thích ứng = chống chịu (dạy bơi, không xây trong 3m đỉnh triều, giống cây). AI GT = Cả hai.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="12" y="12" width="192" height="84" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="108" y="30" font-size="10" font-weight="800" text-anchor="middle" fill="#065f46">🌱 GIẢM THIỂU (Mitigation)</text>
+          <text x="20" y="47" font-size="9" fill="#1e293b">• Tích cực trồng rừng lưu giữ C</text>
+          <text x="20" y="63" font-size="9" fill="#1e293b">• Năng lượng sạch, Trung hòa carbon</text>
+          <text x="20" y="79" font-size="9" fill="#1e293b">• Giảm thải KNK, nông nghiệp hữu cơ</text>
+          <rect x="216" y="12" width="192" height="84" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="312" y="30" font-size="10" font-weight="800" text-anchor="middle" fill="#1e40af">🛡️ THÍCH ỨNG (Adaptation)</text>
+          <text x="224" y="47" font-size="9" fill="#1e293b">• Dạy bơi cho trẻ em vùng lũ</text>
+          <text x="224" y="63" font-size="9" fill="#1e293b">• Không xây trong 3m đỉnh triều</text>
+          <text x="224" y="79" font-size="9" fill="#1e293b">• Giống cây chịu hạn/mặn, gia cố điện</text>
+          <rect x="12" y="103" width="396" height="40" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="210" y="120" font-size="9.5" font-weight="800" text-anchor="middle" fill="#92400e">⚖️ NET ZERO: Cắt giảm ≥90% phát thải + Mua tín chỉ tối đa 10% (VD: 50.000t ➔ max 5.000t)</text>
+          <text x="210" y="135" font-size="9" font-weight="700" text-anchor="middle" fill="#047857">🤖 Vừa Giảm thiểu + Vừa Thích ứng: AI phân luồng giao thông thông minh thời gian thực</text>
+        </svg>`
+      },
+      v_lsi: {
+        cat: 'Ch.6-7',
+        title: 'Biểu đồ Trọng số LSI: 2 – 2 – 4 – 3 – 1 (Tổng = 12)',
+        cap: 'Đề thi không cho sẵn trọng số! Nhớ theo mức sinh tồn: Nước sạch (I3=4) > Không khí (I4=3) > Trẻ em (I1=2, I2=2) > Đất (I5=1).',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <text x="210" y="22" font-size="11" font-weight="800" text-anchor="middle" fill="#0f172a">CÔNG THỨC LSI = (2·I1 + 2·I2 + 4·I3 + 3·I4 + 1·I5) / 12</text>
+          <rect x="24" y="76" width="64" height="46" rx="6" fill="#10b981"/>
+          <text x="56" y="104" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">2</text>
+          <text x="56" y="136" font-size="9" font-weight="700" text-anchor="middle" fill="#1e293b">I1: VTN</text>
+          <text x="56" y="147" font-size="8" text-anchor="middle" fill="#475569">ko phạm pháp</text>
+
+          <rect x="102" y="76" width="64" height="46" rx="6" fill="#10b981"/>
+          <text x="134" y="104" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">2</text>
+          <text x="134" y="136" font-size="9" font-weight="700" text-anchor="middle" fill="#1e293b">I2: Sơ sinh</text>
+          <text x="134" y="147" font-size="8" text-anchor="middle" fill="#475569">ko tử vong</text>
+
+          <rect x="180" y="34" width="64" height="88" rx="6" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+          <text x="212" y="84" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">4 ★</text>
+          <text x="212" y="136" font-size="9.5" font-weight="800" text-anchor="middle" fill="#0369a1">I3: Nước sạch</text>
+          <text x="212" y="147" font-size="8" text-anchor="middle" fill="#0369a1">(Lớn nhất)</text>
+
+          <rect x="258" y="55" width="64" height="67" rx="6" fill="#0d9488"/>
+          <text x="290" y="95" font-size="18" font-weight="800" text-anchor="middle" fill="#fff">3</text>
+          <text x="290" y="136" font-size="9" font-weight="700" text-anchor="middle" fill="#1e293b">I4: Không khí</text>
+          <text x="290" y="147" font-size="8" text-anchor="middle" fill="#475569">ngày sạch</text>
+
+          <rect x="336" y="98" width="64" height="24" rx="6" fill="#f59e0b"/>
+          <text x="368" y="115" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">1</text>
+          <text x="368" y="136" font-size="9" font-weight="700" text-anchor="middle" fill="#1e293b">I5: Đất</text>
+          <text x="368" y="147" font-size="8" text-anchor="middle" fill="#475569">ko ô nhiễm</text>
+        </svg>`
+      },
+      v_bs: {
+        cat: 'Ch.6-7',
+        title: 'Quả trứng Bền vững BS (IUCN 1994) & Thước 5 Vùng',
+        cap: 'Mức bền vững chung bị khống chế bởi TRỤC THẤP HƠN: min(Ih, Ie). Chú ý phân biệt tên 5 vùng BS và 5 mức LSI.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <ellipse cx="78" cy="76" rx="62" ry="52" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+          <text x="78" y="42" font-size="9.5" font-weight="800" text-anchor="middle" fill="#065f46">Sinh thái (Ie)</text>
+          <circle cx="78" cy="84" r="30" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="78" y="82" font-size="9.5" font-weight="800" text-anchor="middle" fill="#92400e">Xã hội</text>
+          <text x="78" y="94" font-size="9" font-weight="700" text-anchor="middle" fill="#92400e">(Ih)</text>
+          <text x="78" y="142" font-size="9" font-weight="800" text-anchor="middle" fill="#047857">Luật: min(Ih, Ie)</text>
+          <rect x="152" y="14" width="256" height="128" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="280" y="31" font-size="10" font-weight="800" text-anchor="middle" fill="#0f172a">SO SÁNH TÊN 5 VÙNG BS vs 5 MỨC LSI</text>
+          <text x="160" y="49" font-size="8.8" fill="#be123c" font-weight="700">1. 0–20 (&lt;0.2): Không BV  |  Không BV</text>
+          <text x="160" y="67" font-size="8.8" fill="#b45309" font-weight="700">2. 20–40: Không BV tiềm tàng | Kém BV</text>
+          <text x="160" y="85" font-size="8.8" fill="#0369a1" font-weight="700">3. 40–60: BV trung bình      | Trung bình</text>
+          <text x="160" y="103" font-size="8.8" fill="#047857" font-weight="700">4. 60–80: BV tiềm năng ★     | Khá BV</text>
+          <text x="160" y="121" font-size="8.8" fill="#065f46" font-weight="800">5. 80–100 (≥0.8): Bền vững   | Bền vững</text>
+          <text x="280" y="136" font-size="8" text-anchor="middle" fill="#64748b">IUCN (1994) đề xuất BS • Nath &amp; Talay (1998) đề xuất LSI</text>
+        </svg>`
+      },
+      v_qlmt: {
+        cat: 'Ch.6-7',
+        title: 'Thang Quản lý Môi trường & 4 Nhóm Công cụ (Chương 7)',
+        cap: 'Đỉnh thang QLMT = Hệ sinh thái công nghiệp. Công cụ Kinh tế hiệu quả nhất trong KTTT. ĐTM, GIS thuộc Kỹ thuật quản lý (Hỗ trợ).',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <text x="108" y="23" font-size="10" font-weight="800" text-anchor="middle" fill="#0f172a">🪜 THANG QUẢN LÝ MT</text>
+          <rect x="78" y="32" width="128" height="24" rx="5" fill="#047857"/>
+          <text x="142" y="48" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">4. HỆ SINH THÁI CN ★</text>
+          <rect x="58" y="60" width="132" height="23" rx="5" fill="#0d9488"/>
+          <text x="124" y="75" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">3. Hệ quản lý môi trường</text>
+          <rect x="36" y="87" width="136" height="23" rx="5" fill="#3b82f6"/>
+          <text x="104" y="102" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">2. Giám sát &amp; Kiểm toán</text>
+          <rect x="14" y="114" width="140" height="23" rx="5" fill="#64748b"/>
+          <text x="84" y="129" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">1. Xử lý chất thải/nước thải</text>
+          <rect x="214" y="14" width="194" height="128" rx="8" fill="#ecfdf5" stroke="#047857"/>
+          <text x="311" y="31" font-size="10" font-weight="800" text-anchor="middle" fill="#065f46">🧰 4 NHÓM CÔNG CỤ QLMT</text>
+          <text x="222" y="49" font-size="8.8" fill="#1e293b">1. <tspan font-weight="800">Luật pháp:</tspan> Điều chỉnh vĩ mô</text>
+          <text x="222" y="66" font-size="8.8" fill="#047857">2. <tspan font-weight="800">Kinh tế:</tspan> Hiệu quả nhất KTTT</text>
+          <text x="222" y="83" font-size="8.8" fill="#1e293b">3. <tspan font-weight="800">Kỹ thuật:</tspan> ĐTM, GIS (Hỗ trợ)</text>
+          <text x="222" y="100" font-size="8.8" fill="#1e293b">4. <tspan font-weight="800">Giáo dục:</tspan> Nâng cao nhận thức</text>
+          <text x="222" y="120" font-size="8.3" font-weight="700" fill="#be123c">• Hành động: Luật + Kinh tế</text>
+          <text x="222" y="133" font-size="8.3" font-weight="700" fill="#92400e">• CTNH &amp; CT bệnh viện: Xử lý riêng</text>
+        </svg>`
+      },
+      v_sdg3: {
+        cat: 'Ch.6-7',
+        title: 'Bản đồ 3 Cụm 17 Mục tiêu Phát triển Bền vững (SDGs)',
+        cap: 'Chia 17 SDGs thành 3 cụm: Con người (1–5), Hạ tầng & Kinh tế (6–9), Công bằng – Sinh thái 13/14/15 – Đối tác 16/17.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="10" y="14" width="128" height="127" rx="8" fill="#fff1f2" stroke="#e11d48"/>
+          <text x="74" y="32" font-size="9.5" font-weight="800" text-anchor="middle" fill="#be123c">CỤM 1: CON NGƯỜI</text>
+          <text x="18" y="50" font-size="8.8" fill="#1e293b"><tspan font-weight="800">1.</tspan> Xóa nghèo</text>
+          <text x="18" y="67" font-size="8.8" fill="#1e293b"><tspan font-weight="800">2.</tspan> Xóa đói</text>
+          <text x="18" y="84" font-size="8.8" fill="#1e293b"><tspan font-weight="800">3.</tspan> Sức khỏe &amp; CS tốt</text>
+          <text x="18" y="101" font-size="8.8" fill="#1e293b"><tspan font-weight="800">4.</tspan> Giáo dục chất lượng</text>
+          <text x="18" y="118" font-size="8.8" fill="#1e293b"><tspan font-weight="800">5.</tspan> Bình đẳng giới</text>
+          <rect x="146" y="14" width="128" height="127" rx="8" fill="#fffbeb" stroke="#d97706"/>
+          <text x="210" y="32" font-size="9.5" font-weight="800" text-anchor="middle" fill="#b45309">CỤM 2: HẠ TẦNG-KT</text>
+          <text x="154" y="52" font-size="8.8" fill="#1e293b"><tspan font-weight="800">6.</tspan> Nước sạch &amp; VS</text>
+          <text x="154" y="71" font-size="8.8" fill="#1e293b"><tspan font-weight="800">7.</tspan> NL sạch giá hợp lý</text>
+          <text x="154" y="90" font-size="8.8" fill="#1e293b"><tspan font-weight="800">8.</tspan> Việc tốt &amp; tăng trưởng</text>
+          <text x="154" y="109" font-size="8.8" fill="#1e293b"><tspan font-weight="800">9.</tspan> CN, sáng tạo, hạ tầng</text>
+          <rect x="282" y="14" width="128" height="127" rx="8" fill="#ecfdf5" stroke="#047857"/>
+          <text x="346" y="32" font-size="9.5" font-weight="800" text-anchor="middle" fill="#065f46">CỤM 3: MT &amp; ĐỐI TÁC</text>
+          <text x="290" y="49" font-size="8.5" fill="#1e293b"><tspan font-weight="800">10.</tspan> Giảm bất bình đẳng</text>
+          <text x="290" y="64" font-size="8.5" fill="#1e293b"><tspan font-weight="800">11.</tspan> Đô thị BV | <tspan font-weight="800">12.</tspan> SX-TD</text>
+          <text x="290" y="81" font-size="8.5" font-weight="800" fill="#047857">13. Khí hậu (Trời)</text>
+          <text x="290" y="96" font-size="8.5" font-weight="800" fill="#0284c7">14. Biển | 15. Đất liền</text>
+          <text x="290" y="113" font-size="8.5" fill="#1e293b"><tspan font-weight="800">16.</tspan> Hòa bình, công lý</text>
+          <text x="290" y="129" font-size="8.5" fill="#1e293b"><tspan font-weight="800">17.</tspan> Quan hệ đối tác</text>
+        </svg>`
+      },
+      v_invasive: {
+        cat: 'Ch.1-3',
+        title: '3 đặc điểm nhận diện Sinh vật ngoại lai xâm hại',
+        cap: 'Sinh vật ngoại lai xâm hại có 3 đặc điểm: Biên độ sinh thái rộng; Phát tán nhanh; Khả năng cạnh tranh lớn.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <text x="210" y="22" font-size="12" font-weight="800" text-anchor="middle" fill="#9f1239">SINH VẬT NGOẠI LAI XÂM HẠI — 3 ĐẶC ĐIỂM</text>
+          <rect x="14" y="36" width="122" height="84" rx="10" fill="#f43f5e" fill-opacity="0.15" stroke="#be123c" stroke-width="2"/>
+          <text x="75" y="62" font-size="20" font-weight="800" text-anchor="middle" fill="#9f1239">1</text>
+          <text x="75" y="82" font-size="11" font-weight="800" text-anchor="middle" fill="#9f1239">Biên độ</text>
+          <text x="75" y="96" font-size="11" font-weight="800" text-anchor="middle" fill="#9f1239">sinh thái rộng</text>
+          <rect x="149" y="36" width="122" height="84" rx="10" fill="#f59e0b" fill-opacity="0.18" stroke="#b45309" stroke-width="2"/>
+          <text x="210" y="62" font-size="20" font-weight="800" text-anchor="middle" fill="#92400e">2</text>
+          <text x="210" y="82" font-size="11" font-weight="800" text-anchor="middle" fill="#92400e">Phát tán</text>
+          <text x="210" y="96" font-size="11" font-weight="800" text-anchor="middle" fill="#92400e">nhanh</text>
+          <rect x="284" y="36" width="122" height="84" rx="10" fill="#3b82f6" fill-opacity="0.15" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="345" y="62" font-size="20" font-weight="800" text-anchor="middle" fill="#1e40af">3</text>
+          <text x="345" y="82" font-size="11" font-weight="800" text-anchor="middle" fill="#1e40af">Khả năng</text>
+          <text x="345" y="96" font-size="11" font-weight="800" text-anchor="middle" fill="#1e40af">cạnh tranh lớn</text>
+          <text x="210" y="142" font-size="10" text-anchor="middle" fill="#475569">Nhớ: Rộng – Nhanh – Cạnh tranh</text>
+        </svg>`
+      },
+      v_num4: {
+        cat: 'Ch.1-3',
+        title: 'Bộ 4 Con số Vàng Ch.1–3 & Quy hoạch Điện 2030→2045',
+        cap: '90% O3 bình lưu • 78% N2 khí quyển • 2.5% nước ngọt • 99% băng ở cực. Điện 2030→2045: Than & Thủy điện giảm; Gió & Mặt trời tăng mạnh.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="14" y="14" width="92" height="62" rx="8" fill="#d1fae5" stroke="#047857"/>
+          <text x="60" y="42" font-size="18" font-weight="800" text-anchor="middle" fill="#065f46">90%</text>
+          <text x="60" y="60" font-size="9" font-weight="700" text-anchor="middle" fill="#065f46">O3 Bình lưu</text>
+          <rect x="114" y="14" width="92" height="62" rx="8" fill="#e0e7ff" stroke="#4338ca"/>
+          <text x="160" y="42" font-size="18" font-weight="800" text-anchor="middle" fill="#312e81">78%</text>
+          <text x="160" y="60" font-size="9" font-weight="700" text-anchor="middle" fill="#312e81">Khí N2</text>
+          <rect x="214" y="14" width="92" height="62" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="260" y="42" font-size="18" font-weight="800" text-anchor="middle" fill="#0369a1">2,5%</text>
+          <text x="260" y="60" font-size="9" font-weight="700" text-anchor="middle" fill="#0369a1">Nước ngọt</text>
+          <rect x="314" y="14" width="92" height="62" rx="8" fill="#f3e8ff" stroke="#7e22ce"/>
+          <text x="360" y="42" font-size="18" font-weight="800" text-anchor="middle" fill="#6b21a8">99%</text>
+          <text x="360" y="60" font-size="9" font-weight="700" text-anchor="middle" fill="#6b21a8">Băng ở cực</text>
+          <rect x="14" y="86" width="392" height="56" rx="8" fill="#fffbeb" stroke="#d97706"/>
+          <text x="210" y="106" font-size="10" font-weight="800" text-anchor="middle" fill="#92400e">⚡ QUY HOẠCH ĐIỆN VIỆT NAM (2030 ➔ 2045)</text>
+          <text x="210" y="126" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e293b">📉 Than (28%→18%) &amp; Thủy điện (18%→9%)  |  📈 Gió (14%→22%) &amp; Mặt trời (13%→20%)</text>
+        </svg>`
+      }
+    };
+
+    const REAL_PHOTO_CARDS = [
+      {
+        title: 'Phú dưỡng hóa (Eutrophication)',
+        badge: 'Ch.4 • Nước',
+        url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Algal_bloom_in_lake.jpg/640px-Algal_bloom_in_lake.jpg',
+        fallbackVis: 'v_water5r',
+        note: 'Xảy ra ở môi trường NƯỚC khi dư thừa Nitrate (NO3⁻) & Phosphate (PO4³⁻) làm tảo nở hoa, cạn kiệt oxy.'
+      },
+      {
+        title: 'Hệ sinh thái Rừng ngập mặn & Rừng phòng hộ',
+        badge: 'Ch.3 & Ch.5 • ĐDSH & BĐKH',
+        url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Mangroves_in_Kannur%2C_India.jpg/640px-Mangroves_in_Kannur%2C_India.jpg',
+        fallbackVis: 'v_econ',
+        note: '3 loại rừng VN: Phòng hộ, Đặc dụng, Sản xuất. Tích cực trồng rừng thuộc nhóm GIẢM THIỂU BĐKH (hấp thụ CO2).'
+      },
+      {
+        title: 'Năng lượng Gió & Mặt trời (Quy hoạch 2030–2045)',
+        badge: 'Ch.3 • Năng lượng',
+        url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Wind_turbines_and_solar_panels.jpg/640px-Wind_turbines_and_solar_panels.jpg',
+        fallbackVis: 'v_pyramid',
+        note: 'Tái tạo & vĩnh cửu. Bẫy: Gió gây ồn & hại chim; Mặt trời tốn diện tích; Điện năng tạo ra là NL THỨ CẤP.'
+      },
+      {
+        title: 'Tẩy trắng San hô & Biểu hiện Đại dương ấm lên',
+        badge: 'Ch.5 • Biến đổi khí hậu',
+        url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Coral_Bleaching_%2830668757294%29.jpg/640px-Coral_Bleaching_%2830668757294%29.jpg',
+        fallbackVis: 'v_cc3',
+        note: 'Đại dương ấm lên = BIỂU HIỆN BĐKH; Suy giảm đa dạng sinh học biển = TÁC ĐỘNG BĐKH.'
+      }
+    ];
+
+    /* =====================================================================
+       DEEP EXPLAIN (98 MỤC), ACTIVE RECALL (29 CÂU), TỪ ĐIỂN (38) & LỘ TRÌNH 2 NGÀY
+       ===================================================================== */
+    const EXPLAIN_EXTRA = {
+  "q0": {
+    "why": "Môi trường sống của con người gồm phần tự nhiên, cộng đồng xã hội và các công trình vật chất do con người xây dựng (phân hệ nhân tạo — cần đối chiếu giáo trình mục Cấu trúc môi trường).",
+    "ex": "Khu đô thị, nhà máy, cầu đường thuộc phần nhân tạo; cây cối, sông ngòi thuộc phần tự nhiên (Ví dụ minh họa).",
+    "mem": "3 chữ: Tự nhiên – Xã hội – Nhân tạo (nhớ thêm cái con người tự xây).",
+    "trapWhy": "Khí quyển/Thủy quyển/Thạch quyển chỉ là các quyển nằm trong phần tự nhiên, chưa bao gồm xã hội và công trình nhân tạo."
+  },
+  "q1": {
+    "why": "Thời sơ khai loài người chưa có công cụ nên nhặt quả, đào củ (hái lượm) trước; có vũ khí thô sơ mới đi săn thú (săn bắt); rồi mới định cư trồng trọt (nông nghiệp) và làm máy móc (công nghiệp).",
+    "ex": "Tay không vào rừng thì việc làm được ngay là hái quả ăn trước khi chế tạo cung tên săn thú (Ví dụ minh họa).",
+    "mem": "Hái → Săn → Nông → Công (chữ H đứng trước chữ S).",
+    "trapWhy": "Đời thường hay nói thuận miệng \"săn bắt - hái lượm\", nên đáp án đảo Săn bắt lên đầu là bẫy cực dễ dính."
+  },
+  "q2": {
+    "why": "Năng lượng đi qua từng bậc thức ăn đều thất thoát ra ngoài dưới dạng nhiệt nên đi 1 chiều không quay vòng lại; còn vật chất vô cơ được sinh vật phân giải trả về đất/khí để cây dùng lại thành vòng khép kín.",
+    "ex": "Tiền gas đốt bếp tỏa nhiệt rồi mất đi (1 chiều), còn cái nồi rửa sạch dùng nấu tiếp nhiều lần (tuần hoàn) (Ví dụ minh họa).",
+    "mem": "Năng lượng = 1 chiều, tỏa nhiệt | Vật chất = Vòng tròn khép kín.",
+    "trapWhy": "Nhiều người nghĩ thiên nhiên tái chế mọi thứ nên chọn \"cả hai tuần hoàn\", quên rằng nhiệt năng tỏa ra không quay về Mặt Trời."
+  },
+  "q3": {
+    "why": "Chu trình không hoàn hảo là chu trình có phần lớn nguyên tố bị lắng đọng lâu dài trong đất đá, trầm tích nên quay vòng rất chậm; Photpho (P) và Lưu huỳnh (S) thuộc nhóm này.",
+    "ex": "C và N tồn tại nhiều ở dạng khí bay nhanh trong không khí, còn P nằm kẹt trong đá và đất nên di chuyển chậm (Ví dụ minh họa).",
+    "mem": "Khí bay nhanh = Hoàn hảo (C, N) | Đất đá chậm = Không hoàn hảo (P, S).",
+    "trapWhy": "Cặp C và N là chu trình hoàn hảo (dạng khí chiếm ưu thế) — đề đặt ở đáp án A để đánh lừa người đọc vội."
+  },
+  "q4": {
+    "why": "Tầng bình lưu nằm ngay trên tầng đối lưu là nơi tập trung khoảng 90% khí Ozon (O3) của khí quyển, đóng vai trò lá chắn hấp thụ tia cực tím UV-B bảo vệ sinh vật.",
+    "ex": "Tầng bình lưu giống như mái kính râm ở tầng 2 bầu trời, còn tầng đối lưu là tầng trệt có mây mưa và con người hít thở (Ví dụ minh họa).",
+    "mem": "Bình lưu = 90% O3 (Bình yên nhờ chắn UV-B).",
+    "trapWhy": "Tầng đối lưu gần mặt đất nhất nên dễ bị chọn nhầm, nhưng ở đó chỉ có khoảng 10% O3."
+  },
+  "q5": {
+    "why": "Chỉ có 3 nhóm phân loại hợp lý: tái tạo & vĩnh cửu (nắng, gió), tái tạo & có giới hạn (sinh khối), không tái tạo & có giới hạn (than, dầu, hạt nhân dùng Uranium hữu hạn).",
+    "ex": "Cây rừng làm củi (sinh khối) trồng lại được nhưng chặt nhanh hơn tốc độ mọc sẽ cạn, nên là \"tái tạo & có giới hạn\" (Ví dụ minh họa).",
+    "mem": "Hạt nhân = Không TT + Giới hạn | Sinh khối = TT + Giới hạn | Cấm chọn \"Không TT + Vĩnh cửu\".",
+    "trapWhy": "\"Không tái tạo và vĩnh cửu\" tự mâu thuẫn (dùng hết sao vĩnh cửu được); còn điện năng là năng lượng thứ cấp chứ không phải sơ cấp."
+  },
+  "q6": {
+    "why": "Địa nhiệt khai thác nhiệt lượng từ lòng đất nên chỉ làm hiệu quả tại những nơi có mạch nước nóng hoặc hoạt động địa chất phù hợp, không thể đặt ở bất kỳ đâu.",
+    "ex": "Nắng và gió có mặt hầu khắp các tỉnh, nhưng suối nước nóng tự nhiên chỉ có ở một vài địa điểm nhất định (Ví dụ minh họa).",
+    "mem": "Thấy \"vị trí khai thác hạn chế\" → Địa nhiệt (\"Địa\" = đất, phụ thuộc địa điểm).",
+    "trapWhy": "Mặt trời tốn diện tích rộng, gió gây ồn/hại chim, sinh khối khó lưu trữ Biogas — mỗi nguồn có 1 nhược điểm đặc trưng."
+  },
+  "q7": {
+    "why": "Phát triển bền vững bắt buộc cân bằng 3 trụ cột Kinh tế – Xã hội – Môi trường. Nếu chỉ lo làm giàu và phúc lợi xã hội mà bỏ qua môi trường thì tài nguyên bị cạn kiệt và phát sinh ô nhiễm.",
+    "ex": "Nhà máy tạo nhiều việc làm và thu nhập cao nhưng xả thẳng nước thải chưa xử lý ra sông làm dòng sông ô nhiễm nặng (Ví dụ minh họa).",
+    "mem": "Kinh tế + Xã hội (thiếu Môi trường) → Ô nhiễm & suy thoái môi trường.",
+    "trapWhy": "Thấy có cả Kinh tế và Xã hội dễ tưởng đã đủ bền vững, nhưng thiếu trụ cột thứ 3 (Môi trường) sẽ phá hỏng thiên nhiên."
+  },
+  "q8": {
+    "why": "Trên Trái Đất nước biển mặn chiếm tới 97,5%, chỉ còn 2,5% là nước ngọt (trong đó khoảng 69% đóng băng, 30% nước ngầm và chỉ 1% nước mặt sông hồ).",
+    "ex": "Đổ 100 lít nước đại diện cho cả Trái Đất thì chỉ có 2,5 lít là nước ngọt, còn 97,5 lít là nước biển mặn (Ví dụ minh họa).",
+    "mem": "Cặp bù 100%: 97,5% mặn + 2,5% ngọt.",
+    "trapWhy": "Số 78% là tỷ lệ khí Nitơ (N2) trong khí quyển, được chèn vào để gây nhiễu."
+  },
+  "q9": {
+    "why": "Theo mục đích quản lý tại Việt Nam, rừng chia đúng 3 loại: Rừng phòng hộ (chắn gió, giữ đất/nước), Rừng đặc dụng (vườn quốc gia, bảo tồn) và Rừng sản xuất (lấy gỗ, lâm sản).",
+    "ex": "Vườn quốc gia là rừng đặc dụng, rừng đầu nguồn chống lũ là rừng phòng hộ, rừng keo lấy gỗ là rừng sản xuất (Ví dụ minh họa).",
+    "mem": "3 loại rừng: Phòng – Đặc – Sản (Phòng hộ, Đặc dụng, Sản xuất).",
+    "trapWhy": "\"Nguyên sinh/thứ sinh/rừng trồng\" là phân loại theo nguồn gốc hình thành, không phải 3 loại rừng chính theo phân loại quản lý."
+  },
+  "q10": {
+    "why": "Dù không đốt than dầu, hồ chứa thủy điện làm ngập vùng cây cối rộng lớn; thực vật chết phân hủy yếm khí dưới đáy hồ sinh ra khí nhà kính CO2 và Metan (CH4), kèm xói mòn, lũ lụt.",
+    "ex": "Cây cỏ bị ngâm lâu dưới đáy ao tù sẽ phân hủy và sủi bọt khí Metan tương tự đáy hồ thủy điện (Ví dụ minh họa).",
+    "mem": "Bẫy Thủy điện: Hồ chứa VẪN thải CO2 & CH4.",
+    "trapWhy": "Biogas khó lưu trữ thuộc Sinh khối; tiếng ồn/hại chim thuộc Điện gió — đề tráo nhược điểm giữa các nguồn năng lượng."
+  },
+  "q11": {
+    "why": "Điện hạt nhân không thải khí nhà kính khi phát điện nhưng vướng 4 thách thức lớn: nguồn nhiên liệu phóng xạ, xử lý chất thải phóng xạ, rủi ro tai nạn và chi phí đầu tư rất cao.",
+    "ex": "Nhà máy hạt nhân không nhả khói đen như nhà máy than, nhưng sự cố rò rỉ phóng xạ gây hậu quả hàng chục năm (Ví dụ minh họa).",
+    "mem": "Hạt nhân = 4 chữ: Nhiên liệu – Chất thải – Rủi ro – Chi phí.",
+    "trapWhy": "CO2, mưa axit, khói mù quang hóa là nhược điểm của nhiên liệu hóa thạch, không phải điện hạt nhân."
+  },
+  "q12": {
+    "why": "Sinh vật ngoại lai chỉ gây xâm hại mạnh khi sống được ở nhiều điều kiện khác nhau (biên độ sinh thái rộng), nhân đàn nhanh (phát tán nhanh) và lấn át loài bản địa (cạnh tranh lớn).",
+    "ex": "Ốc bươu vàng sống tốt ở nhiều vùng ruộng ẩm, đẻ dày đặc và ăn hại lúa/lấn át ốc bản địa (Ví dụ minh họa).",
+    "mem": "Ngoại lai xâm hại = Rộng – Nhanh – Cạnh tranh lớn.",
+    "trapWhy": "Biên độ sinh thái hẹp và cạnh tranh yếu khiến loài đó khó sống ở môi trường mới, không thể xâm hại."
+  },
+  "q13": {
+    "why": "Kim tự tháp năng lượng ưu tiên giải pháp nền tảng, ít tốn kém trước: cắt giảm lãng phí (Tiết kiệm) → nâng hiệu suất thiết bị (Dùng hiệu quả) → mở rộng nguồn sạch (Phát triển NL tái tạo).",
+    "ex": "Trước khi lắp điện mặt trời (đỉnh), nên tắt đèn khi ra khỏi phòng (tiết kiệm) và thay bóng sợi đốt bằng bóng LED (hiệu quả) (Ví dụ minh họa).",
+    "mem": "Đáy → Đỉnh: Tiết kiệm → Hiệu quả → Tái tạo.",
+    "trapWhy": "Các đáp án sai chỉ bàn chuyện khai thác thêm nguồn cung (than, xăng, hạt nhân) mà bỏ qua tiết kiệm và hiệu quả."
+  },
+  "q14": {
+    "why": "Theo bảng quy hoạch điện Việt Nam trong slide Chương 3 (2030 → 2045), Nhiệt điện than (28%→18%) và Thủy điện (18%→9%) giảm tỷ trọng, trong khi Điện gió (14%→22%) và Điện mặt trời (13%→20%) tăng mạnh.",
+    "ex": "Giống hộ gia đình giảm dần bếp than cũ để chuyển sang dùng điện mặt trời theo xu hướng năng lượng sạch (Ví dụ minh họa).",
+    "mem": "2030 → 2045: Than & Thủy giảm | Gió & Mặt trời tăng mạnh.",
+    "trapWhy": "Đề đảo ngược số liệu (than tăng 18%→28%, thủy điện tăng gấp đôi) để bẫy người không nhớ chiều chuyển dịch xanh."
+  },
+  "f1": {
+    "why": "Cấu trúc môi trường trong bộ câu hỏi gồm 3 phần: Tự nhiên, Xã hội-Nhân văn và Nhân tạo (cần đối chiếu giáo trình mục Cấu trúc môi trường).",
+    "ex": "Một đô thị gồm sông hồ (tự nhiên), cư dân và pháp luật (xã hội-nhân văn), cầu đường nhà cửa (nhân tạo) (Ví dụ minh họa).",
+    "mem": "3 phân hệ: Tự – Xã – Nhân (đừng quên Nhân tạo).",
+    "trapWhy": "Người mới học thường chỉ nhớ Tự nhiên và Xã hội mà sót phần Nhân tạo."
+  },
+  "f2": {
+    "why": "90% khí O3 tập trung ở tầng bình lưu để hấp thụ tia cực tím UV-B; chỉ 10% nằm ở tầng đối lưu sát mặt đất.",
+    "ex": "O3 trên tầng cao giống lớp kem chống nắng của Trái Đất, còn O3 sát mặt đất lại gây hại đường hô hấp (Ví dụ minh họa).",
+    "mem": "90% Bình lưu (chắn UV-B) • 10% Đối lưu."
+  },
+  "f3": {
+    "why": "Năng lượng tiêu hao dạng nhiệt ở mọi bậc thức ăn nên đi 1 chiều; vật chất vô cơ được sinh vật phân giải trả lại môi trường nên tuần hoàn khép kín.",
+    "ex": "Pin điện thoại xả nhiệt là mất đi (1 chiều), chai thủy tinh tái chế nấu lại dùng tiếp (tuần hoàn) (Ví dụ minh họa).",
+    "mem": "Năng lượng 1 chiều tỏa nhiệt | Vật chất vòng tròn khép kín.",
+    "trapWhy": "Rất dễ bị bẫy chọn đáp án gộp cả 2 đều tuần hoàn."
+  },
+  "f4": {
+    "why": "Chu trình hoàn hảo (C, N) có kho dự trữ lớn ở khí quyển nên xoay vòng nhanh; chu trình không hoàn hảo (P, S) có giai đoạn lắng đọng trong đất đá nên xoay vòng chậm.",
+    "ex": "Khí CO2 và N2 khuếch tán nhanh trong không khí, còn Photpho bị giữ lâu trong đá trầm tích (Ví dụ minh họa).",
+    "mem": "Hoàn hảo = C, N (Khí) | Không hoàn hảo = P, S (Đất đá)."
+  },
+  "f5": {
+    "why": "Tiến trình kinh tế đi từ nhặt sẵn tự nhiên (Hái lượm) → chế công cụ săn thú (Săn bắt) → thuần hóa trồng trọt (Nông nghiệp) → máy móc (Công nghiệp).",
+    "ex": "Hái quả trên cây không cần vũ khí nên có trước khi săn thú chạy nhanh (Ví dụ minh họa).",
+    "mem": "Hái → Săn → Nông → Công (H trước S).",
+    "trapWhy": "Quen miệng nói \"săn bắt, hái lượm\" nên dễ đảo ngược 2 bước đầu."
+  },
+  "f6": {
+    "why": "Đã \"không tái tạo\" (dùng là hết) thì không thể \"vĩnh cửu\". Hạt nhân dùng Uranium hữu hạn nên không tái tạo & có giới hạn; sinh khối mọc lại được nhưng chậm hơn nếu khai thác quá mức nên tái tạo & có giới hạn.",
+    "ex": "Không có chiếc bánh nào ăn một lần hết ngay mà lại ăn mãi không hết (Ví dụ minh họa).",
+    "mem": "Thấy \"Không tái tạo & vĩnh cửu\" → LOẠI NGAY.",
+    "trapWhy": "Bẫy nghịch lý logic rất hay xuất hiện ở phần phân loại năng lượng."
+  },
+  "f7": {
+    "why": "Sơ cấp là năng lượng lấy trực tiếp từ thiên nhiên (than, dầu, gió, nắng); thứ cấp là dạng đã qua chuyển đổi từ sơ cấp (điện năng, xăng đã lọc, ethanol).",
+    "ex": "Nắng chiếu xuống tấm pin là sơ cấp; dòng điện chạy ra sạc điện thoại là thứ cấp (Ví dụ minh họa).",
+    "mem": "Sơ = Sẵn tự nhiên | Thứ = Tạo ra sau biến đổi (Điện luôn là thứ cấp)."
+  },
+  "f8": {
+    "why": "Đa dạng sinh học gồm 3 cấp từ nhỏ đến lớn (Gen → Loài → Hệ sinh thái); rừng Việt Nam chia 3 loại quản lý (Phòng hộ, Đặc dụng, Sản xuất).",
+    "ex": "Giống lúa (Gen), loài voi/hổ (Loài), rừng ngập mặn (Hệ sinh thái) (Ví dụ minh họa).",
+    "mem": "ĐDSH: Gen – Loài – HST | Rừng: Phòng – Đặc – Sản."
+  },
+  "f26": {
+    "why": "Phát triển bền vững cần đủ 3 trụ cột Kinh tế – Xã hội – Môi trường; bỏ qua Môi trường thì hoạt động sản xuất và tiêu dùng sẽ làm ô nhiễm, suy thoái thiên nhiên.",
+    "ex": "Xây nhà máy tăng lương và xây khu dân cư nhưng không xử lý nước thải sẽ làm ô nhiễm sông ngòi (Ví dụ minh họa).",
+    "mem": "XH + KT (bỏ MT) → Ô nhiễm & Suy thoái MT.",
+    "trapWhy": "Dễ chọn nhầm \"xã hội nghèo đói\" dù đã có trụ cột Kinh tế."
+  },
+  "f27": {
+    "why": "Mỗi nguồn năng lượng đều có mặt trái riêng gắn với cách vận hành (hồ chứa ngập cây thải khí, tuabin gió gây ồn, pin mặt trời chiếm diện tích...).",
+    "ex": "Cánh quạt điện gió quay lớn dễ gây ồn và va chạm chim; cánh đồng điện mặt trời cần mặt bằng rất rộng (Ví dụ minh họa).",
+    "mem": "Thủy-hồ thải khí | Địa-hạn chỗ | Gió-ồn chim | Trời-tốn đất | Sinh khối-khó giữ Biogas.",
+    "trapWhy": "Dễ dính bẫy \"thủy điện hoàn toàn không phát thải KNK\"."
+  },
+  "f28": {
+    "why": "4 mốc số đặc trưng của khí quyển và thủy quyển trong Chương 1 giúp nhận diện nhanh các câu hỏi số liệu cơ bản.",
+    "ex": "Trong 100 phần không khí ta hít thở mỗi ngày, có 78 phần là khí Nitơ (N2) (Ví dụ minh họa).",
+    "mem": "Bộ 4 số: 90 (O3 bình lưu) – 78 (N2) – 2,5 (nước ngọt) – 99 (băng ở cực — cần đối chiếu giáo trình, tránh nhầm với 69% nước ngọt là băng)."
+  },
+  "f29": {
+    "why": "Giải pháp năng lượng hiệu quả nhất bắt đầu từ giảm lãng phí (đáy), rồi tối ưu thiết bị (giữa), cuối cùng mới đầu tư mở rộng năng lượng tái tạo (đỉnh).",
+    "ex": "Tắt quạt khi ra ngoài (tiết kiệm) → dùng máy lạnh Inverter (hiệu quả) → lắp pin mặt trời (tái tạo) (Ví dụ minh họa).",
+    "mem": "Đáy → Đỉnh: Tiết kiệm → Hiệu quả → Tái tạo.",
+    "trapWhy": "Đề hay thiếu 1 vế hoặc đảo Tái tạo xuống đáy."
+  },
+  "f30": {
+    "why": "Sinh vật ngoại lai muốn xâm hại được hệ sinh thái mới phải chịu đựng được nhiều điều kiện sống (biên độ rộng), lan rộng nhanh (phát tán nhanh) và giành thắng lợi trước loài bản địa (cạnh tranh lớn).",
+    "ex": "Lục bình (bèo tây) sống tốt ở nhiều kênh rạch, lan kín mặt nước rất nhanh và chèn ép cây thủy sinh bản địa (Ví dụ minh họa).",
+    "mem": "3 từ khóa: Rộng – Nhanh – Cạnh tranh lớn."
+  },
+  "q15": {
+    "why": "Chỉ số chất lượng nước VN_WQI muốn phản ánh đúng mức độ sạch/bẩn của nguồn nước phải gộp ít nhất 3 nhóm thông số, trong đó bắt buộc có nhóm IV (hữu cơ & dinh dưỡng — nơi chứa các dấu hiệu ô nhiễm phổ biến nhất) với tối thiểu 3 thông số.",
+    "ex": "Giống khám sức khỏe tổng quát phải khám ít nhất 3 chuyên khoa, trong đó bắt buộc có xét nghiệm máu (nhóm IV) gồm ít nhất 3 chỉ số (Ví dụ minh họa).",
+    "mem": "VN_WQI = bộ số 03 / IV / 03 (3 nhóm • bắt buộc nhóm IV • 3 thông số).",
+    "trapWhy": "Đề chỉ đổi 1 chữ số nhỏ như 03/III/03 hoặc 04/IV/03 — chỉ cần nhớ số 4 La Mã (IV) kẹp giữa hai số 03."
+  },
+  "q16": {
+    "why": "BOD đo lượng oxy mà vi sinh vật cần tiêu thụ để \"ăn\" và phân hủy các chất hữu cơ dễ phân hủy sinh học có trong nước. Nước càng bẩn nhiều chất hữu cơ dễ phân hủy thì vi sinh vật càng tốn nhiều oxy nên BOD càng cao.",
+    "ex": "Nước vo gạo hay nước rửa bát đổ xuống ao khiến vi sinh vật sinh sôi ăn chất hữu cơ và hút cạn oxy của cá — BOD đo chính mức \"ngốn oxy\" đó (Ví dụ minh họa).",
+    "mem": "BOD = B (Biological / Sinh học) → vi sinh vật phân hủy chất hữu cơ DỄ phân hủy sinh học.",
+    "trapWhy": "Rất dễ nhầm BOD với DO (lượng oxy hòa tan đang có sẵn trong nước) hoặc COD (oxy hóa hóa học cả chất khó phân hủy)."
+  },
+  "q17": {
+    "why": "RO (Thẩm thấu ngược) dùng màng lọc siêu nhỏ ở cấp độ phân tử để loại bỏ muối, kim loại nặng và tạp chất vi mô nên được xếp là công nghệ tiên tiến bậc cao; còn keo tụ-tạo bông và xử lý sinh học là các bước truyền thống đã dùng từ lâu.",
+    "ex": "Máy lọc nước uống trực tiếp ở gia đình dùng lõi màng RO lọc tinh sau khi đã qua các lõi lọc thô (Ví dụ minh họa).",
+    "mem": "Tiên tiến = RO | Keo tụ & Sinh học = Truyền thống.",
+    "trapWhy": "Thấy có đáp án \"Cả 3 đáp án đều đúng\" rất dễ bị cám dỗ chọn vội — đây là bẫy kinh điển của bài Online 2."
+  },
+  "q18": {
+    "why": "Chiến lược 5R quản lý chất thải rắn theo thứ tự ưu tiên từ đầu nguồn đến cuối nguồn: Refuse (Từ chối), Reduce (Giảm thiểu), Reuse (Tái sử dụng), Recycle (Tái chế) và bước thứ 5 xử lý rác hữu cơ là Rot (Ủ phân hữu cơ).",
+    "ex": "Vỏ rau củ, bã cà phê không tái chế thành nhựa/giấy được nhưng đem ủ thành phân bón cho cây — đó chính là Rot (Ví dụ minh họa).",
+    "mem": "5R kết thúc bằng chữ siêu ngắn 3 ký tự: ROT (Ủ phân).",
+    "trapWhy": "Các chữ Repair (Sửa chữa) hay Recover (Thu hồi) có tồn tại trong các mô hình mở rộng 7R/9R nhưng không phải chữ R thứ 5 trong bộ 5R chuẩn của bài học."
+  },
+  "q19": {
+    "why": "Không phải nhựa nào gắn mác \"Bio-\" (làm từ cây trồng/sinh khối) cũng tự phân hủy được. Bio-PE làm từ sinh khối (như mía) nhưng cấu trúc phân tử y hệt nhựa PE hóa thạch nên vi sinh vật không phân hủy được.",
+    "ex": "Giống việc làm đường từ mía hay từ củ cải thì cuối cùng vẫn ra cùng một loại đường: PE làm từ mía (Bio-PE) vẫn bền lì trong đất y như túi ni-lông PE thường (Ví dụ minh họa).",
+    "mem": "Bio-PE = gốc Sinh khối nhưng KHÔNG phân hủy sinh học (thấy đuôi \"-PE\" là nhớ túi nhựa PE khó phân hủy).",
+    "trapWhy": "Thấy chữ \"Bio\" tưởng là thân thiện tự hủy hết, nhưng thực tế chỉ có PBS, PLA, PCL mới phân hủy sinh học được."
+  },
+  "q20": {
+    "why": "Chất thải nguy hại (CTNH) là loại chứa chất độc, kim loại nặng, dễ cháy nổ hoặc gây hại lâu dài cho sức khỏe và môi trường. Điện thoại hỏng chứa pin lithium và mạch điện tử có kim loại nặng độc hại nên là CTNH.",
+    "ex": "Vứt điện thoại cũ hay pin tiểu chung vào bãi rác sinh hoạt có thể làm rò rỉ chì, thủy ngân ngấm vào nước ngầm (Ví dụ minh họa).",
+    "mem": "Rác điện tử (điện thoại hỏng), pin, ắc quy, bóng đèn huỳnh quang = CTNH.",
+    "trapWhy": "Vỏ trái cây là rác hữu cơ, giấy báo và chai PET sạch là rác tái chế thông thường, không có độc tính nguy hại."
+  },
+  "q21": {
+    "why": "Chất ô nhiễm sơ cấp bay thẳng ra từ nguồn thải (ống khói xe, nhà máy), còn chất ô nhiễm thứ cấp không thải trực tiếp mà tự hình thành trong không khí khi các chất sơ cấp gặp nắng và phản ứng hóa học với nhau — điển hình là O3 ở tầng đối lưu.",
+    "ex": "Khói xe nhả ra khí thải (sơ cấp), gặp nắng gắt buổi trưa phản ứng hóa học tạo thành khí O3 sát mặt đất gây cay mắt (thứ cấp) (Ví dụ minh họa).",
+    "mem": "Sơ cấp = bay thẳng từ ống khói (CO, SO2, bụi) | Thứ cấp = phản ứng tạo ra giữa trời (O3 đối lưu, mưa axit).",
+    "trapWhy": "Dễ nhầm O3 luôn là chất tốt; thực tế O3 ở tầng bình lưu (trên cao) là lá chắn tốt, còn O3 ở tầng đối lưu (sát mặt đất) là chất ô nhiễm thứ cấp."
+  },
+  "q22": {
+    "why": "AQI là viết tắt của Air Quality Index (Chỉ số chất lượng không khí), chuyên dùng để theo dõi và cảnh báo mức độ ô nhiễm không khí hàng ngày.",
+    "ex": "Trên ứng dụng thời tiết điện thoại hay báo chỉ số AQI màu xanh (tốt) hoặc màu đỏ (kém) để bạn biết có nên đeo khẩu trang chống bụi mịn hay không (Ví dụ minh họa).",
+    "mem": "A = Air (Không khí) → AQI | W = Water (Nước) → WQI.",
+    "trapWhy": "QCVN và TCVN là quy chuẩn/tiêu chuẩn kỹ thuật quốc gia (ngưỡng cho phép), còn WQI là chỉ số cho nước."
+  },
+  "q23": {
+    "why": "Phú dưỡng hóa (Eutrophication) xảy ra trong môi trường nước khi nước bị thừa chất dinh dưỡng (đặc biệt là nitrate và phosphate từ phân bón, nước thải sinh hoạt), khiến tảo mọc bùng phát che ánh sáng và làm cạn kiệt oxy hòa tan.",
+    "ex": "Ao hồ gần ruộng bón nhiều phân hóa học bỗng xanh đặc rêu tảo, sau đó cá nổi đầu chết hàng loạt vì thiếu oxy (Ví dụ minh họa).",
+    "mem": "Phú dưỡng = Nước \"béo phì\" vì thừa Nitrate + Phosphate.",
+    "trapWhy": "Đáp án nhiễu hay thay \"nitrate\" bằng \"amonia\" hoặc đổi môi trường sang đất/khí."
+  },
+  "q24": {
+    "why": "Dầu nhẹ hơn nước và không tan nên nổi thành mảng lớn; chất phân tán dầu hoạt động như nước rửa chén, phá vỡ sức căng bề mặt để xé mảng dầu lớn thành vô số giọt li ti phân tán xuống nước giúp vi sinh vật tự phân hủy nhanh hơn.",
+    "ex": "Nhỏ một giọt nước rửa chén vào bát nước có váng mỡ, mảng mỡ lập tức vỡ tan thành các hạt nhỏ li ti (Ví dụ minh họa).",
+    "mem": "Phân tán = Chia nhỏ vệt dầu thành nhiều giọt nhỏ.",
+    "trapWhy": "Chất phân tán không làm dầu bay hơi hay đốt cháy bằng phản ứng oxi hóa; nó chỉ \"xé nhỏ\" để hòa phân tán vào nước."
+  },
+  "q25": {
+    "why": "Tiêu chuẩn chất lượng nước không liệt kê mọi chất có trong nước mà đặt ra các yêu cầu, ngưỡng giới hạn cho phép để đánh giá nguồn nước đó có đạt chuẩn cho mục đích ăn uống, sinh hoạt hay tưới tiêu hay không.",
+    "ex": "Giống quy định điểm đạt môn học: tiêu chuẩn nêu rõ \"yêu cầu\" nồng độ tối đa cho phép chứ không phải danh sách mọi thứ tồn tại trong nước (Ví dụ minh họa).",
+    "mem": "Thấy \"Tiêu chuẩn\" → chốt từ khóa \"Yêu cầu về chất lượng\".",
+    "trapWhy": "Các đáp án khác nói về \"thành phần\" hay \"các chất vô cơ/hữu cơ\", đó là mô tả cấu tạo nước chứ không phải ý nghĩa của \"tiêu chuẩn\"."
+  },
+  "q26": {
+    "why": "Ô nhiễm môi trường (ONMT) chủ yếu do con người xả chất độc/chất thải vượt ngưỡng vào môi trường; còn Suy thoái môi trường (STMT) chủ yếu do khai thác tài nguyên quá mức làm giảm cả số lượng lẫn chất lượng tài nguyên.",
+    "ex": "Nhà máy xả khói bụi làm bẩn không khí là ONMT; chặt phá rừng bừa bãi làm đất trọc bạc màu là STMT (Ví dụ minh họa).",
+    "mem": "Ô nhiễm = Xả thải vào | Suy thoái = Khai thác lấy ra quá mức.",
+    "trapWhy": "Đề hay đảo ngược tốc độ biểu hiện (\"ONMT từ từ, STMT nhanh chóng\") để đánh lừa người không phân biệt rõ cơ chế."
+  },
+  "q27": {
+    "why": "Trong 4 lựa chọn, PVC, PET và PE đều là nhựa truyền thống làm từ dầu mỏ không phân hủy sinh học; chỉ có PBS (Polybutylene succinate) được xếp vào nhóm nhựa sinh học có khả năng phân hủy sinh học.",
+    "ex": "Chai nước suối (PET), ống nước (PVC), túi ni-lông (PE) nằm hàng trăm năm không phân hủy, khác hẳn nhựa PBS (Ví dụ minh họa).",
+    "mem": "PBS = Phân hủy Bền vững Sinh học (3 chữ P-B-S khác hẳn PVC, PET, PE).",
+    "trapWhy": "4 mã viết tắt đều bắt đầu bằng chữ P rất dễ rối mắt nếu đọc lướt."
+  },
+  "q28": {
+    "why": "Khí Ozon ở tầng bình lưu hấp thụ phần lớn bức xạ cực tím UV-B — loại tia mang năng lượng cao có thể làm hỏng ADN, gây ung thư da và tổn thương mắt/thực vật.",
+    "ex": "Tầng Ozon giống chiếc ô chống nắng tự nhiên lọc tia UV-B độc hại trước khi ánh nắng chạm xuống mặt đất (Ví dụ minh họa).",
+    "mem": "Ozon bình lưu chặn UV-B (nhớ chữ B = Bảo vệ).",
+    "trapWhy": "Tia hồng ngoại liên quan tới hiệu ứng nhà kính, còn UV-A ít bị tầng Ozon hấp thụ hơn nên không phải đáp án chuẩn."
+  },
+  "q29": {
+    "why": "\"Đại dương ấm lên\" là dấu hiệu vật lý quan sát và đo đạc được cho thấy khí hậu Trái Đất đang biến đổi, nên thuộc nhóm Biểu hiện (nằm giữa Nguyên nhân và Tác động).",
+    "ex": "Giống khi bị cúm: virus là Nguyên nhân, sốt 39°C là Biểu hiện đo được, còn mệt mỏi phải nghỉ học là Tác động (Ví dụ minh họa).",
+    "mem": "Đo được bằng nhiệt kế/thước mực nước (nhiệt độ tăng, đại dương ấm lên, băng tan, nước biển dâng) = Biểu hiện.",
+    "trapWhy": "Rất nhiều bạn nhầm \"Đại dương ấm lên\" là Tác động; hãy nhớ nó là dấu hiệu nhiệt độ tăng ở biển (Biểu hiện), còn san hô chết/giảm ĐDSH mới là Tác động."
+  },
+  "q30": {
+    "why": "Cây rừng hấp thụ CO2; khi chặt phá rừng hoặc cháy rừng, bể hấp thụ bị mất đi đồng thời lượng lớn CO2 bị giải phóng vào khí quyển làm tăng hiệu ứng nhà kính — đây là Nguyên nhân thúc đẩy BĐKH.",
+    "ex": "Đốt gỗ giải phóng toàn bộ lượng carbon mà cây tích trữ nhiều năm bay ngược lên trời thành khí CO2 (Ví dụ minh họa).",
+    "mem": "Cái gì tạo thêm khí nhà kính (phá rừng, cháy rừng, đốt hóa thạch) = Nguyên nhân.",
+    "trapWhy": "Dễ nhầm với Biểu hiện (nước biển dâng, nhiệt độ tăng) hoặc Tác động (xâm nhập mặn, dịch bệnh)."
+  },
+  "q31": {
+    "why": "Giảm thiểu (Mitigation) tập trung vào cắt giảm hoặc cân bằng lượng khí nhà kính thải ra; trong 4 phương án, Trung hòa carbon nhắm vào lượng phát thải KNK của ngành điện, còn kiên cố cột điện và nâng nền trạm là chống chịu thiên tai (Thích ứng).",
+    "ex": "Cắt giảm/bù đắp khí thải từ nhà máy điện là Giảm thiểu; chằng chống cột điện để bão không quật ngã là Thích ứng (Ví dụ minh họa).",
+    "mem": "Giảm thiểu = đánh vào KHÍ THẢI (carbon) | Thích ứng = chống chịu THIÊN TAI.",
+    "trapWhy": "Kiên cố hóa cột điện và nâng nền trạm nghe đều là việc tốt cho hệ thống điện, nhưng chúng thuộc nhóm Thích ứng, không phải Giảm thiểu (lưu ý: cần đối chiếu giáo trình thêm về điểm khác giữa Trung hòa carbon và Net Zero)."
+  },
+  "q32": {
+    "why": "AI phân luồng giao thông theo thời gian thực vừa giúp xe chạy mượt không tắc đường nên giảm đốt xăng/khí thải (Giảm thiểu), vừa tự động đổi tuyến giúp xe né các điểm ngập lụt hay thời tiết cực đoan (Thích ứng).",
+    "ex": "Bản đồ thông minh dẫn bạn đi đường vòng tránh đoạn đang kẹt cứng và ngập sâu sau mưa lớn: vừa đỡ tốn xăng thải khói, vừa an toàn trước ngập (Ví dụ minh họa).",
+    "mem": "Vừa Giảm thiểu + Vừa Thích ứng ngành giao thông = AI phân luồng thông minh.",
+    "trapWhy": "Nâng nền đường chỉ là Thích ứng; chuyển sang xe điện hay hạ tầng xe đạp chủ yếu là Giảm thiểu — chỉ AI phân luồng đạt cả hai vế."
+  },
+  "q33": {
+    "why": "Cả \"dạy bơi cho trẻ em vùng lũ\" và \"không xây nhà trong khoảng 3m so với đỉnh thủy triều\" đều không làm giảm lượng CO2 trên trời, mà giúp con người sống chung an toàn và giảm thiệt hại trước lũ lụt/triều cường — đúng bản chất Thích ứng.",
+    "ex": "Trời đã mưa ngập thì mặc áo mưa và đi ủng là Thích ứng, chứ không làm trời tạnh mưa (Ví dụ minh họa).",
+    "mem": "Giảm thiệt hại cho người & nhà cửa (dạy bơi, tránh triều 3m) = Thích ứng.",
+    "trapWhy": "Thấy chữ \"giảm thiệt hại\" dễ nhầm sang \"Giảm thiểu\", nhưng trong BĐKH \"Giảm thiểu\" luôn có nghĩa hẹp là giảm phát thải khí nhà kính."
+  },
+  "q34": {
+    "why": "Xâm nhập mặn làm hỏng đất trồng trọt và suy giảm đa dạng sinh học là những hậu quả thực tế xảy ra với sinh vật và đời sống con người sau khi nước biển dâng và khí hậu nóng lên, nên thuộc nhóm Tác động.",
+    "ex": "Nước biển dâng (Biểu hiện) tràn vào sông làm ruộng lúa miền Tây bị nhiễm mặn chết cây (Tác động) (Ví dụ minh họa).",
+    "mem": "Hậu quả lên cây, con, người, đất (mặn, mất loài, dịch bệnh, thiếu nước) = Tác động.",
+    "trapWhy": "Tránh nhầm với Biểu hiện (nhiệt độ tăng, băng tan, đại dương ấm lên)."
+  },
+  "q35": {
+    "why": "Khí Mêtan (CH4) sinh ra chủ yếu từ quá trình phân hủy yếm khí (thiếu oxy) của chất hữu cơ ở đầm lầy, ruộng lúa ngập nước, bãi chôn lấp rác và chăn nuôi; còn cháy rừng chủ yếu thải ra CO2 trong môi trường có oxy.",
+    "ex": "Bùn dưới ruộng lúa ngập nước không có không khí nên vi khuẩn sinh khí CH4, khác với củi cháy rừng ngoài trời sinh khói CO2 (Ví dụ minh họa).",
+    "mem": "CH4 = Ẩm ướt, yếm khí (Đầm lầy, Lúa nước, Bãi rác) → KHÔNG phải Cháy rừng.",
+    "trapWhy": "Câu hỏi dạng \"KHÔNG ĐÚNG\": đọc vội bỏ chữ \"KHÔNG\" là dễ khoanh nhầm đầm lầy hoặc lúa nước."
+  },
+  "q36": {
+    "why": "Hợp chất nitrat (chứa nguyên tố Nitơ — N) khi bị vi khuẩn trong đất nông nghiệp bón phân đạm hoặc trong đại dương phân hủy sẽ giải phóng khí Dinitơ oxit (N2O) — một loại khí nhà kính mạnh.",
+    "ex": "Nhìn tên \"nitrat\" có gốc chữ N (Nitơ) là suy ra ngay khí tạo thành phải chứa nguyên tố N: N2O (Ví dụ minh họa).",
+    "mem": "Nitrat (chứa N) → khí N2O.",
+    "trapWhy": "CO2 và CH4 đều là hợp chất của Cacbon (C), không thể tạo ra trực tiếp từ việc phân hủy nitrat."
+  },
+  "q37": {
+    "why": "Theo đáp án gốc của bộ câu hỏi: cháy rừng tự nhiên giải phóng CO2 thúc đẩy BĐKH (Nguyên nhân), còn suy thoái rừng là hậu quả do nắng nóng/hạn hán của BĐKH gây ra (Tác động).",
+    "ex": "Rừng cháy nhả khói gây nóng lên toàn cầu (Nguyên nhân), rồi khí hậu khô nóng kéo dài làm rừng kiệt sức suy thoái (Tác động) (Ví dụ minh họa).",
+    "mem": "Cháy rừng & Suy thoái rừng → cặp Nguyên nhân và Tác động.",
+    "trapWhy": "Cả hai đều có chữ \"rừng\" nhưng không thuộc nhóm Biểu hiện (nhiệt độ tăng, băng tan)."
+  },
+  "q38": {
+    "why": "Sa mạc hóa là hậu quả nghiêm trọng khi nhiệt độ tăng và hạn hán kéo dài làm đất đai khô cằn, mất khả năng trồng trọt và sinh sống — nên thuộc nhóm Tác động của BĐKH lên tài nguyên đất.",
+    "ex": "Nắng nóng kéo dài (Biểu hiện) khiến vùng đất canh tác nứt nẻ, mất cây xanh biến thành đất hoang khô cằn (Tác động = Sa mạc hóa) (Ví dụ minh họa).",
+    "mem": "Sa mạc hóa = Hậu quả lên đất = Tác động.",
+    "trapWhy": "Dễ nhầm là \"Biểu hiện\" vì nhìn thấy đất khô bằng mắt thường, nhưng theo phân loại slide Ch.5 hậu quả lên đất/hệ sinh thái là Tác động."
+  },
+  "q39": {
+    "why": "Trong ngành lâm nghiệp, tăng khả năng phục hồi, tăng chống chịu và làm rừng thích ứng đều giúp khu rừng sống sót trước khí hậu khắc nghiệt (Thích ứng); riêng \"tích cực trồng rừng\" tạo thêm bể hút CO2 nên thuộc nhóm GIẢM THIỂU.",
+    "ex": "Trồng thêm hàng triệu cây xanh để hút bớt CO2 trên trời là đánh vào gốc nguyên nhân (Giảm thiểu), khác với chăm sóc rừng sẵn có chịu hạn tốt hơn (Thích ứng) (Ví dụ minh họa).",
+    "mem": "Trồng rừng = Hút CO2 = GIẢM THIỂU (nên KHÔNG phải Thích ứng).",
+    "trapWhy": "Bẫy kép: vừa có chữ \"KHÔNG ĐÚNG\", vừa đánh vào thói quen thấy \"trồng rừng\" là nghĩ ngay đến thích ứng."
+  },
+  "q40": {
+    "why": "Nghiên cứu và dùng giống cây trồng phù hợp (chịu hạn, chịu mặn, chịu ngập) giúp nông dân vẫn thu hoạch được khi thời tiết khắc nghiệt — đó là điều chỉnh để sống chung với BĐKH (Thích ứng).",
+    "ex": "Vùng đồng bằng bị nước mặn tràn vào nên nông dân đổi sang trồng giống lúa chịu mặn (Ví dụ minh họa).",
+    "mem": "Đổi giống cây chịu hạn/mặn = Thích ứng | Giảm thải, phân hữu cơ, lưu giữ carbon = Giảm thiểu.",
+    "trapWhy": "Ba phương án còn lại đều nhắm tới cắt giảm hoặc hấp thụ khí nhà kính nên thuộc nhóm Giảm thiểu."
+  },
+  "q41": {
+    "why": "Dấu chân carbon của sản phẩm (Product Carbon Footprint) đo toàn bộ lượng khí nhà kính phát sinh trong suốt vòng đời sản phẩm: từ khai thác nguyên liệu, vận chuyển, sản xuất, sử dụng cho đến khi thải bỏ.",
+    "ex": "Một chiếc áo thun không chỉ phát thải CO2 lúc may ở xưởng mà còn từ lúc trồng bông, chở bằng tàu biển, giặt ủi và vứt bỏ (Ví dụ minh họa).",
+    "mem": "Dấu chân carbon sản phẩm = Toàn bộ vòng đời (từ nôi đến mộ).",
+    "trapWhy": "Ba đáp án sai đều chứa chữ \"Chỉ...\" (chỉ sản xuất, chỉ nguyên liệu, chỉ nhà máy) — phạm vi quá hẹp nên sai."
+  },
+  "q42": {
+    "why": "Chuẩn NET ZERO yêu cầu doanh nghiệp phải tự cắt giảm thực chất tối thiểu 90% lượng khí nhà kính phát thải; phần dư tối đa 10% khó cắt bỏ mới được phép mua tín chỉ carbon để bù đắp. Với 50.000 tấn thì 10% là 5.000 tấn.",
+    "ex": "Nếu bạn tiêu 50.000đ mỗi ngày và cam kết Net Zero, bạn phải tự cắt bớt ít nhất 45.000đ (90%), chỉ được \"bù\" tối đa 5.000đ (10%) (Ví dụ minh họa).",
+    "mem": "NET ZERO = Tự cắt ≥90% + Mua bù tối đa 10% (lấy tổng ÷ 10).",
+    "trapWhy": "Rất nhiều người đọc chữ \"bằng 0\" tưởng là cấm mua tín chỉ (0%) nên chọn nhầm phương án A hoặc D."
+  },
+  "f9": {
+    "why": "VN_WQI yêu cầu tối thiểu 03 nhóm thông số và bắt buộc có nhóm IV (hữu cơ & dinh dưỡng) với tối thiểu 03 thông số để tránh bỏ sót chỉ tiêu ô nhiễm cốt lõi của nước mặt.",
+    "ex": "Giống công thức chấm điểm bắt buộc phải có môn Toán (nhóm IV) đủ ít nhất 3 cột điểm (Ví dụ minh họa).",
+    "mem": "Bộ 3 khóa cứng VN_WQI: 03 nhóm / Nhóm IV / 03 thông số."
+  },
+  "f10": {
+    "why": "BOD đo lượng oxy vi sinh vật tiêu thụ để phân hủy chất hữu cơ dễ phân hủy sinh học; BOD càng cao nghĩa là nước càng ô nhiễm chất hữu cơ.",
+    "ex": "Nước cống sinh hoạt nhiều thức ăn thừa có BOD cao hơn nhiều so với nước suối trong (Ví dụ minh họa).",
+    "mem": "BOD = Sinh học (dễ phân hủy) ≠ COD (Hóa học, cả chất khó phân hủy)."
+  },
+  "f11": {
+    "why": "Màng lọc RO (Thẩm thấu ngược) là công nghệ xử lý bậc cao/tiên tiến, còn keo tụ-tạo bông và xử lý sinh học thuộc nhóm công nghệ truyền thống.",
+    "ex": "Lọc màng RO giữ lại được cả ion muối và chất hòa tan siêu nhỏ mà bể lắng thông thường không giữ được (Ví dụ minh họa).",
+    "mem": "Công nghệ tiên tiến xử lý nước thải = RO.",
+    "trapWhy": "Tránh bẫy chọn \"Cả 3 đáp án đều đúng\" khi đề liệt kê chung RO với Keo tụ và Sinh học."
+  },
+  "f12": {
+    "why": "Ngoài 4R quen thuộc (Từ chối, Giảm, Tái sử dụng, Tái chế), chữ R thứ 5 là Rot (Ủ phân hữu cơ) để biến rác thực phẩm thành dinh dưỡng trả lại đất.",
+    "ex": "Phân loại vỏ rau quả ủ thành phân compost trồng rau tại nhà chính là bước Rot (Ví dụ minh họa).",
+    "mem": "5R = 4R quen thuộc + ROT (3 chữ, nghĩa là ủ mục).",
+    "trapWhy": "Đề hay thay Rot bằng Repair hoặc Recover để đánh lừa."
+  },
+  "f13": {
+    "why": "Nhựa phân loại theo 2 trục độc lập: nguồn gốc (sinh khối vs dầu mỏ) và khả năng tự hủy. PBS phân hủy sinh học được; Bio-PE lấy từ sinh khối nhưng cấu trúc như PE thường nên KHÔNG phân hủy sinh học.",
+    "ex": "Túi làm từ tinh bột/PBS phân hủy trong môi trường ủ, còn chai nhựa Bio-PE làm từ mía vẫn bền y như chai PE dầu mỏ (Ví dụ minh họa).",
+    "mem": "PBS = Phân hủy sinh học | Bio-PE = Gốc sinh khối nhưng KHÔNG phân hủy.",
+    "trapWhy": "Tiền tố \"Bio-\" dễ đánh lừa người học tưởng là phân hủy sinh học được."
+  },
+  "f14": {
+    "why": "Chất thải nguy hại chứa kim loại nặng, hóa chất độc hại hoặc yếu tố dễ cháy nổ cần tách riêng khỏi rác sinh hoạt thường.",
+    "ex": "Điện thoại hỏng, pin tiểu hết điện, bóng đèn huỳnh quang vỡ đều chứa chất độc cần thu gom riêng (Ví dụ minh họa).",
+    "mem": "Rác điện tử + Pin + Hóa chất = CTNH."
+  },
+  "f15": {
+    "why": "Lớp khí Ozon ở tầng bình lưu đóng vai trò màng lọc tự nhiên hấp thụ phần lớn tia cực tím UV-B gây hại cho da, mắt và hệ sinh thái.",
+    "ex": "Nếu tầng Ozon mỏng đi, tia UV-B lọt xuống nhiều hơn làm tăng nguy cơ bỏng nắng và ung thư da (Ví dụ minh họa).",
+    "mem": "Ozon bình lưu ↔ hấp thụ UV-B."
+  },
+  "f16": {
+    "why": "Tách 3 tầng nhân quả giúp không bao giờ chọn nhầm: Hoạt động xả khí (Nguyên nhân) → Dấu hiệu đo được ở khí hậu (Biểu hiện) → Hậu quả lên sinh vật/con người (Tác động).",
+    "ex": "Đốt than (Nguyên nhân) → Trái Đất và đại dương nóng lên (Biểu hiện) → Xâm nhập mặn, mất mùa (Tác động) (Ví dụ minh họa).",
+    "mem": "Xả khí = Nguyên nhân | Đo nhiệt/băng/biển = Biểu hiện | Thiệt hại = Tác động.",
+    "trapWhy": "Cực hay bị tráo \"Đại dương ấm lên\" (Biểu hiện) sang nhóm Tác động."
+  },
+  "f17": {
+    "why": "Giảm thiểu tấn công vào nguyên nhân (giảm/hút khí nhà kính); Thích ứng giúp con người và công trình chống chịu tốt hơn trước hậu quả BĐKH.",
+    "ex": "Đạp xe đi học là Giảm thiểu (giảm khói); nâng nền nhà tránh ngập triều cường là Thích ứng (Ví dụ minh họa).",
+    "mem": "Giảm thiểu = Giảm KHÍ | Thích ứng = Chống THIỆT HẠI.",
+    "trapWhy": "Trồng rừng = Giảm thiểu (nhiều bạn nhầm là Thích ứng); gia cố cột điện = Thích ứng."
+  },
+  "f18": {
+    "why": "AI phân luồng giao thông thời gian thực xử lý được cả 2 mục tiêu: giảm kẹt xe giúp giảm đốt nhiên liệu (Giảm thiểu) và điều hướng né vùng ngập/bão (Thích ứng).",
+    "ex": "Hệ thống đèn giao thông thông minh tự điều chỉnh pha xanh để giải tỏa ùn tắc và cảnh báo đường ngập (Ví dụ minh họa).",
+    "mem": "Cả 2 (Giảm thiểu + Thích ứng) giao thông = AI phân luồng thời gian thực."
+  },
+  "f31": {
+    "why": "NET ZERO không cho phép \"xả thải thoải mái rồi mua 100% tín chỉ bù đắp\"; doanh nghiệp phải tự giảm thực chất tối thiểu 90%, chỉ được mua tín chỉ tối đa 10%.",
+    "ex": "Thải 50.000 tấn thì phải tự cắt ít nhất 45.000 tấn, chỉ được mua bù tối đa 5.000 tấn (Ví dụ minh họa).",
+    "mem": "NET ZERO = Cắt ≥90% + Mua ≤10%.",
+    "trapWhy": "Đừng nhầm với 0% (không được mua gì) hoặc 100% (Trung hòa Carbon mua bù hết mà không bắt buộc cắt giảm)."
+  },
+  "q43": {
+    "why": "Trong bộ 5 chỉ thị LSI (Nath & Talay), trọng số phản ánh mức độ sống còn của từng yếu tố đối với con người: nước sạch (I3) quan trọng nhất nên mang trọng số lớn nhất C3 = 4 trên tổng 12.",
+    "ex": "Nhịn ăn vài tuần còn chịu được nhưng thiếu nước sạch vài ngày đã nguy kịch — vì vậy Nước sạch đứng đầu với C3 = 4 (Ví dụ minh họa).",
+    "mem": "Dãy trọng số LSI: 2 – 2 – 4 – 3 – 1 (Nước sạch ở giữa cao nhất = 4).",
+    "trapWhy": "Đề thi KHÔNG cho sẵn bảng trọng số, ai đoán mò chia đều hoặc nhầm C3 = 3 sẽ bấm sai hoàn toàn."
+  },
+  "q44": {
+    "why": "Thay vào công thức LSI = (0.8×2 + 0.9×2 + 0.7×4 + 0.6×3 + 0.5×1)/12 = (1.6 + 1.8 + 2.8 + 1.8 + 0.5)/12 = 8.5/12 ≈ 0.708. Mốc 0.60 đến dưới 0.80 trong bảng LSI có tên là \"Khá bền vững\".",
+    "ex": "Giống tính điểm trung bình môn có hệ số (Toán hệ số 4, Văn hệ số 3...) rồi tra bảng xếp loại: 0.708 rơi vào khung Khá (Ví dụ minh họa).",
+    "mem": "Bấm Casio: phân số (2·I1 + 2·I2 + 4·I3 + 3·I4 + I5)/12 → 0.60–<0.80 = Khá bền vững.",
+    "trapWhy": "Đáp án B cố tình ra đúng số 0.708 nhưng tráo tên sang \"Bền vững tiềm năng\" (đây là tên Vùng 4 của thước đo BS, không phải LSI!)."
+  },
+  "q45": {
+    "why": "Thước đo BS đánh giá độ bền vững theo nguyên tắc \"khâu yếu nhất quyết định\": lấy trục nhỏ hơn giữa Phúc lợi xã hội (Ih = 57.8) và Phúc lợi sinh thái (Ie = 55.14) → min = 55.14, nằm trong đoạn 40–60 là Vùng bền vững trung bình.",
+    "ex": "Một chiếc thùng gỗ đóng bằng nhiều thanh có chiều cao khác nhau: thanh thấp nhất (55.14) quyết định mực nước giữ được tối đa (Ví dụ minh họa).",
+    "mem": "BS = lấy min(Ih, Ie) → 40–60 = Vùng bền vững trung bình.",
+    "trapWhy": "Đừng thấy số 57.8 gần 60 mà làm tròn lên Vùng 4 (60–80)."
+  },
+  "q46": {
+    "why": "Dù Phúc lợi sinh thái Ie rất cao (65.80), Phúc lợi xã hội Ih quá thấp (18.92) kéo toàn bộ dự án tụt xuống theo quy tắc min(18.92, 65.80) = 18.92 → nằm trong khoảng 0–20 (Vùng không bền vững).",
+    "ex": "Giống một quả trứng: lòng trắng tốt nhưng lòng đỏ bị hỏng (18.92) thì cả quả trứng vẫn hỏng (Ví dụ minh họa).",
+    "mem": "BS CẤM lấy trung bình cộng! Luôn chọn số NHỎ HƠN giữa Ih và Ie.",
+    "trapWhy": "Nếu lấy trung bình cộng (18.92+65.80)/2 = 42.36 sẽ dính bẫy chọn Vùng 3; nếu nhìn trục cao 65.80 sẽ dính bẫy Vùng 4."
+  },
+  "q47": {
+    "why": "Trong 17 Mục tiêu Phát triển Bền vững (SDGs), cụm 1–5 dành cho nhu cầu cơ bản của con người (nghèo, đói, sức khỏe, giáo dục, giới), bước sang cụm hạ tầng thiết yếu bắt đầu bằng SDG 6 = Nước sạch và vệ sinh.",
+    "ex": "Sau khi đủ ăn (2), khỏe mạnh (3), đi học (4), bình đẳng giới (5) thì nhu cầu hạ tầng đầu tiên là nước sạch để uống và rửa tay (6) (Ví dụ minh họa).",
+    "mem": "SDG 6 = Nước sạch và vệ sinh (số 6 tròn như giọt nước).",
+    "trapWhy": "Rất hay nhầm SDG 6 (Nước sạch) với SDG 7 (Năng lượng sạch) vì đứng sát nhau."
+  },
+  "q48": {
+    "why": "Bộ 3 mục tiêu môi trường sinh thái xếp liền nhau từ trên trời xuống biển rồi lên đất liền: SDG 13 = Hành động về khí hậu (trời), SDG 14 = Biển (dưới nước), SDG 15 = Đất liền (trên cạn).",
+    "ex": "Nhìn từ trên cao xuống: Bầu trời khí hậu (13) → Biển cả (14) → Rừng núi đất liền (15) (Ví dụ minh họa).",
+    "mem": "Bộ 3 sinh thái: 13 Trời (Khí hậu) – 14 Biển – 15 Đất.",
+    "trapWhy": "Đề xếp lẫn SDG 12 (Tiêu thụ/sản xuất) và SDG 14 (Biển) sát cạnh để đánh lừa người không học theo cụm."
+  },
+  "q49": {
+    "why": "Ngay trước bộ 3 sinh thái (13–14–15) là hai mục tiêu về lối sống đô thị và kinh tế xanh: SDG 11 = Thành phố & cộng đồng bền vững, SDG 12 = Tiêu thụ và sản xuất có trách nhiệm.",
+    "ex": "Một năm có 12 tháng mua sắm và sản xuất — cả 12 tháng đều phải tiêu dùng & sản xuất có trách nhiệm (SDG 12) (Ví dụ minh họa).",
+    "mem": "12 tháng = SDG 12: Tiêu thụ và sản xuất có trách nhiệm.",
+    "trapWhy": "Rất hay bị lẫn với SDG 11 (Thành phố bền vững) do đều nằm ngay trước SDG 13."
+  },
+  "q50": {
+    "why": "Hai mốc tác giả/năm cốt lõi của Chương 6: Thước đo độ bền vững BS (Barometer of Sustainability) do Liên minh Bảo tồn Thiên nhiên Quốc tế (IUCN) đề xuất năm 1994; còn chỉ số LSI do Nath và Talay đề xuất năm 1998.",
+    "ex": "Nhớ theo thứ tự bảng chữ cái: chữ B (BS) đứng trước chữ L (LSI) nên năm cũng trước: 1994 (IUCN) trước 1998 (Nath & Talay) (Ví dụ minh họa).",
+    "mem": "BS = IUCN 1994 | LSI = Nath & Talay 1998 | 17 SDGs = LHQ 2015.",
+    "trapWhy": "Đáp án B (Nath & Talay 1998) là tác giả của LSI chứ không phải BS — đây là cặp hay bị tráo nhất."
+  },
+  "q51": {
+    "why": "Đô thị và nông thôn có đặc điểm kinh tế – môi trường khác nhau, nên LSI thiết kế bộ chỉ thị riêng theo từng kiểu hệ thống môi trường và cho phép thay thế bằng chỉ thị tương đương để so sánh công bằng giữa các cộng đồng.",
+    "ex": "Đô thị đo số ngày không ô nhiễm khí giao thông, còn vùng nông thôn có thể dùng chỉ thị tương đương phù hợp bối cảnh địa phương (Ví dụ minh họa).",
+    "mem": "LSI = Linh hoạt theo hệ thống MT + Được dùng chỉ thị tương đương thay thế.",
+    "trapWhy": "Đáp án A dùng từ tuyệt đối \"Bắt buộc giống hệt nhau\" — trái với tính linh hoạt của LSI."
+  },
+  "q52": {
+    "why": "SDG 7 nối ngay sau SDG 6 (Nước sạch) là Năng lượng sạch với giá thành hợp lý; còn SDG 14 nằm giữa bộ 3 sinh thái (13 Khí hậu – 14 Biển – 15 Đất liền) là Tài nguyên và môi trường biển.",
+    "ex": "Có nước sạch (6) rồi đến có điện/năng lượng sạch (7); sau khí hậu (13) là xuống đại dương/biển (14) (Ví dụ minh họa).",
+    "mem": "6 Nước – 7 Điện/Năng lượng | 13 Khí hậu – 14 Biển – 15 Đất.",
+    "trapWhy": "Đáp án A cố tình tráo 6 sang 7 và 15 sang 14."
+  },
+  "q53": {
+    "why": "Tổng 5 trọng số LSI là 2 + 2 + 4 + 3 + 1 = 12. Sắp xếp từ lớn đến nhỏ: lớn nhất là I3 Nước sạch (C=4), lớn thứ hai là I4 Ngày không ô nhiễm khí (C=3).",
+    "ex": "Cần nước sạch nhất (4), kế tiếp là không khí sạch để hít thở mỗi giây (3) (Ví dụ minh họa).",
+    "mem": "Tổng 12 | Lớn nhất I3 (4 - Nước) | Lớn thứ hai I4 (3 - Không khí).",
+    "trapWhy": "Đọc vội bỏ chữ \"lớn thứ hai\" rất dễ khoanh nhầm I3 Nước sạch (C=4)."
+  },
+  "q54": {
+    "why": "Áp dụng đúng nguyên tắc BS lấy trục thấp hơn: min(84.5, 62.0) = 62.0. Giá trị 62.0 nằm trong khoảng 60–80, tương ứng Vùng 4: Vùng bền vững tiềm năng.",
+    "ex": "Dù điểm xã hội đạt 84.5 (mức Giỏi) nhưng sinh thái mới 62.0 (mức Khá) nên kết luận chung bị kéo về khung 60–80 (Ví dụ minh họa).",
+    "mem": "min(84.5, 62.0) = 62.0 → 60–80 = Vùng bền vững tiềm năng.",
+    "trapWhy": "Nếu nhìn nhầm trục cao 84.5 sẽ chọn sai Vùng 5 (80–100: Bền vững)."
+  },
+  "q55": {
+    "why": "Trong nền kinh tế thị trường, doanh nghiệp vận hành theo lợi nhuận và chi phí. Công cụ kinh tế (thuế môi trường, phí xả thải, ký quỹ, giấy phép phát thải) đánh thẳng vào túi tiền nên tạo động lực mạnh và hiệu quả nhất để họ tự giảm ô nhiễm.",
+    "ex": "Đánh phí xả thải càng cao khi thải càng nhiều buộc nhà máy tự đầu tư hệ thống lọc để tiết kiệm tiền thay vì chờ kiểm tra (Ví dụ minh họa).",
+    "mem": "Kinh tế thị trường ↔ Công cụ Kinh tế hiệu quả nhất.",
+    "trapWhy": "Nhiều người nghĩ Luật pháp lúc nào cũng hiệu quả nhất, nhưng đề hỏi cụ thể \"trong nền kinh tế thị trường\" → chốt Công cụ Kinh tế."
+  },
+  "q56": {
+    "why": "Đánh giá tác động môi trường (ĐTM), quan trắc, bản đồ GIS và kiểm toán môi trường đều là các phương pháp đo đạc, phân tích chuyên môn hỗ trợ cơ quan quản lý ra quyết định, nên thuộc nhóm Công cụ kỹ thuật quản lý (Công cụ hỗ trợ).",
+    "ex": "Giống máy siêu âm và xét nghiệm trong bệnh viện: chúng cung cấp dữ liệu kỹ thuật hỗ trợ bác sĩ chẩn đoán chứ không tự phạt hay thu tiền bệnh nhân (Ví dụ minh họa).",
+    "mem": "ĐTM + Quan trắc + GIS + Kiểm toán MT = Kỹ thuật quản lý (Hỗ trợ).",
+    "trapWhy": "ĐTM hay gắn với thủ tục dự án nên dễ bị nhầm sang Công cụ Luật pháp – Chính sách."
+  },
+  "q57": {
+    "why": "Pháp luật và chính sách do Nhà nước ban hành có hiệu lực bắt buộc chung trên phạm vi toàn quốc/ngành, nên là công cụ điều chỉnh vĩ mô cho mọi hoạt động sản xuất có nguy cơ gây ô nhiễm.",
+    "ex": "Luật Bảo vệ Môi trường đặt ra khung quy định chung buộc mọi nhà máy trên cả nước phải tuân theo (Ví dụ minh họa).",
+    "mem": "Điều chỉnh VĨ MÔ của Nhà nước = Pháp luật và chính sách.",
+    "trapWhy": "GIS là công cụ kỹ thuật hỗ trợ, còn truyền thông và phân loại rác tác động qua nhận thức/hành vi cụ thể, không phải công cụ điều chỉnh vĩ mô."
+  },
+  "q58": {
+    "why": "Theo tính chất tác động, công cụ QLMT chia 2 loại: Công cụ hành động tác động trực tiếp vào hoạt động kinh tế-xã hội (quy định hành chính, xử phạt, thuế/phí kinh tế); còn Công cụ hỗ trợ chỉ cung cấp thông tin kỹ thuật gián tiếp (GIS, ĐTM, quan trắc).",
+    "ex": "Cảnh sát giao thông phạt tiền trực tiếp tại chỗ (Công cụ hành động), còn camera đo lưu lượng xe gửi về trung tâm (Công cụ hỗ trợ) (Ví dụ minh họa).",
+    "mem": "Tác động trực tiếp (hành chính, phạt, kinh tế) = Công cụ HÀNH ĐỘNG.",
+    "trapWhy": "Đề hay tráo cặp Hành động vs Hỗ trợ; cứ thấy có \"xử phạt\" và \"kinh tế\" là chọn ngay Hành động."
+  },
+  "q59": {
+    "why": "Mọi hoạt động tuyên truyền, đào tạo, tập huấn nhằm thay đổi nhận thức và thói quen tự giác của cộng đồng về bảo vệ môi trường đều thuộc nhóm Công cụ giáo dục – truyền thông.",
+    "ex": "Chiến dịch \"Giờ Trái Đất\" hay môn học Môi trường & Phát triển ở trường đại học chính là công cụ giáo dục – truyền thông (Ví dụ minh họa).",
+    "mem": "Tuyên truyền + Đào tạo + Nâng cao nhận thức = Giáo dục – Truyền thông."
+  },
+  "q60": {
+    "why": "Xét theo tính chất công việc quản lý, quản lý môi trường chia thành 3 nội dung: Quản lý chất lượng môi trường (giữ ngưỡng sạch), Quản lý kỹ thuật môi trường (công nghệ/quan trắc) và Quản lý kế hoạch môi trường (quy hoạch/chiến lược).",
+    "ex": "Một sở tài nguyên vừa kiểm tra độ sạch sông hồ (chất lượng), vừa quản lý trạm xử lý (kỹ thuật), vừa lập kế hoạch 5 năm (kế hoạch) (Ví dụ minh họa).",
+    "mem": "3 nội dung theo tính chất: Chất lượng – Kỹ thuật – Kế hoạch MT.",
+    "trapWhy": "\"Đất, nước, không khí\" là chia theo thành phần môi trường, còn \"Nhà nước, doanh nghiệp, cộng đồng\" là chia theo chủ thể tham gia."
+  },
+  "q61": {
+    "why": "Thang quản lý môi trường đi từ xử lý thụ động ở cuối đường ống (bậc thấp nhất: xử lý chất thải) lên chủ động phòng ngừa, và đỉnh cao nhất là \"Hệ sinh thái công nghiệp\" — nơi chất thải/nhiệt thừa của nhà máy này thành nguyên liệu đầu vào cho nhà máy khác.",
+    "ex": "Trong khu công nghiệp sinh thái, tro xỉ của nhà máy điện được nhà máy xi măng bên cạnh lấy làm nguyên liệu, hầu như không xả rác ra ngoài (Ví dụ minh họa).",
+    "mem": "Đỉnh cao nhất Thang QLMT = Hệ sinh thái công nghiệp.",
+    "trapWhy": "Nhiều người thấy \"Hệ quản lý môi trường\" nghe to tát nên chọn nhầm, nhưng bậc cao nhất trên cùng là Hệ sinh thái công nghiệp."
+  },
+  "q62": {
+    "why": "Công cụ Luật pháp – Chính sách bao gồm toàn bộ hệ thống quy phạm pháp lý và định hướng điều hành từ cao xuống thấp: luật quốc tế (công ước), luật quốc gia, văn bản dưới luật (nghị định, thông tư), chiến lược, kế hoạch và chính sách môi trường.",
+    "ex": "Công ước khí hậu Paris (luật quốc tế) → Luật BVMT Việt Nam (luật quốc gia) → Nghị định xử phạt (văn bản dưới luật) (Ví dụ minh họa).",
+    "mem": "Luật quốc tế + Luật quốc gia + Dưới luật + Chính sách = Luật pháp – Chính sách.",
+    "trapWhy": "Thuế/phí/ký quỹ thuộc Kinh tế; ĐTM/quan trắc thuộc Kỹ thuật; tuyên truyền thuộc Giáo dục."
+  },
+  "q63": {
+    "why": "Điểm khác biệt lớn nhất của Công cụ kinh tế so với các nhóm khác là nó đánh trực tiếp vào thu nhập bằng tiền (làm tăng chi phí nếu gây ô nhiễm hoặc tăng lợi nhuận/được thưởng nếu sản xuất sạch).",
+    "ex": "Nếu phải đóng phí bảo vệ môi trường cao cho mỗi m³ nước thải bẩn, doanh nghiệp sẽ thấy đầu tư hệ thống xử lý nước rẻ hơn đóng phí (Ví dụ minh họa).",
+    "mem": "Công cụ Kinh tế = đánh trực tiếp vào TIỀN (thu nhập, chi phí, lợi nhuận).",
+    "trapWhy": "Công cụ kinh tế bổ trợ chứ không thay thế hoàn toàn pháp luật, và cũng không chỉ vận động tự nguyện."
+  },
+  "q64": {
+    "why": "Chất thải nguy hại (hóa chất, kim loại nặng) và chất thải bệnh viện (chứa mầm bệnh truyền nhiễm, kim tiêm, dược phẩm) có rủi ro độc hại/lây nhiễm rất cao nên tuyệt đối không được trộn chung rác sinh hoạt mà bắt buộc thu gom và xử lý riêng.",
+    "ex": "Bệnh viện luôn dùng thùng rác màu vàng riêng cho rác lây nhiễm và xe chuyên dụng chở đi xử lý, không đổ chung xe rác dân dụng (Ví dụ minh họa).",
+    "mem": "CTNH & Chất thải bệnh viện = Thu gom và xử lý RIÊNG.",
+    "trapWhy": "Pha loãng hay chôn lấp chung chỉ làm phát tán chất độc và mầm bệnh ra đất và nước ngầm."
+  },
+  "q65": {
+    "why": "Bảo vệ môi trường không thể chỉ dùng riêng một biện pháp (chỉ phạt hoặc chỉ tuyên truyền), nên đặc trưng cốt lõi của Công cụ QLMT là sự tổng hợp đồng bộ nhiều biện pháp (luật, chính sách, kinh tế, kỹ thuật, xã hội) để vừa bảo vệ môi trường vừa phát triển kinh tế – xã hội.",
+    "ex": "Để giảm túi ni-lông cần đồng thời có luật hạn chế (luật), đánh thuế túi ni-lông (kinh tế), sản xuất túi tự hủy (kỹ thuật) và kêu gọi người dân dùng túi vải (xã hội) (Ví dụ minh họa).",
+    "mem": "Đặc trưng công cụ QLMT = TỔNG HỢP đủ Luật – Chính sách – Kinh tế – Kỹ thuật – Xã hội.",
+    "trapWhy": "Ba phương án sai đều mắc lỗi phiến diện với từ khóa \"Chỉ...\" hoặc \"Thay thế hoàn toàn luật\"."
+  },
+  "f19": {
+    "why": "Đề thi LSI không in sẵn trọng số C1..C5 nên bắt buộc thuộc theo mức độ thiết yếu sinh tồn: Nước sạch (4) > Không khí (3) > 2 chỉ số Trẻ em (2, 2) > Đất (1), tổng chia cho 12.",
+    "ex": "Đọc như số điện thoại 5 chữ số: 2-2-4-3-1 (hai trẻ em đứng đầu, nước cao nhất đứng giữa, khí đứng 4, đất đứng cuối) (Ví dụ minh họa).",
+    "mem": "LSI = 2 – 2 – 4 – 3 – 1 (Tổng = 12).",
+    "trapWhy": "Rất dễ nhầm tổng trọng số là 10 hoặc 100, hoặc đảo vị trí C3 (4) và C4 (3)."
+  },
+  "f20": {
+    "why": "Thước đo BS coi xã hội và sinh thái như lòng đỏ và lòng trắng của quả trứng: chỉ cần một trục thấp là cả hệ thống kém bền vững, nên lấy min(Ih, Ie).",
+    "ex": "Ih = 85 nhưng Ie = 35 thì kết luận chung lấy 35 (Vùng 2), không lấy trung bình 60 (Ví dụ minh họa).",
+    "mem": "BS = Luật quả trứng = min(Ih, Ie).",
+    "trapWhy": "Lỗi sai phổ biến nhất là cộng Ih + Ie rồi chia đôi."
+  },
+  "f21": {
+    "why": "Thang BS 0–100 chia đều 5 bậc 20 điểm, trong đó hai bậc dễ nhầm từ ngữ nhất là Vùng 2 (tiềm TÀNG — thiên về xấu) và Vùng 4 (tiềm NĂNG — thiên về tốt).",
+    "ex": "Nhớ \"nguy cơ tiềm tàng\" (xấu → Vùng 2: 20–40) và \"nhân tài tiềm năng\" (tốt → Vùng 4: 60–80) (Ví dụ minh họa).",
+    "mem": "BS: 1 Không BV • 2 Không BV tiềm tàng • 3 BV trung bình • 4 BV tiềm năng • 5 Bền vững.",
+    "trapWhy": "Tính đúng số mà chọn nhầm \"tiềm tàng\" với \"tiềm năng\" hoặc nhầm sang tên LSI là mất trọn điểm."
+  },
+  "f22": {
+    "why": "Thang LSI từ 0.0 đến 1.0 cũng chia đều 5 bậc (mỗi bậc 0.20) nhưng dùng tính từ ngắn gọn: Không – Kém – Trung bình – Khá – Bền vững.",
+    "ex": "Giống xếp loại học lực: Kém (0.2–0.4) → Trung bình (0.4–0.6) → Khá (0.6–0.8) → Bền vững (0.8–1.0) (Ví dụ minh họa).",
+    "mem": "LSI: Không (<0.2) – Kém (0.2) – Trung bình (0.4) – Khá (0.6) – Bền vững (0.8)."
+  },
+  "f23": {
+    "why": "Quản lý môi trường cần phối hợp đồng bộ 4 chân kiềng: khung quy định (Luật pháp), đòn bẩy tài chính (Kinh tế), công cụ đo đạc/xử lý (Kỹ thuật) và nhận thức con người (Giáo dục).",
+    "ex": "Phạt vi phạm (Luật) + Thu phí rác (Kinh tế) + Trạm quan trắc (Kỹ thuật) + Tuyên truyền phân loại rác (Giáo dục) (Ví dụ minh họa).",
+    "mem": "4 nhóm QLMT: Luật – Tiền (Kinh tế) – Kỹ thuật – Giáo dục."
+  },
+  "f24": {
+    "why": "Trong kinh tế thị trường, doanh nghiệp tối ưu hóa lợi nhuận nên thuế, phí môi trường, ký quỹ và giấy phép xả thải tác động mạnh và linh hoạt nhất vào quyết định sản xuất của họ.",
+    "ex": "Thuế/phí đánh trực tiếp vào túi tiền khiến doanh nghiệp chủ động cải tiến công nghệ sạch hơn để giảm chi phí (Ví dụ minh họa).",
+    "mem": "Kinh tế thị trường → Công cụ Kinh tế hiệu quả cao nhất."
+  },
+  "f25": {
+    "why": "Công cụ hành động can thiệp trực tiếp vào hành vi/chi phí sản xuất (quy định hành chính, xử phạt, thuế phí); Công cụ hỗ trợ cung cấp cơ sở kỹ thuật/dữ liệu để ra quyết định (GIS, ĐTM, quan trắc, kiểm toán MT).",
+    "ex": "Giống trọng tài thổi phạt thẻ đỏ (Hành động) vs công nghệ VAR chiếu lại hình ảnh giúp trọng tài quan sát (Hỗ trợ) (Ví dụ minh họa).",
+    "mem": "Hành động = Phạt & Tiền | Hỗ trợ = Kỹ thuật (ĐTM, GIS, quan trắc)."
+  },
+  "f32": {
+    "why": "Hệ sinh thái công nghiệp là đỉnh cao nhất của Thang quản lý môi trường vì nó biến chất thải và năng lượng thừa của doanh nghiệp này thành đầu vào của doanh nghiệp khác, giảm phát thải về mức thấp nhất.",
+    "ex": "Nhà máy đường lấy bã mía đốt phát điện và cung cấp hơi nóng cho nhà máy chế biến thực phẩm kế bên (Ví dụ minh họa).",
+    "mem": "Đỉnh thang QLMT = Hệ sinh thái công nghiệp."
+  }
+};
+
+    const RECALL_WHY = {
+  "q0": {
+    "opts": [
+      "Vì ngoài tự nhiên và xã hội, công trình vật chất do con người xây dựng cũng cấu thành môi trường sống",
+      "Vì môi trường chỉ gồm các quyển tự nhiên như khí quyển, thủy quyển, thạch quyển",
+      "Vì mọi công trình xây dựng của con người hoàn toàn nằm ngoài khái niệm môi trường"
+    ],
+    "ans": 0
+  },
+  "q1": {
+    "opts": [
+      "Vì loài người sơ khai chưa có công cụ nên nhặt quả (hái lượm) trước, có công cụ mới săn bắt, rồi mới trồng trọt và làm công nghiệp",
+      "Vì loài người chế tạo máy móc công nghiệp trước khi biết trồng trọt nông nghiệp",
+      "Vì loài người săn thú lớn trước khi biết hái quả trong tự nhiên"
+    ],
+    "ans": 0
+  },
+  "q2": {
+    "opts": [
+      "Vì năng lượng luôn thất thoát dạng nhiệt ở mỗi bậc thức ăn nên đi 1 chiều, còn vật chất được phân giải trả lại môi trường thành vòng khép kín",
+      "Vì vật chất biến thành nhiệt mất đi nên đi 1 chiều, còn năng lượng quay vòng khép kín",
+      "Vì sinh vật phân giải tạo ra ánh sáng Mặt Trời mới cho cây xanh"
+    ],
+    "ans": 0
+  },
+  "q3": {
+    "opts": [
+      "Vì P và S có giai đoạn lắng đọng lâu dài trong đất đá trầm tích nên quay vòng chậm hơn dạng khí (C, N)",
+      "Vì P và S chỉ tồn tại ở dạng khí trong khí quyển nên bay hơi quá nhanh",
+      "Vì P và S hoàn toàn không đi vào cơ thể sinh vật"
+    ],
+    "ans": 0
+  },
+  "q5": {
+    "opts": [
+      "Vì Uranium dùng cho hạt nhân có trữ lượng hữu hạn (không tái tạo & giới hạn), còn sinh khối trồng lại được nhưng phụ thuộc tốc độ sinh trưởng (tái tạo & giới hạn)",
+      "Vì năng lượng hạt nhân tự tái sinh liên tục không bao giờ cạn như ánh nắng Mặt Trời",
+      "Vì điện năng khai thác trực tiếp từ thiên nhiên nên là năng lượng sơ cấp"
+    ],
+    "ans": 0
+  },
+  "q7": {
+    "opts": [
+      "Vì phát triển bền vững cần đủ 3 trụ cột Kinh tế – Xã hội – Môi trường; bỏ qua Môi trường sẽ gây cạn kiệt tài nguyên và ô nhiễm",
+      "Vì chỉ cần kết hợp Kinh tế và Xã hội là tự động làm tăng đa dạng sinh học",
+      "Vì hoạt động kinh tế không bao giờ tác động đến tài nguyên thiên nhiên"
+    ],
+    "ans": 0
+  },
+  "q10": {
+    "opts": [
+      "Vì thực vật bị ngập dưới đáy hồ chứa phân hủy sinh khí CO2 và CH4, đồng thời đập làm thay đổi dòng chảy gây xói mòn, lũ lụt",
+      "Vì nhà máy thủy điện phải đốt than đá để làm quay tuabin phát điện",
+      "Vì hồ chứa thủy điện tạo ra khí Biogas rất khó lưu trữ"
+    ],
+    "ans": 0
+  },
+  "q15": {
+    "opts": [
+      "Vì VN_WQI cần tối thiểu 03 nhóm thông số và bắt buộc có nhóm IV (hữu cơ & dinh dưỡng) với tối thiểu 03 thông số để đánh giá đúng chất lượng nước",
+      "Vì chỉ cần đo duy nhất nhóm I gồm 2 thông số là đủ tính VN_WQI",
+      "Vì phải đo đủ cả 5 nhóm thông số và không bắt buộc riêng nhóm nào"
+    ],
+    "ans": 0
+  },
+  "q16": {
+    "opts": [
+      "Vì BOD đo lượng oxy vi sinh vật tiêu thụ để phân hủy chất hữu cơ dễ phân hủy sinh học trong nước",
+      "Vì BOD đo tổng lượng oxy hòa tan đang có sẵn trong nước",
+      "Vì BOD đo tổng khối lượng kim loại nặng và rác nhựa trong nước thải"
+    ],
+    "ans": 0
+  },
+  "q17": {
+    "opts": [
+      "Vì RO là công nghệ lọc màng tiên tiến bậc cao, còn keo tụ-tạo bông và xử lý sinh học là các phương pháp truyền thống",
+      "Vì cả keo tụ-tạo bông, xử lý sinh học và RO đều là công nghệ mới ra đời gần đây",
+      "Vì RO là phương pháp lắng cặn thô đơn giản nhất trong xử lý nước thải"
+    ],
+    "ans": 0
+  },
+  "q18": {
+    "opts": [
+      "Vì bộ 5R chuẩn gồm Refuse, Reduce, Reuse, Recycle và kết thúc bằng Rot (ủ phân rác hữu cơ)",
+      "Vì chữ R thứ 5 trong 5R chuẩn của bài học là Repair (sửa chữa đồ điện)",
+      "Vì chiến lược 5R không xử lý rác hữu cơ mà chỉ tập trung vào rác nhựa"
+    ],
+    "ans": 0
+  },
+  "q19": {
+    "opts": [
+      "Vì Bio-PE sản xuất từ sinh khối nhưng có cấu trúc hóa học giống nhựa PE truyền thống nên không phân hủy sinh học được",
+      "Vì mọi loại nhựa có tiền tố \"Bio-\" đều tự phân hủy hoàn toàn trong vài ngày",
+      "Vì PBS mới là loại nhựa không có khả năng phân hủy sinh học"
+    ],
+    "ans": 0
+  },
+  "q21": {
+    "opts": [
+      "Vì O3 tầng đối lưu không thải trực tiếp từ ống khói mà sinh ra qua phản ứng quang hóa giữa các chất ô nhiễm trong khí quyển",
+      "Vì CO và SO2 từ ống khói nhà máy là các chất ô nhiễm thứ cấp",
+      "Vì O3 ở mọi tầng khí quyển đều chỉ có lợi và không bao giờ gây ô nhiễm"
+    ],
+    "ans": 0
+  },
+  "q23": {
+    "opts": [
+      "Vì nước dư thừa chất dinh dưỡng nitrate và phosphate làm tảo bùng phát, gây thiếu oxy cho sinh vật thủy sinh",
+      "Vì không khí bị thừa khí SO2 và NOx gây mưa axit trên mặt đất",
+      "Vì đất canh tác bị thiếu hoàn toàn đạm và lân nên cây không mọc được"
+    ],
+    "ans": 0
+  },
+  "q29": {
+    "opts": [
+      "Vì đại dương ấm lên là dấu hiệu đo đạc được cho thấy khí hậu Trái Đất đang biến đổi (Biểu hiện), chưa phải hậu quả lên sinh vật/đời sống",
+      "Vì đại dương ấm lên là hành động do con người trực tiếp xả CO2 nên là Nguyên nhân",
+      "Vì đại dương ấm lên là một giải pháp thích ứng với biến đổi khí hậu"
+    ],
+    "ans": 0
+  },
+  "q31": {
+    "opts": [
+      "Vì trung hòa carbon hướng vào xử lý lượng phát thải KNK (Giảm thiểu), còn kiên cố hóa cột điện hay nâng nền trạm là chống chịu thiên tai (Thích ứng)",
+      "Vì kiên cố hóa cột điện làm giảm trực tiếp lượng CO2 phát thải từ nhà máy điện",
+      "Vì cả ba giải pháp trong hệ thống điện đều thuộc nhóm Giảm thiểu"
+    ],
+    "ans": 0
+  },
+  "q32": {
+    "opts": [
+      "Vì AI phân luồng vừa giảm ùn tắc/khí thải (Giảm thiểu) vừa điều hướng tránh ngập lụt, thời tiết cực đoan (Thích ứng)",
+      "Vì AI phân luồng chỉ có tác dụng nâng cao nền đường chống ngập chứ không giảm khí thải",
+      "Vì xe thuần điện giúp phương tiện tự tránh được vùng đang ngập lụt"
+    ],
+    "ans": 0
+  },
+  "q35": {
+    "opts": [
+      "Vì CH4 phát sinh chủ yếu từ phân hủy yếm khí ở đầm lầy, lúa nước, bãi chôn lấp rác chứ không phải cháy rừng",
+      "Vì ruộng lúa nước và đầm lầy hoàn toàn không tạo ra khí Mêtan (CH4)",
+      "Vì cháy rừng là nguồn phát thải CH4 duy nhất trên Trái Đất"
+    ],
+    "ans": 0
+  },
+  "q39": {
+    "opts": [
+      "Vì tích cực trồng rừng nhằm tăng bể hấp thụ CO2 thuộc nhóm GIẢM THIỂU, còn 3 đáp án kia giúp rừng chống chịu tốt hơn (Thích ứng)",
+      "Vì trồng rừng không có tác dụng gì trong việc ứng phó biến đổi khí hậu",
+      "Vì tăng khả năng chống chịu của rừng thuộc nhóm giải pháp Giảm thiểu"
+    ],
+    "ans": 0
+  },
+  "q42": {
+    "opts": [
+      "Vì NET ZERO bắt buộc tự cắt giảm tối thiểu 90% phát thải thực tế và chỉ được mua tín chỉ bù đắp tối đa 10% (50.000 × 10% = 5.000 tấn)",
+      "Vì NET ZERO cấm tuyệt đối doanh nghiệp mua bất kỳ tín chỉ carbon nào (0%)",
+      "Vì NET ZERO cho phép doanh nghiệp không cần cắt giảm mà mua tín chỉ bù 100%"
+    ],
+    "ans": 0
+  },
+  "q43": {
+    "opts": [
+      "Vì trong dãy trọng số LSI chuẩn (2-2-4-3-1, tổng 12), nước sạch (I3) mang trọng số cao nhất C3 = 4",
+      "Vì 5 chỉ thị LSI đều chia trọng số bằng nhau là 2",
+      "Vì nước sạch có trọng số nhỏ nhất C3 = 1"
+    ],
+    "ans": 0
+  },
+  "q44": {
+    "opts": [
+      "Vì LSI = (0.8×2 + 0.9×2 + 0.7×4 + 0.6×3 + 0.5×1)/12 = 0.708 thuộc khoảng 0.60–<0.80 (Khá bền vững), còn \"Bền vững tiềm năng\" là tên vùng của BS",
+      "Vì LSI chia cho 5 chỉ thị nên trung bình cộng bằng 0.700",
+      "Vì mọi giá trị trên 0.70 trong LSI đều gọi là Bền vững tiềm năng"
+    ],
+    "ans": 0
+  },
+  "q46": {
+    "opts": [
+      "Vì nguyên tắc thước đo BS bị khống chế bởi trục thấp hơn: min(18.92, 65.80) = 18.92 thuộc Vùng 1 (0–20: Không bền vững)",
+      "Vì thước đo BS lấy trung bình cộng (18.92 + 65.80)/2 = 42.36 thuộc Vùng 3",
+      "Vì trục sinh thái Ie = 65.80 cao hơn nên quyết định dự án ở Vùng 4"
+    ],
+    "ans": 0
+  },
+  "q50": {
+    "opts": [
+      "Vì Thước đo BS do IUCN đề xuất năm 1994, còn Nath & Talay (1998) là tác giả của chỉ số LSI",
+      "Vì cả BS và LSI đều do Liên Hợp Quốc đề xuất năm 2015 cùng lúc với 17 SDGs",
+      "Vì Thước đo BS do Nath & Talay đề xuất năm 1998"
+    ],
+    "ans": 0
+  },
+  "q51": {
+    "opts": [
+      "Vì LSI thiết kế chỉ thị riêng theo từng kiểu hệ thống môi trường và cho phép dùng chỉ thị tương đương thay thế cho phù hợp đô thị hay nông thôn",
+      "Vì LSI bắt buộc mọi địa phương phải dùng 1 bộ chỉ thị y hệt nhau không thay đổi",
+      "Vì LSI chỉ dùng được cho các khu đô thị lớn và không cần trọng số"
+    ],
+    "ans": 0
+  },
+  "q55": {
+    "opts": [
+      "Vì công cụ kinh tế (thuế, phí, ký quỹ...) đánh trực tiếp vào chi phí và lợi nhuận nên rất hiệu quả trong cơ chế kinh tế thị trường",
+      "Vì công cụ kinh tế thay thế hoàn toàn luật pháp và không cần Nhà nước quản lý",
+      "Vì chỉ có tuyên truyền giáo dục mới tạo áp lực tài chính lên doanh nghiệp"
+    ],
+    "ans": 0
+  },
+  "q56": {
+    "opts": [
+      "Vì ĐTM, quan trắc, GIS và kiểm toán MT là các công cụ đo đạc, phân tích chuyên môn hỗ trợ quản lý chứ không trực tiếp phạt hay thu phí",
+      "Vì ĐTM và GIS là các loại thuế môi trường thuộc nhóm Công cụ kinh tế",
+      "Vì mọi hoạt động quan trắc đều thuộc nhóm Công cụ giáo dục – truyền thông"
+    ],
+    "ans": 0
+  },
+  "q58": {
+    "opts": [
+      "Vì quy định hành chính, xử phạt và công cụ kinh tế tác động trực tiếp đến hành vi sản xuất kinh doanh nên gọi là Công cụ hành động",
+      "Vì xử phạt hành chính không tác động trực tiếp vào doanh nghiệp nên gọi là Công cụ hỗ trợ",
+      "Vì GIS và ĐTM mới là các công cụ hành động tác động trực tiếp"
+    ],
+    "ans": 0
+  },
+  "q61": {
+    "opts": [
+      "Vì Hệ sinh thái công nghiệp tuần hoàn chất thải và năng lượng giữa các nhà máy, đứng ở bậc cao nhất của Thang quản lý môi trường",
+      "Vì Xử lý chất thải và nước thải ở cuối đường ống là bậc cao nhất của Thang quản lý môi trường",
+      "Vì Giám sát và kiểm toán môi trường đứng trên Hệ sinh thái công nghiệp"
+    ],
+    "ans": 0
+  }
+};
+
+    const GLOSSARY = [
+  {
+    "id": "g_3sys",
+    "term": "3 phân hệ môi trường",
+    "aliases": [
+      "Phân hệ nhân tạo",
+      "3 phân hệ"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Cấu trúc môi trường trong bộ câu hỏi gồm 3 phần: Tự nhiên, Xã hội - nhân văn và Nhân tạo (cần đối chiếu giáo trình mục Cấu trúc môi trường).",
+    "ex": "Sông ngòi (tự nhiên), cư dân/luật lệ (xã hội), khu công nghiệp/cầu đường (nhân tạo) (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_binhluu",
+    "term": "Tầng bình lưu",
+    "aliases": [
+      "bình lưu"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Tầng khí quyển nằm ngay trên tầng đối lưu, chứa khoảng 90% lượng khí Ozon (O3) giúp hấp thụ tia cực tím UV-B.",
+    "ex": "Giống tầng mái che kính râm của bầu trời, nằm trên tầng có mây mưa (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_doiluu",
+    "term": "Tầng đối lưu",
+    "aliases": [
+      "đối lưu"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Tầng khí quyển thấp nhất sát mặt đất, chỉ chứa khoảng 10% O3; O3 ở tầng này là chất ô nhiễm thứ cấp gây hại.",
+    "ex": "Nơi con người hít thở và xảy ra mưa, nắng, bão hằng ngày (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_uvb",
+    "term": "Tia UV-B",
+    "aliases": [
+      "UV-B"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Bức xạ cực tím gây hại cho da, mắt và sinh vật, được tầng Ozon bình lưu hấp thụ phần lớn để bảo vệ Trái Đất.",
+    "ex": "Nguyên nhân gây cháy nắng và tăng nguy cơ ung thư da nếu tầng Ozon bị thủng (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_dongnl",
+    "term": "Dòng năng lượng",
+    "aliases": [
+      "dòng năng lượng"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Sự di chuyển năng lượng 1 chiều qua các bậc dinh dưỡng trong hệ sinh thái và luôn tiêu hao dạng nhiệt (không tuần hoàn).",
+    "ex": "Ánh nắng → cây xanh → hươu → hổ, ở mỗi bước đều tỏa nhiệt ra môi trường và không quay về Mặt Trời (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_cthh",
+    "term": "Chu trình hoàn hảo",
+    "aliases": [
+      "chu trình hoàn hảo"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Chu trình sinh địa hóa có dạng khí chiếm ưu thế, bể dự trữ lớn ở khí quyển nên luân chuyển nhanh (tiêu biểu: Cacbon C, Nitơ N).",
+    "ex": "Khí CO2 cây hút vào rồi động vật thở ra luân chuyển rất nhanh qua không khí (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_ctkhh",
+    "term": "Chu trình không hoàn hảo",
+    "aliases": [
+      "không hoàn hảo"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Chu trình sinh địa hóa có giai đoạn lắng đọng lâu dài trong đất đá, trầm tích nên quay vòng chậm (tiêu biểu: Photpho P, Lưu huỳnh S).",
+    "ex": "Photpho nằm kẹt trong đá trầm tích dưới đáy biển rất lâu mới quay lại đất liền (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_nlsc",
+    "term": "Năng lượng sơ cấp",
+    "aliases": [
+      "năng lượng sơ cấp"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Năng lượng khai thác trực tiếp từ thiên nhiên chưa qua chuyển đổi (than đá, dầu mỏ, khí tự nhiên, gió, mặt trời).",
+    "ex": "Ánh nắng mặt trời, luồng gió tự nhiên hay cục than vừa đào từ mỏ lên (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_nltc",
+    "term": "Năng lượng thứ cấp",
+    "aliases": [
+      "năng lượng thứ cấp"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Năng lượng được sản xuất ra thông qua quá trình biến đổi từ năng lượng sơ cấp (điện năng, xăng đã lọc, ethanol).",
+    "ex": "Dòng điện chạy trong ổ cắm nhà bạn (được biến đổi từ than, nước, gió hoặc nắng) (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_sinhkhoi",
+    "term": "Năng lượng sinh khối",
+    "aliases": [
+      "Sinh khối",
+      "Biomass"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Năng lượng có nguồn gốc hữu cơ/sinh học; thuộc nhóm TÁI TẠO và CÓ GIỚI HẠN (nhược điểm hay hỏi: Biogas khó lưu trữ).",
+    "ex": "Củi gỗ, bã mía, rơm rạ, phân gia súc ủ hầm Biogas (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_dianhiet",
+    "term": "Năng lượng địa nhiệt",
+    "aliases": [
+      "Địa nhiệt"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Năng lượng tái tạo khai thác nhiệt lượng từ lòng đất, có nhược điểm đặc thù là vị trí khai thác bị hạn chế.",
+    "ex": "Chỉ xây được nhà máy điện địa nhiệt ở vùng có mạch nước nóng hoặc hoạt động địa chất phù hợp (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_ngoailai",
+    "term": "Sinh vật ngoại lai xâm hại",
+    "aliases": [
+      "ngoại lai"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Loài du nhập từ nơi khác có 3 đặc điểm: biên độ sinh thái rộng, phát tán nhanh và khả năng cạnh tranh lớn lấn át loài bản địa.",
+    "ex": "Ốc bươu vàng phá lúa hoặc bèo tây (lục bình) phủ kín ao hồ (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_ktt",
+    "term": "Kim tự tháp năng lượng",
+    "aliases": [
+      "Kim tự tháp giải pháp năng lượng",
+      "Kim tự tháp NL"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Mô hình 3 tầng giải pháp năng lượng từ đáy lên đỉnh: Tiết kiệm năng lượng → Sử dụng năng lượng hiệu quả → Phát triển năng lượng tái tạo.",
+    "ex": "Tắt đèn thừa trước (đáy), đổi sang đèn LED (giữa), rồi mới lắp điện mặt trời (đỉnh) (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_wqi",
+    "term": "VN_WQI",
+    "aliases": [
+      "WQI"
+    ],
+    "chap": "Ch.4",
+    "def": "Chỉ số chất lượng nước mặt Việt Nam; khi tính cần tối thiểu 03 nhóm thông số, bắt buộc có nhóm IV với tối thiểu 03 thông số.",
+    "ex": "Bảng chấm điểm tổng hợp để biết nước sông đang rất tốt, trung bình hay ô nhiễm nặng (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_aqi",
+    "term": "AQI",
+    "aliases": [],
+    "chap": "Ch.4",
+    "def": "Air Quality Index — chỉ số dùng để theo dõi và báo mức độ chất lượng môi trường không khí.",
+    "ex": "Chỉ số màu xanh/vàng/đỏ hiện trên app thời tiết báo mức độ bụi mịn ngoài trời (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_bod",
+    "term": "BOD",
+    "aliases": [],
+    "chap": "Ch.4",
+    "def": "Nhu cầu oxy sinh hóa — lượng oxy vi sinh vật cần để phân hủy chất hữu cơ DỄ phân hủy sinh học trong nước.",
+    "ex": "Nước thải sinh hoạt chứa nhiều thức ăn thừa có BOD cao vì vi sinh vật tiêu tốn rất nhiều oxy để phân hủy (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_cod",
+    "term": "COD",
+    "aliases": [],
+    "chap": "Ch.4",
+    "def": "Nhu cầu oxy hóa học — lượng oxy cần để oxy hóa hóa học các chất hữu cơ trong nước (gồm cả chất khó phân hủy sinh học).",
+    "ex": "Nước thải công nghiệp chứa hóa chất khó phân hủy có COD cao hơn nhiều so với BOD (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_ro",
+    "term": "Công nghệ RO",
+    "aliases": [
+      "Thẩm thấu ngược",
+      "RO"
+    ],
+    "chap": "Ch.4",
+    "def": "Công nghệ lọc màng thẩm thấu ngược — được xếp là công nghệ TIÊN TIẾN bậc cao trong xử lý nước thải hiện nay.",
+    "ex": "Lõi lọc RO trong máy lọc nước uống trực tiếp lọc được cả ion muối và kim loại nặng siêu nhỏ (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_5r",
+    "term": "Chiến lược 5R (Rot)",
+    "aliases": [
+      "5R",
+      "Rot"
+    ],
+    "chap": "Ch.4",
+    "def": "5 nguyên tắc quản lý chất thải rắn: Refuse (Từ chối), Reduce (Giảm), Reuse (Tái sử dụng), Recycle (Tái chế) và Rot (Ủ phân hữu cơ).",
+    "ex": "Từ chối ống hút nhựa (Refuse), mang bình cá nhân (Reuse) và ủ vỏ rau làm phân bón (Rot) (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_pbs",
+    "term": "Nhựa PBS",
+    "aliases": [
+      "PBS"
+    ],
+    "chap": "Ch.4",
+    "def": "Polybutylene succinate — loại nhựa sinh học CÓ khả năng phân hủy sinh học (khác nhựa hóa thạch PVC, PET, PE).",
+    "ex": "Túi hoặc hộp làm từ PBS có thể bị vi sinh vật phân hủy trong điều kiện thích hợp (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_biope",
+    "term": "Nhựa Bio-PE",
+    "aliases": [
+      "Bio-PE"
+    ],
+    "chap": "Ch.4",
+    "def": "Nhựa sản xuất từ nguồn sinh khối (như mía) nhưng cấu trúc hóa học giống PE thường nên KHÔNG phân hủy sinh học.",
+    "ex": "Chai/túi Bio-PE làm từ mía nhưng vứt ra đất vẫn bền lì như túi ni-lông PE thường (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_ctnh",
+    "term": "Chất thải nguy hại (CTNH)",
+    "aliases": [
+      "CTNH",
+      "Chất thải nguy hại"
+    ],
+    "chap": "Ch.4",
+    "def": "Chất thải chứa thành phần độc hại, kim loại nặng, dễ cháy nổ hoặc lây nhiễm; bắt buộc thu gom và xử lý riêng.",
+    "ex": "Điện thoại hỏng (rác điện tử), pin, ắc quy, bóng đèn huỳnh quang, hóa chất, rác thải bệnh viện (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_thucap",
+    "term": "Chất ô nhiễm thứ cấp",
+    "aliases": [
+      "ô nhiễm thứ cấp"
+    ],
+    "chap": "Ch.4",
+    "def": "Chất không thải trực tiếp từ nguồn mà hình thành qua phản ứng hóa học trong khí quyển (VD: O3 tầng đối lưu, mưa axit).",
+    "ex": "Khí thải xe cộ gặp ánh nắng tạo thành khí O3 sát mặt đất gây cay mắt (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_phuduong",
+    "term": "Phú dưỡng hóa (Eutrophication)",
+    "aliases": [
+      "Eutrophication",
+      "phú dưỡng hóa",
+      "Phú dưỡng"
+    ],
+    "chap": "Ch.4",
+    "def": "Hiện tượng xảy ra ở môi trường NƯỚC khi dư thừa chất dinh dưỡng nitrate và phosphate làm tảo nở hoa, gây thiếu oxy.",
+    "ex": "Mặt ao hồ gần khu nông nghiệp bị phủ xanh đặc rêu tảo khiến cá chết ngạt (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_phantan",
+    "term": "Chất phân tán dầu",
+    "aliases": [
+      "phân tán dầu"
+    ],
+    "chap": "Ch.4",
+    "def": "Hóa chất loại bỏ dầu tràn trên mặt nước bằng cách phá sức căng bề mặt, chia nhỏ vệt dầu thành nhiều giọt nhỏ li ti.",
+    "ex": "Hoạt động giống nước rửa chén đánh tan mảng mỡ thành các giọt nhỏ phân tán vào nước (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_giamthieu",
+    "term": "Giảm thiểu BĐKH (Mitigation)",
+    "aliases": [
+      "Giảm thiểu",
+      "Mitigation"
+    ],
+    "chap": "Ch.5",
+    "def": "Nhóm giải pháp nhằm cắt giảm phát thải khí nhà kính hoặc tăng bể hấp thụ carbon (trồng rừng, năng lượng sạch, trung hòa carbon).",
+    "ex": "Trồng thêm rừng để hút CO2 hoặc chuyển từ nhiệt điện than sang điện mặt trời (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_thichung",
+    "term": "Thích ứng BĐKH (Adaptation)",
+    "aliases": [
+      "Thích ứng",
+      "Adaptation"
+    ],
+    "chap": "Ch.5",
+    "def": "Nhóm giải pháp điều chỉnh hệ thống tự nhiên/con người để chống chịu và giảm thiệt hại trước tác động của BĐKH.",
+    "ex": "Dạy bơi cho trẻ em vùng lũ, đổi sang giống lúa chịu mặn, không xây nhà trong 3m đỉnh triều (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_netzero",
+    "term": "NET ZERO (Phát thải ròng bằng 0)",
+    "aliases": [
+      "NET ZERO",
+      "Net Zero",
+      "phát thải ròng bằng 0"
+    ],
+    "chap": "Ch.5",
+    "def": "Chuẩn yêu cầu cắt giảm tối thiểu 90% phát thải khí nhà kính thực tế và chỉ được mua tín chỉ carbon bù đắp tối đa 10%.",
+    "ex": "Doanh nghiệp thải 50.000 tấn phải tự cắt ít nhất 45.000 tấn, chỉ được mua tối đa 5.000 tấn tín chỉ (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_trunghoa",
+    "term": "Trung hòa carbon",
+    "aliases": [
+      "Trung hòa Carbon",
+      "trung hòa carbon"
+    ],
+    "chap": "Ch.5",
+    "def": "Giải pháp cân bằng phát thải CO2 thông qua bù đắp (tín chỉ carbon); xếp vào nhóm giải pháp giảm thiểu trong hệ thống điện (khác Net Zero ở mức độ bắt buộc cắt giảm).",
+    "ex": "Doanh nghiệp tính lượng CO2 thải ra rồi tài trợ dự án trồng rừng/tín chỉ tương ứng để bù đắp (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_dauchan",
+    "term": "Dấu chân carbon",
+    "aliases": [
+      "Product Carbon Footprint",
+      "PCF"
+    ],
+    "chap": "Ch.5",
+    "def": "Tổng lượng khí nhà kính phát sinh được tính toán trong TOÀN BỘ vòng đời của sản phẩm (từ khai thác nguyên liệu đến thải bỏ).",
+    "ex": "Tổng lượng CO2 tạo ra từ lúc trồng bông, dệt vải, vận chuyển, giặt ủi đến khi bỏ đi một chiếc áo (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_ch4",
+    "term": "Khí Mêtan (CH4)",
+    "aliases": [
+      "CH4",
+      "Mêtan"
+    ],
+    "chap": "Ch.5",
+    "def": "Khí nhà kính sinh ra chủ yếu từ phân hủy yếm khí ở đầm lầy, ruộng lúa nước, bãi chôn lấp rác và chăn nuôi (không phải cháy rừng).",
+    "ex": "Bọt khí bốc lên từ bùn ruộng lúa ngập nước hoặc bãi rác lâu ngày (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_n2o",
+    "term": "Khí N2O",
+    "aliases": [
+      "N2O",
+      "Dinitơ oxit"
+    ],
+    "chap": "Ch.5",
+    "def": "Khí nhà kính được tạo ra khi vi khuẩn phân hủy các hợp chất nitrat/phân đạm trong đất và trong đại dương.",
+    "ex": "Bón dư phân đạm nitrat xuống đất làm vi sinh vật đất chuyển hóa một phần thành khí N2O (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_bs",
+    "term": "Thước đo BS",
+    "aliases": [
+      "Barometer of Sustainability",
+      "Thước đo độ bền vững BS"
+    ],
+    "chap": "Ch.6",
+    "def": "Thước đo do IUCN đề xuất năm 1994 gồm 2 trục Ih (xã hội) và Ie (sinh thái), mỗi chỉ thị nhân 20; vùng chung lấy theo trục thấp hơn min(Ih, Ie).",
+    "ex": "Ih = 84.5 và Ie = 62.0 → lấy 62.0 (Vùng 4: Bền vững tiềm năng), không lấy trung bình cộng (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_lsi",
+    "term": "Chỉ số LSI",
+    "aliases": [
+      "LSI"
+    ],
+    "chap": "Ch.6",
+    "def": "Chỉ số bền vững địa phương (Nath & Talay, 1998) = (2·I1 + 2·I2 + 4·I3 + 3·I4 + 1·I5)/12; linh hoạt cho phép thay chỉ thị tương đương.",
+    "ex": "Giống điểm trung bình có hệ số (nước sạch hệ số 4 cao nhất), ra thang 0.0–1.0 chia 5 mức (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_sdg",
+    "term": "17 SDGs",
+    "aliases": [
+      "SDGs",
+      "SDG"
+    ],
+    "chap": "Ch.6",
+    "def": "17 Mục tiêu Phát triển Bền vững của Liên Hợp Quốc (2015–2030); thi chỉ cần nhớ chính xác số và tên từng mục tiêu.",
+    "ex": "SDG 6 Nước sạch, SDG 7 Năng lượng sạch, SDG 12 Tiêu thụ & sản xuất có trách nhiệm, SDG 13 Khí hậu (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_cckt",
+    "term": "Công cụ Kinh tế",
+    "aliases": [
+      "công cụ kinh tế"
+    ],
+    "chap": "Ch.7",
+    "def": "Nhóm công cụ QLMT tác động trực tiếp vào thu nhập/chi phí bằng tiền (thuế, phí MT, ký quỹ, giấy phép xả thải); hiệu quả cao nhất trong kinh tế thị trường.",
+    "ex": "Thu phí xả nước thải càng cao khi xả càng bẩn để doanh nghiệp tự đầu tư lọc nước (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_cckth",
+    "term": "Công cụ Kỹ thuật quản lý (Hỗ trợ)",
+    "aliases": [
+      "Công cụ hỗ trợ",
+      "công cụ kỹ thuật",
+      "ĐTM",
+      "GIS"
+    ],
+    "chap": "Ch.7",
+    "def": "Nhóm công cụ hỗ trợ không điều chỉnh trực tiếp sản xuất mà cung cấp dữ liệu/kỹ thuật: ĐTM, quan trắc, giám sát, kiểm toán MT, GIS.",
+    "ex": "Lập báo cáo Đánh giá tác động môi trường (ĐTM) trước khi xây nhà máy mới (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_hstcn",
+    "term": "Hệ sinh thái công nghiệp",
+    "aliases": [
+      "Thang quản lý môi trường"
+    ],
+    "chap": "Ch.7",
+    "def": "Bậc cao nhất (đỉnh) của Thang quản lý môi trường — nơi chất thải và năng lượng thừa của nhà máy này làm nguyên liệu cho nhà máy khác.",
+    "ex": "Khu công nghiệp sinh thái tuần hoàn nước làm mát và phế phẩm giữa các nhà máy liền kề (Ví dụ minh họa)."
+  }
+];
+
+    const BEGINNER_SCHEDULE = [
+  {
+    "id": "day1",
+    "title": "📅 Ngày 1 (Tối 16/12 • 3–3.5 giờ)",
+    "desc": "Học khung nền dễ hiểu trước (Ch.1 → Ch.2 → Ch.3 → Ch.7) rồi chốt 2 chương lý thuyết nặng ký (Ch.4 & Ch.5). Mở nút 💡 Hiểu bản chất ở mỗi câu chưa rõ."
+  },
+  {
+    "id": "day2",
+    "title": "📅 Ngày 2 (17/12 • 1.5–2 giờ + Trưa 18/12)",
+    "desc": "Chốt mỏ điểm Ch.6 (17 SDGs + bấm Casio BS/LSI + Phản xạ 10s), làm 1 đề 60 câu trộn tính bấm giờ, xóa sạch sổ câu sai và đọc 15 sơ đồ trưa 18/12."
+  }
+];
+
+    const BEGINNER_CHAPTERS = [
+  {
+    "id": "beg_c1",
+    "step": 1,
+    "level": "Dễ nhất • Khởi động",
+    "title": "Chương 1: Tổng quan Môi trường & Các quyển",
+    "fcCat": "Ch.1-3",
+    "mcqCat": "Ch.1-3",
+    "btnLabel": "Ch.1-3",
+    "core5": [
+      "Môi trường gồm 3 phân hệ: Tự nhiên, Xã hội - nhân văn và Nhân tạo (đối chiếu thêm slide mục Cấu trúc MT).",
+      "Khí quyển có 90% Ozon (O3) nằm ở tầng Bình lưu (chắn tia UV-B), chỉ 10% ở tầng Đối lưu.",
+      "Thủy quyển gồm 97,5% nước mặn và chỉ 2,5% nước ngọt (phần lớn là băng tuyết & nước ngầm).",
+      "Dòng năng lượng trong hệ sinh thái đi 1 chiều và luôn tỏa nhiệt (không tuần hoàn).",
+      "Chu trình vật chất tuần hoàn khép kín: Hoàn hảo = C, N (khí); Không hoàn hảo = P, S (đất đá)."
+    ],
+    "traps3": [
+      "Quên Phân hệ Nhân tạo khi hỏi cấu trúc 3 phân hệ môi trường.",
+      "Chọn nhầm \"cả năng lượng và vật chất đều tuần hoàn khép kín\".",
+      "Nhầm tầng Đối lưu chứa nhiều O3 hoặc nhầm C, N sang chu trình không hoàn hảo."
+    ]
+  },
+  {
+    "id": "beg_c2",
+    "step": 2,
+    "level": "Dễ • Tư duy đời sống",
+    "title": "Chương 2: Mối quan hệ Môi trường & Phát triển",
+    "fcCat": "Ch.1-3",
+    "mcqCat": "Ch.1-3",
+    "btnLabel": "Ch.1-3",
+    "core5": [
+      "Phát triển bền vững phải cân bằng đồng thời 3 trụ cột: Kinh tế – Xã hội – Môi trường.",
+      "Nếu chỉ kết hợp Xã hội + Kinh tế mà bỏ qua Môi trường sẽ gây ô nhiễm và suy thoái môi trường.",
+      "Thứ tự 4 hình thái kinh tế lịch sử: Hái lượm → Săn bắt → Nông nghiệp → Công nghiệp.",
+      "Tác động của ô nhiễm môi trường lên dân số làm thay đổi thái độ sử dụng tài nguyên.",
+      "Sự phát triển của con người luôn phụ thuộc vào tài nguyên và khả năng chịu tải của môi trường."
+    ],
+    "traps3": [
+      "Đảo ngược \"Săn bắt\" lên trước \"Hái lượm\" do quen miệng nói đời thường.",
+      "Thấy có Xã hội + Kinh tế rồi lại chọn nhầm hậu quả là \"xã hội nghèo đói\".",
+      "Nhầm chỉ tiêu tăng trưởng kinh tế đơn thuần (GDP) đồng nghĩa với phát triển bền vững."
+    ]
+  },
+  {
+    "id": "beg_c3",
+    "step": 3,
+    "level": "Dễ hiểu • Nhiều câu bẫy",
+    "title": "Chương 3: Tài nguyên, Năng lượng & Đa dạng sinh học",
+    "fcCat": "Ch.1-3",
+    "mcqCat": "Ch.1-3",
+    "btnLabel": "Ch.1-3",
+    "core5": [
+      "Phân loại NL: Hạt nhân = Không tái tạo & có giới hạn; Sinh khối = Tái tạo & có giới hạn; Điện năng = NL thứ cấp.",
+      "Nhược điểm từng nguồn: Địa nhiệt (hạn chế vị trí), Thủy điện (hồ chứa thải CO2 & CH4), Hạt nhân (4 thách thức).",
+      "Kim tự tháp năng lượng (đáy → đỉnh): Tiết kiệm NL → Sử dụng hiệu quả → Phát triển NL tái tạo.",
+      "Quy hoạch điện VN 2030→2045: Than (28%→18%) & Thủy điện giảm; Gió (14%→22%) & Mặt trời (13%→20%) tăng mạnh.",
+      "Quy tắc số 3: 3 cấp ĐDSH (Gen, Loài, HST); 3 loại rừng (Phòng hộ, Đặc dụng, Sản xuất); SV ngoại lai = Rộng – Nhanh – Cạnh tranh lớn."
+    ],
+    "traps3": [
+      "Bẫy nghịch lý: KHÔNG tồn tại dạng \"năng lượng không tái tạo và vĩnh cửu\".",
+      "Nhầm Thủy điện hoàn toàn không phát thải khí nhà kính (hồ chứa vẫn thải CO2 & CH4).",
+      "Tráo nhược điểm giữa Địa nhiệt (vị trí), Gió (ồn/chim), Mặt trời (diện tích) và Sinh khối (Biogas khó lưu trữ)."
+    ]
+  },
+  {
+    "id": "beg_c7",
+    "step": 4,
+    "level": "Dễ ăn điểm trọn vẹn",
+    "title": "Chương 7: Quản lý Môi trường & 4 Nhóm công cụ",
+    "fcCat": "Ch.7",
+    "mcqCat": "Ch.7",
+    "btnLabel": "Ch.7",
+    "core5": [
+      "4 nhóm công cụ QLMT: Luật pháp – Chính sách; Kinh tế; Kỹ thuật quản lý; Giáo dục – Truyền thông.",
+      "Công cụ Kinh tế (thuế, phí, ký quỹ) tác động trực tiếp vào tiền, hiệu quả cao nhất trong kinh tế thị trường.",
+      "Công cụ Hành động (tác động trực tiếp: luật, phạt, kinh tế) ≠ Công cụ Hỗ trợ (kỹ thuật: ĐTM, GIS, quan trắc, kiểm toán MT).",
+      "Đỉnh cao nhất của Thang QLMT là Hệ sinh thái công nghiệp; 3 nội dung theo tính chất: Chất lượng, Kỹ thuật, Kế hoạch MT.",
+      "Đặc trưng công cụ QLMT là tổng hợp đồng bộ nhiều biện pháp; CTNH & chất thải bệnh viện phải thu gom, xử lý riêng."
+    ],
+    "traps3": [
+      "Nhầm ĐTM và GIS sang Công cụ Luật pháp thay vì Công cụ Kỹ thuật quản lý (Hỗ trợ).",
+      "Chọn nhầm Luật pháp là hiệu quả nhất \"trong nền kinh tế thị trường\" (đáp án đúng là Kinh tế).",
+      "Chọn nhầm \"Hệ quản lý môi trường\" thay vì \"Hệ sinh thái công nghiệp\" ở đỉnh thang QLMT."
+    ]
+  },
+  {
+    "id": "beg_c4",
+    "step": 5,
+    "level": "Trọng tâm cao • Nhiều thuật ngữ",
+    "title": "Chương 4: Ô nhiễm Môi trường (Nước, Khí, Rác 5R)",
+    "fcCat": "Ch.4",
+    "mcqCat": "Ch.4",
+    "btnLabel": "Ch.4",
+    "core5": [
+      "VN_WQI cần tối thiểu 03 nhóm, bắt buộc nhóm IV (tối thiểu 03 thông số); AQI theo dõi chất lượng không khí.",
+      "BOD đo oxy vi sinh vật phân hủy chất hữu cơ DỄ phân hủy sinh học; công nghệ xử lý nước thải tiên tiến = RO.",
+      "Phú dưỡng hóa (Eutrophication) xảy ra ở nước khi thừa nitrate & phosphate; chất phân tán dầu chia dầu thành giọt nhỏ.",
+      "5R kết thúc bằng Rot (Ủ phân hữu cơ); CTNH điển hình: điện thoại hỏng, pin, ắc quy, bóng đèn huỳnh quang.",
+      "Nhựa sinh học: PBS phân hủy sinh học được; Bio-PE từ sinh khối nhưng KHÔNG phân hủy sinh học."
+    ],
+    "traps3": [
+      "Bẫy chọn \"Cả 3 đáp án đều đúng\" ở câu công nghệ tiên tiến xử lý nước thải (chỉ có RO).",
+      "Thấy tiền tố \"Bio-\" trong Bio-PE tưởng là phân hủy sinh học được.",
+      "Nhầm chữ R thứ 5 trong 5R thành Repair hoặc Recover (đúng là Rot)."
+    ]
+  },
+  {
+    "id": "beg_c5",
+    "step": 6,
+    "level": "Trọng tâm cao • Hay tráo nhóm",
+    "title": "Chương 5: Biến đổi Khí hậu & Ứng phó",
+    "fcCat": "Ch.5",
+    "mcqCat": "Ch.5",
+    "btnLabel": "Ch.5",
+    "core5": [
+      "Tầng Ozon hấp thụ tia UV-B; CH4 từ đầm lầy/lúa nước/bãi rác (không phải cháy rừng); N2O từ vi khuẩn phân hủy nitrat.",
+      "Tách 3 nhóm: Nguyên nhân (phá rừng, cháy rừng, đốt hóa thạch) ≠ Biểu hiện (đại dương ấm lên, băng tan) ≠ Tác động (mặn, sa mạc hóa, giảm ĐDSH).",
+      "Giảm thiểu = cắt/hút KNK (trồng rừng, NL sạch, trung hòa carbon) ≠ Thích ứng = chống chịu (dạy bơi, tránh 3m đỉnh triều, giống cây).",
+      "Giải pháp vừa Giảm thiểu vừa Thích ứng trong giao thông = AI phân luồng giao thông thông minh thời gian thực.",
+      "Dấu chân carbon tính toàn bộ vòng đời sản phẩm; NET ZERO cắt ≥90% và chỉ được mua tín chỉ tối đa 10%."
+    ],
+    "traps3": [
+      "Nhầm \"Đại dương ấm lên\" sang Tác động (đúng là Biểu hiện).",
+      "Nhầm \"Tích cực trồng rừng\" sang Thích ứng (đúng là Giảm thiểu vì hút CO2).",
+      "Nhầm NET ZERO cấm mua tín chỉ (0%) — thực tế được mua tối đa 10% (VD: 50.000t → max 5.000t)."
+    ]
+  },
+  {
+    "id": "beg_c6",
+    "step": 7,
+    "level": "Mỏ điểm số 1 • Bấm máy & 17 SDGs",
+    "title": "Chương 6: PTBV, 17 SDGs, Thước đo BS & Chỉ số LSI",
+    "fcCat": "Ch.6",
+    "mcqCat": "Ch.6",
+    "btnLabel": "Ch.6",
+    "hasLab": true,
+    "core5": [
+      "17 SDGs chỉ cần thuộc số ↔ tên mục tiêu theo 3 cụm: Con người (1–5), Hạ tầng–KT (6–9), Công bằng–Sinh thái 13/14/15–Đối tác 16/17.",
+      "Thước đo BS (IUCN, 1994): Tổng Ih = Σ(Ihi×20), Tổng Ie = Σ(Iei×20); kết luận lấy trục thấp hơn min(Ih, Ie).",
+      "5 vùng BS (0–100): Không BV (0–20), Không BV tiềm tàng (20–40), BV trung bình (40–60), BV tiềm năng (60–80), Bền vững (80–100).",
+      "Chỉ số LSI (Nath & Talay, 1998) = (2·I1 + 2·I2 + 4·I3 + 3·I4 + 1·I5)/12; linh hoạt cho phép thay chỉ thị tương đương.",
+      "5 mức LSI (0–1.0): Không BV (<0.2), Kém BV (0.2–<0.4), Trung bình (0.4–<0.6), Khá BV (0.6–<0.8), Bền vững (0.8–1.0)."
+    ],
+    "traps3": [
+      "Đề thi LSI không cho sẵn trọng số — phải tự nhớ 2–2–4–3–1 (tổng 12).",
+      "Tính BS lấy trung bình cộng thay vì lấy trục thấp hơn min(Ih, Ie).",
+      "Bấm đúng số nhưng tráo tên giữa BS (tiềm tàng / tiềm năng) và LSI (Kém / Khá)."
+    ]
+  }
+];
+
+    function escHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Build safe regex list for clickable glossary terms (longest match first, no nested HTML replacement)
+    const _GLOSS_MATCHERS = (() => {
+      const pairs = [];
+      GLOSSARY.forEach(g => {
+        const keys = [g.term, ...(g.aliases || [])].filter(k => k && k.length >= 2);
+        keys.forEach(k => pairs.push({ key: k, id: g.id }));
+      });
+      pairs.sort((a, b) => b.key.length - a.key.length);
+      return pairs.map(p => {
+        const esc = p.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const shortLatin = /^[A-Za-z0-9_-]{2,6}$/.test(p.key);
+        const pat = shortLatin
+          ? new RegExp('(^|[^A-Za-z0-9_À-ỹ])(' + esc + ')(?=$|[^A-Za-z0-9_À-ỹ])', 'g')
+          : new RegExp('(^|[^A-Za-z0-9_À-ỹ])(' + esc + ')(?=$|[^A-Za-z0-9_À-ỹ])', 'gi');
+        return { re: pat, id: p.id };
+      });
+    })();
+
+    function linkTerms(escapedText) {
+      if (!escapedText) return '';
+      const tokens = [];
+      let s = String(escapedText);
+      const usedIds = new Set();
+      for (const m of _GLOSS_MATCHERS) {
+        if (usedIds.has(m.id)) continue;
+        let hit = false;
+        s = s.replace(m.re, (full, pre, word) => {
+          if (hit) return full;
+          hit = true;
+          usedIds.add(m.id);
+          const idx = tokens.length;
+          tokens.push(`<button type="button" class="term-link" onclick="event.stopPropagation();openTermModal('${m.id}')" title="Bấm xem định nghĩa">${word}</button>`);
+          return pre + '\u0001T' + idx + '\u0002';
+        });
+      }
+      return s.replace(/\u0001T(\d+)\u0002/g, (_, i) => tokens[Number(i)]);
+    }
+
+    function openTermModal(gid) {
+      const g = GLOSSARY.find(x => x.id === gid);
+      if (!g) return;
+      document.getElementById('tm-title').textContent = g.term;
+      document.getElementById('tm-chap').textContent = g.chap;
+      document.getElementById('tm-def').textContent = g.def;
+      document.getElementById('tm-ex').innerHTML = '<strong>🏠 Ví dụ dễ hiểu:</strong> ' + escHtml(g.ex);
+      document.getElementById('term-modal').classList.add('open');
+    }
+    function closeTermModal() { document.getElementById('term-modal').classList.remove('open'); }
+
+    function openGlossaryPanel() {
+      switchSection('cheatsheet');
+      setTimeout(() => {
+        const p = document.getElementById('glossary-panel');
+        if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const inp = document.getElementById('gloss-search');
+        if (inp) inp.focus();
+      }, 120);
+    }
+
+    let glossChapFilter = 'ALL';
+    function renderGlossary(chap) {
+      if (chap) glossChapFilter = chap;
+      const cats = ['ALL', 'Ch.1-3', 'Ch.4', 'Ch.5', 'Ch.6', 'Ch.7'];
+      const fEl = document.getElementById('gloss-chap-filters');
+      if (fEl) {
+        fEl.innerHTML = cats.map(c => `
+          <button onclick="renderGlossary('${c}')" class="btn btn-sm ${c === glossChapFilter ? 'btn-primary' : 'btn-soft'}">
+            ${c === 'ALL' ? 'Tất cả' : c}
+          </button>`).join('');
+      }
+      const q = (document.getElementById('gloss-search')?.value || '').trim().toLowerCase();
+      const items = GLOSSARY.filter(g => {
+        if (glossChapFilter !== 'ALL' && g.chap !== glossChapFilter) return false;
+        if (!q) return true;
+        const hay = (g.term + ' ' + (g.aliases || []).join(' ') + ' ' + g.def + ' ' + g.ex + ' ' + g.chap).toLowerCase();
+        return hay.includes(q);
+      });
+      const cntEl = document.getElementById('gloss-count');
+      if (cntEl) cntEl.textContent = items.length;
+      const lEl = document.getElementById('gloss-list');
+      if (!lEl) return;
+      if (!items.length) {
+        lEl.innerHTML = '<div class="soft-box text-xs muted" style="grid-column:1/-1;">Không tìm thấy thuật ngữ phù hợp. Thử từ khóa ngắn hơn (VD: BOD, RO, LSI, BS, 5R).</div>';
+        return;
+      }
+      lEl.innerHTML = items.map(g => `
+        <div class="soft-box space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-xs" style="color:var(--brand)">${escHtml(g.term)}</strong>
+            <span class="badge badge-muted" style="font-size:10px;">${g.chap}</span>
+          </div>
+          <div class="text-xs">${escHtml(g.def)}</div>
+          <div class="text-xs muted">🏠 ${escHtml(g.ex)}</div>
+        </div>`).join('');
+    }
+
+    function toggleBeginnerCheck(id) {
+      appState.beginnerChecked[id] = !appState.beginnerChecked[id];
+      saveState();
+      renderBeginnerGuide();
+    }
+
+    function openChapterFlash(cat) {
+      switchSection('sdgflash');
+      switchSdgFlashTab('flash');
+      setFlashFilter(cat);
+    }
+
+    function openChapterMcq(cat) {
+      switchSection('mcq');
+      const sel = document.getElementById('mcq-chapter-select');
+      if (sel) sel.value = cat;
+      renderSetupExtras();
+      startMcq('practice');
+    }
+
+    function renderBeginnerGuide() {
+      const schedEl = document.getElementById('beg-schedule');
+      const chapEl = document.getElementById('beg-chapters');
+      if (!schedEl || !chapEl) return;
+      const totalItems = BEGINNER_SCHEDULE.length + BEGINNER_CHAPTERS.length;
+      let done = 0;
+
+      schedEl.innerHTML = BEGINNER_SCHEDULE.map(s => {
+        const ck = !!appState.beginnerChecked[s.id];
+        if (ck) done++;
+        return `
+          <label class="beg-card ${ck ? 'done' : ''} flex items-start gap-2 text-xs" style="cursor:pointer;">
+            <input type="checkbox" ${ck ? 'checked' : ''} onchange="toggleBeginnerCheck('${s.id}')" style="margin-top:0.15rem;accent-color:#047857;width:1rem;height:1rem;flex-shrink:0;">
+            <div>
+              <div class="font-bold" style="color:var(--brand)">${escHtml(s.title)}</div>
+              <div class="muted">${escHtml(s.desc)}</div>
+            </div>
+          </label>`;
+      }).join('');
+
+      chapEl.innerHTML = BEGINNER_CHAPTERS.map(c => {
+        const ck = !!appState.beginnerChecked[c.id];
+        if (ck) done++;
+        return `
+          <details class="beg-card ${ck ? 'done' : ''}">
+            <summary class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <input type="checkbox" ${ck ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleBeginnerCheck('${c.id}')" style="accent-color:#047857;width:1rem;height:1rem;flex-shrink:0;">
+                <span class="badge badge-brand" style="font-size:10px;">Bước ${c.step}</span>
+                <span class="font-bold text-xs sm:text-sm" style="${ck ? 'text-decoration:line-through;opacity:0.65;' : ''}">${escHtml(c.title)}</span>
+              </div>
+              <span class="text-xs muted font-semibold">${escHtml(c.level)} ▾</span>
+            </summary>
+            <div class="space-y-2.5 text-xs" style="margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--border);">
+              <div>
+                <div class="font-bold" style="color:var(--brand);margin-bottom:0.25rem;">✅ 5 ý cốt lõi cần hiểu:</div>
+                <ul class="space-y-1" style="padding-left:1.1rem;margin:0;">
+                  ${c.core5.map(x => `<li>${linkTerms(escHtml(x))}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="deep-trap">
+                <div class="font-bold" style="margin-bottom:0.2rem;">⚠️ 3 điểm hay bị bẫy trong đề:</div>
+                <ul class="space-y-1" style="padding-left:1.1rem;margin:0;">
+                  ${c.traps3.map(x => `<li>${escHtml(x)}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="openChapterFlash('${c.fcCat}')" class="btn btn-soft-brand btn-sm">🃏 Flashcard ${c.btnLabel}</button>
+                <button type="button" onclick="openChapterMcq('${c.mcqCat}')" class="btn btn-primary btn-sm">📝 Luyện MCQ ${c.btnLabel}</button>
+                ${c.hasLab ? `<button type="button" onclick="switchSection('bslsi')" class="btn btn-amber btn-sm">🧮 Luyện BS &amp; LSI</button>` : ''}
+              </div>
+            </div>
+          </details>`;
+      }).join('');
+
+      const pEl = document.getElementById('beg-progress');
+      if (pEl) pEl.textContent = Math.round((done / totalItems) * 100) + '%';
+    }
+
+    let _deepUid = 0;
+    function renderDeepExplain(id, showRecall) {
+      const d = id ? EXPLAIN_EXTRA[id] : null;
+      const r = (showRecall && id) ? RECALL_WHY[id] : null;
+      if (!d && !r) return '';
+      let out = '<div class="deep-wrap" onclick="event.stopPropagation()">';
+      if (d) {
+        const uid = 'deep-' + (++_deepUid);
+        out += `<button type="button" class="deep-toggle" onclick="event.stopPropagation();toggleDeepBox('${uid}',this,'💡 Hiểu bản chất')">💡 Hiểu bản chất ▾</button>` +
+          `<div id="${uid}" class="deep-panel hidden">` +
+          `<div><strong>🎯 Vì sao đúng:</strong> ${linkTerms(escHtml(d.why))}</div>` +
+          `<div><strong>🏠 Ví dụ dễ hiểu:</strong> ${linkTerms(escHtml(d.ex))}</div>` +
+          `<div><strong>🧠 Mẹo nhớ nhanh:</strong> ${linkTerms(escHtml(d.mem))}</div>` +
+          (d.trapWhy ? `<div class="deep-trap"><strong>⚠️ Bẫy ở đâu:</strong> ${linkTerms(escHtml(d.trapWhy))}</div>` : '') +
+          `</div>`;
+      }
+      if (r) {
+        const rid = 'rec-' + (++_deepUid);
+        const order = shuf(r.opts.map((_, i) => i));
+        out += ` <button type="button" class="deep-toggle" onclick="event.stopPropagation();toggleDeepBox('${rid}',this,'🧠 Tự giải thích lại')">🧠 Tự giải thích lại ▾</button>` +
+          `<div id="${rid}" class="deep-panel hidden" data-done="0">` +
+          `<div class="font-bold">Chọn câu giải thích ĐÚNG NHẤT vì sao đáp án trên đúng:</div>` +
+          order.map(i => `<button type="button" class="recall-opt" onclick="event.stopPropagation();checkRecallWhy(this,${i === r.ans},'${rid}')">${escHtml(r.opts[i])}</button>`).join('') +
+          `<div class="recall-fb text-xs font-bold" style="margin-top:0.35rem;"></div></div>`;
+      }
+      out += '</div>';
+      return out;
+    }
+
+    function toggleDeepBox(uid, btn, label) {
+      const el = document.getElementById(uid);
+      if (!el) return;
+      const open = el.classList.toggle('hidden');
+      btn.textContent = label + (open ? ' ▾' : ' ▴');
+    }
+
+    function checkRecallWhy(btn, isOk, rid) {
+      const box = document.getElementById(rid);
+      if (!box || box.dataset.done === '1') return;
+      const fb = box.querySelector('.recall-fb');
+      if (isOk) {
+        box.dataset.done = '1';
+        btn.classList.add('r-ok');
+        if (fb) { fb.style.color = '#047857'; fb.textContent = '✅ Chuẩn bản chất! Bạn đã hiểu thật chứ không học vẹt.'; }
+        fx('ok');
+      } else {
+        btn.classList.add('r-bad');
+        if (fb) { fb.style.color = '#be123c'; fb.textContent = '❌ Chưa đúng bản chất — đọc lại mục "💡 Hiểu bản chất" rồi chọn lại nhé!'; }
+        fx('bad');
+      }
+    }
+
+    // Map every Flashcard ID & MCQ content to a Visual Diagram ID
+    const FC_VIS_MAP = {
+      f1: 'v_3sys', f2: 'v_atmo', f3: 'v_flow', f4: 'v_flow', f5: 'v_econ',
+      f6: 'v_energy', f7: 'v_energy', f8: 'v_econ', f9: 'v_water5r', f10: 'v_water5r',
+      f11: 'v_water5r', f12: 'v_water5r', f13: 'v_water5r', f14: 'v_water5r', f15: 'v_atmo',
+      f16: 'v_cc3', f17: 'v_ccact', f18: 'v_ccact', f19: 'v_lsi', f20: 'v_bs',
+      f21: 'v_bs', f22: 'v_bs', f23: 'v_qlmt', f24: 'v_qlmt', f25: 'v_qlmt',
+      f26: 'v_3sys', f27: 'v_pyramid', f28: 'v_num4', f29: 'v_pyramid', f30: 'v_invasive',
+      f31: 'v_ccact', f32: 'v_qlmt'
+    };
+
+    function getVisualForMcq(q) {
+      if (q.dyn === 'lsi' || q.dyn === 'w') return 'v_lsi';
+      if (q.dyn === 'bs') return 'v_bs';
+      if (q.dyn === 'sdg') return 'v_sdg3';
+      const t = (q.q + ' ' + q.exp).toLowerCase();
+      if (q.cat === 'Ch.1-3') {
+        if (/phân hệ|nhân tạo|xã hội.*kinh tế/.test(t)) return 'v_3sys';
+        if (/ozon|o3|bình lưu|đối lưu/.test(t)) return 'v_atmo';
+        if (/dòng năng lượng|chu trình|hoàn hảo|photpho/.test(t)) return 'v_flow';
+        if (/ngoại lai/.test(t)) return 'v_invasive';
+        if (/hái lượm|săn bắt|loại rừng/.test(t)) return 'v_econ';
+        if (/không tái tạo|sơ cấp|thứ cấp|hạt nhân/.test(t)) return 'v_energy';
+        if (/kim tự tháp|thủy điện|địa nhiệt|sinh khối|2045/.test(t)) return 'v_pyramid';
+        return 'v_num4';
+      }
+      if (q.cat === 'Ch.4') return 'v_water5r';
+      if (q.cat === 'Ch.5') {
+        if (/ozon|uv-b/.test(t)) return 'v_atmo';
+        if (/giảm thiểu|thích ứng|net zero|trung hòa|ai phân luồng|50\.000/.test(t)) return 'v_ccact';
+        return 'v_cc3';
+      }
+      if (q.cat === 'Ch.6') {
+        if (/sdg/.test(t)) return 'v_sdg3';
+        if (/lsi|nath|trọng số|nước sạch/.test(t)) return 'v_lsi';
+        return 'v_bs';
+      }
+      if (q.cat === 'Ch.7') return 'v_qlmt';
+      return null;
+    }
+
+    function renderVisEmbed(visId) {
+      const v = VISUAL_DIAGRAMS[visId];
+      if (!v) return '';
+      return `<div class="vis-box" onclick="openVisModal('${visId}')" title="Chạm để phóng to sơ đồ">
+        <span class="vis-zoom-hint">🔍 Phóng to</span>
+        ${v.svg}
+      </div>`;
+    }
+
+    function openVisModal(visId) {
+      const v = VISUAL_DIAGRAMS[visId];
+      if (!v) return;
+      document.getElementById('vis-modal-title').textContent = v.title;
+      document.getElementById('vis-modal-svg').innerHTML = v.svg;
+      document.getElementById('vis-modal-cap').textContent = '💡 ' + v.cap;
+      document.getElementById('vis-modal').classList.add('open');
+    }
+    function closeVisModal() { document.getElementById('vis-modal').classList.remove('open'); }
+
+    let visGalleryCat = 'ALL';
+    function renderVisualGallery(cat) {
+      if (cat) visGalleryCat = cat;
+      const cats = ['ALL', 'Ch.1-3', 'Ch.4-5', 'Ch.6-7'];
+      const fEl = document.getElementById('vis-gallery-filters');
+      if (fEl) {
+        fEl.innerHTML = cats.map(c => `
+          <button onclick="renderVisualGallery('${c}')" class="btn btn-sm ${c === visGalleryCat ? 'btn-primary' : 'btn-soft'}">
+            ${c === 'ALL' ? 'Tất cả (' + Object.keys(VISUAL_DIAGRAMS).length + ')' : c}
+          </button>`).join('');
+      }
+      const gEl = document.getElementById('vis-gallery-grid');
+      if (gEl) {
+        const entries = Object.entries(VISUAL_DIAGRAMS).filter(([, v]) => visGalleryCat === 'ALL' || v.cat === visGalleryCat);
+        gEl.innerHTML = entries.map(([id, v]) => `
+          <div class="soft-box vis-gallery-card space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-xs" style="color:var(--brand)">${v.title}</span>
+              <span class="badge badge-muted" style="font-size:10px;">${v.cat}</span>
+            </div>
+            ${renderVisEmbed(id)}
+            <p class="text-xs muted">${v.cap}</p>
+          </div>`).join('');
+      }
+      const pEl = document.getElementById('real-photo-grid');
+      if (pEl && !pEl.dataset.ready) {
+        pEl.dataset.ready = '1';
+        pEl.innerHTML = REAL_PHOTO_CARDS.map((p, idx) => `
+          <div class="soft-box photo-card space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-xs">${p.title}</span>
+              <span class="badge badge-brand" style="font-size:10px;">${p.badge}</span>
+            </div>
+            <div id="photo-wrap-${idx}">
+              <img src="${p.url}" alt="${p.title}" loading="lazy"
+                onerror="document.getElementById('photo-wrap-${idx}').innerHTML=renderVisEmbed('${p.fallbackVis}')">
+            </div>
+            <p class="text-xs muted">${p.note}</p>
+          </div>`).join('');
+      }
+    }
+
     /* =====================================================================
        STATE & PERSISTENCE (localStorage — giữ nguyên key mtpt_exam_master_v1)
        ===================================================================== */
@@ -1260,7 +3563,8 @@
       sdgStat: {},
       lsiStreak: 0,
       fastStreak: 0,
-      autoNext: false
+      autoNext: false,
+      beginnerChecked: {}
     };
 
     const isRecord = v => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -1269,10 +3573,11 @@
       const state = { ...defaultState, ...p };
 
       // Normalize dictionaries so older or partially corrupt saves cannot break UI code.
-      for (const key of ['planChecked', 'roomChecked', 'flashMastered', 'srs', 'wrongBank', 'chapStat', 'dynMiss', 'sdgStat']) {
+      for (const key of ['planChecked', 'roomChecked', 'flashMastered', 'srs', 'wrongBank', 'chapStat', 'dynMiss', 'sdgStat', 'beginnerChecked']) {
         state[key] = isRecord(p[key]) ? p[key] : {};
       }
       state.planChecked = Object.fromEntries(Object.entries(state.planChecked).map(([k, v]) => [k, v === true]));
+      state.beginnerChecked = Object.fromEntries(Object.entries(state.beginnerChecked).map(([k, v]) => [k, v === true]));
       state.roomChecked = Object.fromEntries(Object.entries(state.roomChecked).map(([k, v]) => [k, v === true]));
       state.flashMastered = Object.fromEntries(Object.entries(state.flashMastered).map(([k, v]) => [k, v === true]));
 
@@ -1453,7 +3758,7 @@
         saveState();
         applyDarkMode(); applyFx();
         document.getElementById('sim-qt').value = appState.qtScore;
-        updateScoreSim(); renderChecklists(); renderProgress(); renderSdgs();
+        updateScoreSim(); renderChecklists(); renderBeginnerGuide(); renderProgress(); renderSdgs();
         renderExamHistory(); renderSetupExtras();
         if (document.getElementById('lsi-streak')) document.getElementById('lsi-streak').textContent = appState.lsiStreak || 0;
         if (document.getElementById('fast-streak')) document.getElementById('fast-streak').textContent = appState.fastStreak || 0;
@@ -1471,7 +3776,7 @@
         clearSession();
         saveState();
         document.getElementById('sim-qt').value = appState.qtScore;
-        updateScoreSim(); renderChecklists(); renderProgress(); renderSdgs();
+        updateScoreSim(); renderChecklists(); renderBeginnerGuide(); renderProgress(); renderSdgs();
         renderExamHistory(); renderSetupExtras();
         setFlashFilter('DUE');
         showToast('Đã đặt lại tiến độ sạch sẽ!');
@@ -2216,6 +4521,8 @@
         document.getElementById('fc-counter').textContent = '0 / 0';
         document.getElementById('fc-front').textContent = 'Hết thẻ đến hạn! Chọn "Tất cả" để ôn thêm hoặc qua Phòng thi Trắc nghiệm.';
         document.getElementById('fc-back').textContent = '';
+        const vs = document.getElementById('fc-vis-slot'); if (vs) vs.innerHTML = '';
+        const ds = document.getElementById('fc-deep-slot'); if (ds) ds.innerHTML = '';
         document.getElementById('fc-trap').textContent = '';
         document.getElementById('fc-status-badge').textContent = '';
         updateFcButtons();
@@ -2226,6 +4533,11 @@
       document.getElementById('fc-counter').textContent = `${flashIdx + 1} / ${filteredCards.length}`;
       document.getElementById('fc-front').textContent = card.q;
       document.getElementById('fc-back').textContent = card.a;
+      const visId = FC_VIS_MAP[card.id];
+      const visSlot = document.getElementById('fc-vis-slot');
+      if (visSlot) visSlot.innerHTML = visId ? renderVisEmbed(visId) : '';
+      const deepSlot = document.getElementById('fc-deep-slot');
+      if (deepSlot) deepSlot.innerHTML = renderDeepExplain(card.id, false);
       document.getElementById('fc-trap').textContent = '💡 ' + card.trap;
       document.getElementById('fc-status-badge').textContent = appState.flashMastered[card.id] ? '✅ Đã thuộc' : '🔄 Đang ôn';
       updateFcButtons();
@@ -2731,7 +5043,9 @@
       const expEl = document.getElementById('mcq-explain');
       if (imm && chosen !== undefined) {
         expEl.classList.remove('hidden');
-        expEl.innerHTML = `<strong>${chosen === q.ans ? '✅ Chính xác!' : '❌ Chưa đúng!'}</strong> ${q.exp}`;
+        const qVis = getVisualForMcq(q);
+        const needRecall = !!(q.id && (mcqMode === 'review' || appState.wrongBank[q.id]));
+        expEl.innerHTML = `<div><strong>${chosen === q.ans ? '✅ Chính xác!' : '❌ Chưa đúng!'}</strong> ${linkTerms(escHtml(q.exp))}</div>${renderDeepExplain(q.id, needRecall)}${qVis ? renderVisEmbed(qVis) : ''}`;
       } else expEl.classList.add('hidden');
 
       document.getElementById('btn-mcq-next').textContent = (mcqIdx === mcqList.length - 1)
@@ -2878,7 +5192,9 @@
             <div class="font-bold text-sm">Câu ${w.idx}: ${w.q.q}</div>
             <div style="color:var(--rose)">Bạn chọn: ${w.chosen !== undefined ? w.q.opts[w.chosen] : 'Chưa chọn'}</div>
             <div class="font-bold" style="color:var(--brand)">Đáp án đúng: ${w.q.opts[w.q.ans]}</div>
-            <div class="muted">💡 ${w.q.exp}</div>
+            <div class="muted">💡 ${linkTerms(escHtml(w.q.exp))}</div>
+            ${renderDeepExplain(w.q.id, true)}
+            ${getVisualForMcq(w.q) ? renderVisEmbed(getVisualForMcq(w.q)) : ''}
           </div>`).join('');
       }
       document.getElementById('btn-retry-wrong').classList.toggle('hidden', !wrongs.length);
@@ -2917,6 +5233,8 @@
        KEYBOARD SHORTCUTS & PAGEHIDE AUTO-SAVE + SCREEN WAKE LOCK
        ===================================================================== */
     document.addEventListener('keydown', (e) => {
+      if (document.getElementById('term-modal').classList.contains('open')) { if (e.key === 'Escape') closeTermModal(); return; }
+      if (document.getElementById('vis-modal').classList.contains('open')) { if (e.key === 'Escape') closeVisModal(); return; }
       if (document.getElementById('modal').classList.contains('open')) { if (e.key === 'Escape') closeModal(); return; }
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
 
@@ -2984,6 +5302,7 @@
       document.getElementById('sim-qt').value = appState.qtScore;
       updateScoreSim();
       renderChecklists();
+      renderBeginnerGuide();
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
@@ -2994,6 +5313,8 @@
 
       renderSdgs();
       renderCheatSdg();
+      renderGlossary('ALL');
+      renderVisualGallery('ALL');
       initFlashcards();
       switchSdgFlashTab('sdg');
 
