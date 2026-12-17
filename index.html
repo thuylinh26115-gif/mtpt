@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#047857">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>MTPT Exam Master v8 (Hiểu Bản Chất 80/20) — Ôn thi Môi trường & Phát triển</title>
+  <title>MTPT Exam Master v10 (Complete 100% • 105 Câu + 50 Thẻ) — Ôn thi Môi trường & Phát triển</title>
   <script>
     // Apply saved or system dark mode immediately to prevent FOUC
     try {
@@ -616,6 +616,7 @@
       display: none; align-items: center; justify-content: center; padding: 1rem;
     }
     #term-modal.open { display: flex; }
+    #term-modal > .card, #vis-modal > .card { max-height: 90vh; max-height: calc(100dvh - 2rem); overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .beg-card {
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 0.75rem; padding: 0.65rem 0.75rem;
@@ -691,7 +692,7 @@
       <div class="sidebar-brand-row flex items-center gap-3" style="padding: 0.25rem 0.5rem; margin-bottom: 1.25rem;">
         <div style="width:2.5rem;height:2.5rem;border-radius:0.75rem;background:linear-gradient(135deg,#047857,#0f766e);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">MT</div>
         <div class="truncate">
-          <h1 class="font-extrabold text-base truncate">MTPT Master v8</h1>
+          <h1 class="font-extrabold text-base truncate">MTPT Master v10</h1>
           <p class="text-xs font-semibold" style="color:var(--brand)">Thi 13:00 • 18/12</p>
         </div>
       </div>
@@ -707,7 +708,7 @@
           <span class="text-lg">🌍</span><span class="sidebar-label">17 SDGs & Flashcard</span>
         </button>
         <button onclick="switchSection('mcq')" data-sec="mcq" title="Phòng thi Trắc nghiệm" class="nav-btn">
-          <span class="text-lg">📝</span><span class="sidebar-label">Phòng thi (66 câu)</span>
+          <span class="text-lg">📝</span><span class="sidebar-label">Phòng thi (105 câu)</span>
         </button>
         <button onclick="switchSection('cheatsheet')" data-sec="cheatsheet" title="Cheat-sheet 18/12" class="nav-btn">
           <span class="text-lg">⚡</span><span class="sidebar-label">Sơ đồ & Cheat-sheet</span>
@@ -735,7 +736,7 @@
       <div class="flex items-center gap-2.5">
         <div style="width:2rem;height:2rem;border-radius:0.55rem;background:linear-gradient(135deg,#047857,#0f766e);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.75rem;">MT</div>
         <div>
-          <div class="font-bold text-sm">MTPT Master v8 • Hiểu Bản Chất</div>
+          <div class="font-bold text-sm">MTPT Master v10 • 100%</div>
           <div id="mini-countdown" class="text-xs font-semibold" style="color:var(--brand);font-size:11px;">Đang tải...</div>
         </div>
       </div>
@@ -845,9 +846,11 @@
               <h2 class="font-bold text-base">🧭 Bắt đầu từ đây — Lộ trình 2 ngày cho người mới</h2>
               <p class="text-xs muted">Xếp 7 chương từ dễ hiểu nhất → trọng tâm tính toán, kèm 5 ý lõi, 3 bẫy hay sai &amp; nút mở thẳng bài luyện</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span id="beg-progress" class="badge badge-brand">0%</span>
-              <button onclick="openGlossaryPanel()" class="btn btn-soft-brand btn-sm">📖 Từ điển (38)</button>
+              <button onclick="openChapterMcq('FINAL5')" class="btn btn-rose btn-sm">🎯 Vét 5% cuối (14)</button>
+              <button onclick="openChapterMcq('TIER10')" class="btn btn-amber btn-sm">🌟 Gói 10đ (39)</button>
+              <button onclick="openGlossaryPanel()" class="btn btn-soft-brand btn-sm">📖 Từ điển (58)</button>
             </div>
           </div>
           <div id="beg-schedule" class="grid sm-grid-2 gap-2.5"></div>
@@ -873,7 +876,7 @@
               <div class="space-y-1.5 text-xs">
                 <div><strong>11:30–12:00:</strong> Ăn nhẹ, uống nước, xả não — <strong>tuyệt đối không dò đáp án ve3</strong>.</div>
                 <div><strong>12:00–12:20:</strong> <strong>Power Nap 20 phút</strong> (nhắm mắt reset vỏ não).</div>
-                <div><strong>12:20–12:40:</strong> Mở <button onclick="switchSection('cheatsheet')" class="font-bold" style="text-decoration:underline;">Cheat-sheet 18/12</button> đọc lướt 5 bảng sống còn.</div>
+                <div><strong>12:20–12:40:</strong> Mở <button onclick="switchSection('cheatsheet')" class="font-bold" style="text-decoration:underline;">Cheat-sheet 18/12</button> đọc lướt 6 bảng sống còn.</div>
                 <div><strong>12:40–13:00:</strong> Kiểm tra máy tính cầm tay & di chuyển vào phòng thi.</div>
               </div>
             </div>
@@ -1046,11 +1049,11 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="font-extrabold text-xl">🌍 17 SDGs & Flashcards 80/20</h2>
-            <p class="text-xs muted">Luyện 17 mục tiêu 2 chiều & 32 thẻ SRS nước rút 4 ngày</p>
+            <p class="text-xs muted">Luyện 17 mục tiêu 2 chiều & 50 thẻ SRS (32 lõi + 12 gói 10đ + 6 vét 5%)</p>
           </div>
           <div class="seg-tabs">
             <button onclick="switchSdgFlashTab('sdg')" id="tab-btn-sdg" class="seg-tab active">17 SDGs</button>
-            <button onclick="switchSdgFlashTab('flash')" id="tab-btn-flash" class="seg-tab">Flashcards (32)</button>
+            <button onclick="switchSdgFlashTab('flash')" id="tab-btn-flash" class="seg-tab">Flashcards (50)</button>
           </div>
         </div>
 
@@ -1091,7 +1094,7 @@
         <div id="panel-flash" class="hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div id="flash-filters" class="flex flex-wrap gap-1.5"></div>
-            <div id="flash-stats" class="text-xs font-bold" style="color:var(--brand)">Đã thuộc: 0 / 32</div>
+            <div id="flash-stats" class="text-xs font-bold" style="color:var(--brand)">Đã thuộc: 0 / 50</div>
           </div>
 
           <div class="landscape-split grid resp-12 gap-4 items-center">
@@ -1101,7 +1104,7 @@
                   <div class="backface-hidden fc-front-face">
                     <div class="flex justify-between items-center">
                       <span id="fc-tag" class="badge badge-brand">Chương</span>
-                      <span id="fc-counter" class="text-xs font-mono muted">1 / 32</span>
+                      <span id="fc-counter" class="text-xs font-mono muted">1 / 50</span>
                     </div>
                     <div id="fc-front" class="flex-1 flex items-center justify-center text-center font-bold text-lg" style="overflow-y:auto;padding:0.5rem 0;"></div>
                     <div class="text-center text-xs muted">Tự nhẩm đáp án rồi chạm hoặc nhấn Space để lật</div>
@@ -1145,8 +1148,8 @@
       <section id="sec-mcq" class="app-section hidden space-y-4">
         <div id="mcq-setup" class="space-y-4">
           <div>
-            <h2 class="font-extrabold text-xl">📝 Phòng thi Trắc nghiệm (66 câu chuẩn slide)</h2>
-            <p class="text-xs muted">Ngân hàng 66 câu bám sát slide Ch.1–7, Online 1–2 & bộ sinh phân tầng BS/LSI đủ 5 vùng</p>
+            <h2 class="font-extrabold text-xl">📝 Phòng thi Trắc nghiệm (105 câu: 66 lõi + 39 gói 10đ)</h2>
+            <p class="text-xs muted">Ngân hàng 105 câu chốt sổ 100% (66 lõi + 25 gói 20% + 14 vét 5%) & bộ sinh phân tầng BS/LSI đủ 5 vùng</p>
           </div>
 
           <div class="landscape-split grid resp-2 gap-4">
@@ -1159,12 +1162,14 @@
                 </div>
               </div>
               <select id="mcq-chapter-select" class="input" onchange="renderSetupExtras()">
-                <option value="ALL">Tất cả các chương (66 câu cứng)</option>
-                <option value="Ch.1-3">Chương 1 – 3 & Lỗi sai Online 1 (15 câu)</option>
-                <option value="Ch.4">Chương 4: Ô nhiễm môi trường (13 câu)</option>
-                <option value="Ch.5">Chương 5: Biến đổi khí hậu (15 câu)</option>
-                <option value="Ch.6">Chương 6: PTBV, 17 SDGs, BS & LSI (12 câu)</option>
-                <option value="Ch.7">Chương 7: Quản lý môi trường (11 câu)</option>
+                <option value="ALL">Tất cả các chương (105 câu cứng)</option>
+                <option value="FINAL5">🎯 Gói Vét 5% cuối (14 câu vừa thêm)</option>
+                <option value="TIER10">🌟 Gói 20% Nâng cấp 9–10 điểm (39 câu)</option>
+                <option value="Ch.1-3">Chương 1 – 3 & Lỗi sai Online 1 (33 câu)</option>
+                <option value="Ch.4">Chương 4: Ô nhiễm môi trường (20 câu)</option>
+                <option value="Ch.5">Chương 5: Biến đổi khí hậu (23 câu)</option>
+                <option value="Ch.6">Chương 6: PTBV, 17 SDGs, BS & LSI (16 câu)</option>
+                <option value="Ch.7">Chương 7: Quản lý môi trường (13 câu)</option>
                 <option value="DYN-CALC">🎲 Bài tính phân tầng 5 vùng: LSI + BS (12 câu)</option>
                 <option value="DYN-SDG">🎲 17 SDGs ngẫu nhiên 2 chiều (số ↔ tên)</option>
               </select>
@@ -1292,7 +1297,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 no-print">
           <div>
             <h2 class="font-extrabold text-xl">⚡ Sơ đồ Trực quan & Cheat-sheet 18/12</h2>
-            <p class="text-xs muted">15 sơ đồ tư duy 80/20 + 5 bảng sống còn (chạm vào sơ đồ bất kỳ để phóng to)</p>
+            <p class="text-xs muted">15 sơ đồ tư duy 80/20 + 6 bảng sống còn (chạm vào sơ đồ bất kỳ để phóng to)</p>
           </div>
           <button onclick="window.print()" class="btn btn-primary">🖨️ In / Lưu PDF</button>
         </div>
@@ -1301,7 +1306,7 @@
         <div id="glossary-panel" class="card space-y-3 no-print">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">📖 Mini Từ điển Thuật ngữ cho người mới (<span id="gloss-count">38</span> mục)</h3>
+              <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">📖 Mini Từ điển Thuật ngữ cho người mới (<span id="gloss-count">58</span> mục)</h3>
               <p class="text-xs muted">Gõ từ khóa để tra nhanh — hoặc bấm trực tiếp vào từ gạch chân trong phần giải thích</p>
             </div>
             <div id="gloss-chap-filters" class="flex flex-wrap gap-1.5"></div>
@@ -1388,6 +1393,49 @@
             <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">5. 17 SDGs (chỉ cần nhớ tên mục tiêu)</h3>
             <ol id="cheat-sdg" class="grid sm-grid-2 gap-1.5 text-xs" style="padding-left:1.2rem;margin:0;"></ol>
           </div>
+
+          <div class="card print-break-inside-avoid lg-span-12 space-y-3" style="grid-column: 1 / -1;">
+            <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">6. 🌟 Gói 20% Chốt 10/10 &amp; Cảnh báo Đính chính theo Slide gốc (Đọc 5 phút trưa 18/12)</h3>
+            <div style="overflow-x:auto;">
+              <table class="tbl">
+                <thead>
+                  <tr><th style="width:16%;">Chương</th><th>Kiến thức 20% nâng cấp 9–10 điểm cần khóa chặt</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold">Ch.1–3</td>
+                    <td><strong>4 tầng khí quyển (dưới→trên):</strong> Thuận nhiệt (Đối lưu) → Nghịch nhiệt (Bình lưu, O3 cực đại <strong>20–30 km</strong>) → Thuận nhiệt (Trung gian) → Nghịch nhiệt (Nhiệt). <strong>4 chức năng MT:</strong> Không gian sống (bẫy san lấp bãi bồi), Tài nguyên, Chất thải, Thông tin. <strong>Phong hóa vật lý:</strong> chỉ đổi kích thước, không đổi thành phần đá. <strong>HDI (0–1):</strong> Giáo dục, sức khỏe, kinh tế (VN 2021 = 0,703, nhóm cao từ 2019); <strong>GDP</strong> (địa lý) ≠ <strong>GNP</strong> (công dân). <strong>CM Xanh:</strong> KHÔNG canh tác hữu cơ; <strong>Du lịch:</strong> 70% rác biển; <strong>Điện VN 2030→2045:</strong> Nhiệt điện khí <strong>TĂNG 19%→24%</strong>; <strong>ĐDSH:</strong> 1/8 triệu loài tuyệt chủng, VN <strong>16% &amp; hạng 16</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold">Ch.4</td>
+                    <td><strong>7 mã nhựa:</strong> 1-PET, 2-HDPE, <strong>3-PVC</strong> (chứa Clo, đốt độc), 4-LDPE, <strong>5-PP</strong> (chịu nhiệt microwave), 6-PS (xốp), 7-OTHER (có thể chứa BPA). <strong>Bio-based ≠ Biodegradable</strong> (PLA từ tinh bột, PHA từ vi khuẩn). <strong>Mưa axit</strong> (SO2, NO2; HNO3 là thứ cấp): hỏng công trình, chua đất, giảm ĐDSH ≠ <strong>Khói mù quang hóa</strong>: giảm tầm nhìn &amp; kích thích hô hấp. <strong>Xử lý nước thải:</strong> B4 Lọc tinh (UF, MF) → B5 Khử trùng cuối (UV, ozone, clo).</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold">Ch.5</td>
+                    <td><strong>Kyoto (1997):</strong> 3 cơ chế <em>JI</em> (phát triển↔phát triển), <em>CDM</em> (phát triển→đang phát triển), <em>Kinh doanh phát thải</em> (loại Sản xuất sạch hơn). <strong>CCS/CCUS:</strong> tách CO2 <em>cả trước, sau và trong khi đốt</em>. <strong>3 cách tiếp cận giảm thiểu:</strong> Giảm thải KNK, Lưu giữ C, NL sạch (loại phúc lợi XH). <strong>5 xu hướng mới:</strong> Hydro xanh &amp; Ammonia xanh (ngành khó điện hóa: thép, tàu biển); <strong>CBAM</strong> = Thuế Carbon Biên giới. <strong>Khí hậu</strong> = trung bình ~30 năm ≠ Thời tiết (ngắn hạn).</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold">Ch.6–7</td>
+                    <td><strong>Bẫy 10 chỉ thị BS:</strong> <em>Ie2 (Hộ dùng nước sạch)</em> và <em>Ie3 (Trẻ &lt;5 tuổi không viêm phổi cấp)</em> xếp ở trục <strong>Phúc lợi sinh thái Ie</strong>! <strong>PSDGI chuẩn hóa nghịch biến:</strong> <code>(x_max - x_i)/(x_max - x_min)×100</code> (VD: 35% với max 80, min 10 → <strong>64,29đ</strong>). <strong>4 màu chính sách:</strong> 80–100 Xanh lá • 60–79.9 Vàng • 40–59.9 Cam (ưu tiên ngân sách/quy hoạch) • &lt;40 Đỏ (can thiệp khẩn cấp). <strong>3 PP định lượng VN:</strong> SDG Index (0–100), <strong>AHP (145 chỉ tiêu TT 02/2025/TT-BKHĐT)</strong>, Scorecard ESG. <strong>Thang QLMT 10 bậc:</strong> Đáy = <em>1. Không quản lý</em> → Đỉnh = <em>10. Hệ sinh thái CN</em>; quốc gia giữ <strong>trọng tâm tam giác đều</strong> Kinh tế–MT–XH.</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold" style="color:var(--rose);">🎯 Vét 5% cuối (100%)</td>
+                    <td><strong>Sinh quyển:</strong> thạch quyển <strong>2–3 km</strong>, toàn bộ thủy quyển &amp; khí quyển <strong>10 km</strong>. <strong>Hiệu ứng NK:</strong> bước sóng <strong>ngắn qua – dài giữ</strong>. <strong>SV phân giải:</strong> nấm, vi khuẩn, ĐV không xương sống. <strong>Chu trình N (4 bước):</strong> Cố định (N2→NH3) → Amon hóa (→NH4+) → Nitrat hóa (→NO3-) → Khử nitrat (→N2). <strong>Mốc 2050:</strong> 9,7 tỷ người, <strong>68%</strong> đô thị; <strong>Nước:</strong> 70% Nông nghiệp / 30% CN-SH (&gt;2 tỷ người thiếu nước); <strong>Đất:</strong> &gt;95% thực phẩm; <strong>Than</strong> 300tr năm, <strong>Dầu/Khí</strong> 50–100tr năm; <strong>Hạt nhân:</strong> phân hạch U-235; <strong>Trinh Nữ (mai dương)</strong> xâm lấn Tràm Chim giảm <strong>Sếu đầu đỏ</strong>. <strong>ONMT vs STMT:</strong> ONMT (nhanh, theo chất, QCVN/TCVN) ≠ STMT (từ từ, theo mức độ, quy hoạch khai thác); xà phòng → <strong>chất hoạt động bề mặt</strong>; CTNH (ăn mòn pH≤2/≥12.5, độc tính Dioxin/PCB, lây nhiễm) ≠ rác căn tin/thùng giấy thuốc/thức ăn thừa. <strong>Acid hóa đại dương:</strong> CO2 hòa tan tăng hại loài <strong>biên độ pH hẹp</strong>; <strong>Dùng nước tiết kiệm</strong> = Cả 2 (Giảm thiểu + Thích ứng); <strong>Dấu chân C:</strong> cả 3 cấp độ &amp; 3 lợi ích DN; Chăn nuôi ko VS = Nguyên nhân, Thiếu nước sạch = Tác động. <strong>Ch.7 chất ô nhiễm:</strong> dệt nhuộm/thuộc da/luyện kim hạ <strong>chì, crom</strong>; SH/BV hạ <strong>E.coli, coliform</strong>; đất giảm mặn/phèn &amp; tạo <strong>lớp phủ trung du</strong>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="amber-card space-y-1.5 text-xs">
+              <div class="font-extrabold">⚠️ 5 ĐIỂM CẢNH BÁO ĐÍNH CHÍNH THEO SLIDE GỐC (TRÁNH MẤT ĐIỂM 10 OAN):</div>
+              <ol class="space-y-1" style="padding-left:1.15rem;margin:0;">
+                <li><strong>Cấu trúc vs Phân loại MT (Ch.1):</strong> KCN, chung cư, siêu thị thuộc <em>Môi trường nhân tạo</em> (Phân loại). Nếu đề hỏi <em>Cấu trúc môi trường</em> theo bài Online 1 mà 4 đáp án không có "Nhân tạo", hãy đối chiếu kỹ đúng 4 lựa chọn trên đề.</li>
+                <li><strong>Công nghệ xử lý nước thải (Ch.4):</strong> Slide xếp lọc màng (UF, MF, RO) ở bước lọc tinh bậc cao, nhưng bài chữa Online 2 từng có câu chọn <em>"Cả 3 đáp án đều đúng"</em> — hãy kiểm tra lại kết quả bài Online 2 trên LMS trước giờ thi.</li>
+                <li><strong>Trung hòa Carbon vs Net Zero (Ch.5):</strong> <em>Trung hòa Carbon</em> chỉ tính <strong>CO2</strong> và <strong>KHÔNG bắt buộc cắt giảm</strong> (mua tín chỉ bù); chỉ <em>Net Zero</em> mới tính <strong>tất cả KNK</strong>, bắt buộc cắt <strong>90–95%</strong> trên toàn chuỗi cung ứng (bù 5–10% vĩnh viễn).</li>
+                <li><strong>Cháy rừng tự nhiên &amp; Suy thoái rừng (Ch.5):</strong> Trong đề Online 2 gốc, đây là 2 câu tách rời và <strong>CẢ HAI</strong> đều mang đáp án <em>Nguyên nhân và tác động của BĐKH toàn cầu</em>.</li>
+                <li><strong>Phân bố nước &amp; băng (Ch.1):</strong> Thủy quyển gồm <strong>97,5% nước mặn – 2,5% nước ngọt</strong>; trong nước ngọt có <strong>69% là băng tuyết</strong>, 30% nước ngầm, 1% nước mặt (con số <strong>99%</strong> là tỷ lệ sông băng tập trung ở 2 cực trong <em>tổng lượng băng</em>).</li>
+              </ol>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -1405,7 +1453,7 @@
       <span class="text-lg">🌍</span><span>SDGs/Thẻ</span>
     </button>
     <button onclick="switchSection('mcq')" data-sec="mcq" class="bnav-btn">
-      <span class="text-lg">📝</span><span>Thi 66 câu</span>
+      <span class="text-lg">📝</span><span>Thi 105 câu</span>
     </button>
     <button onclick="switchSection('cheatsheet')" data-sec="cheatsheet" class="bnav-btn">
       <span class="text-lg">⚡</span><span>Sơ đồ</span>
@@ -2003,7 +2051,7 @@
     "why": "Chỉ số chất lượng nước VN_WQI muốn phản ánh đúng mức độ sạch/bẩn của nguồn nước phải gộp ít nhất 3 nhóm thông số, trong đó bắt buộc có nhóm IV (hữu cơ & dinh dưỡng — nơi chứa các dấu hiệu ô nhiễm phổ biến nhất) với tối thiểu 3 thông số.",
     "ex": "Giống khám sức khỏe tổng quát phải khám ít nhất 3 chuyên khoa, trong đó bắt buộc có xét nghiệm máu (nhóm IV) gồm ít nhất 3 chỉ số (Ví dụ minh họa).",
     "mem": "VN_WQI = bộ số 03 / IV / 03 (3 nhóm • bắt buộc nhóm IV • 3 thông số).",
-    "trapWhy": "Đề chỉ đổi 1 chữ số nhỏ như 03/III/03 hoặc 04/IV/03 — chỉ cần nhớ số 4 La Mã (IV) kẹp giữa hai số 03."
+    "trapWhy": "Đề hay đổi nhẹ số nhóm hoặc số La Mã (như 02 nhóm/nhóm I, 04 nhóm/nhóm II hay 03/III/03) — chỉ cần nhớ số 4 La Mã (IV) kẹp giữa hai số 03."
   },
   "q16": {
     "why": "BOD đo lượng oxy mà vi sinh vật cần tiêu thụ để \"ăn\" và phân hủy các chất hữu cơ dễ phân hủy sinh học có trong nước. Nước càng bẩn nhiều chất hữu cơ dễ phân hủy thì vi sinh vật càng tốn nhiều oxy nên BOD càng cao.",
@@ -2021,13 +2069,13 @@
     "why": "Chiến lược 5R quản lý chất thải rắn theo thứ tự ưu tiên từ đầu nguồn đến cuối nguồn: Refuse (Từ chối), Reduce (Giảm thiểu), Reuse (Tái sử dụng), Recycle (Tái chế) và bước thứ 5 xử lý rác hữu cơ là Rot (Ủ phân hữu cơ).",
     "ex": "Vỏ rau củ, bã cà phê không tái chế thành nhựa/giấy được nhưng đem ủ thành phân bón cho cây — đó chính là Rot (Ví dụ minh họa).",
     "mem": "5R kết thúc bằng chữ siêu ngắn 3 ký tự: ROT (Ủ phân).",
-    "trapWhy": "Các chữ Repair (Sửa chữa) hay Recover (Thu hồi) có tồn tại trong các mô hình mở rộng 7R/9R nhưng không phải chữ R thứ 5 trong bộ 5R chuẩn của bài học."
+    "trapWhy": "Các từ nghe quen như Repair (Sửa chữa) hay Recover (Thu hồi) dễ gây nhiễu, nhưng trong bộ 5R chuẩn của bài học chữ R thứ 5 là Rot (Ủ phân hữu cơ)."
   },
   "q19": {
     "why": "Không phải nhựa nào gắn mác \"Bio-\" (làm từ cây trồng/sinh khối) cũng tự phân hủy được. Bio-PE làm từ sinh khối (như mía) nhưng cấu trúc phân tử y hệt nhựa PE hóa thạch nên vi sinh vật không phân hủy được.",
     "ex": "Giống việc làm đường từ mía hay từ củ cải thì cuối cùng vẫn ra cùng một loại đường: PE làm từ mía (Bio-PE) vẫn bền lì trong đất y như túi ni-lông PE thường (Ví dụ minh họa).",
     "mem": "Bio-PE = gốc Sinh khối nhưng KHÔNG phân hủy sinh học (thấy đuôi \"-PE\" là nhớ túi nhựa PE khó phân hủy).",
-    "trapWhy": "Thấy chữ \"Bio\" tưởng là thân thiện tự hủy hết, nhưng thực tế chỉ có PBS, PLA, PCL mới phân hủy sinh học được."
+    "trapWhy": "Thấy chữ \"Bio\" dễ tưởng là tự hủy hết, nhưng trong 4 lựa chọn chỉ có PBS, PLA và tinh bột biến tính phân hủy sinh học được, còn Bio-PE thì KHÔNG."
   },
   "q20": {
     "why": "Chất thải nguy hại (CTNH) là loại chứa chất độc, kim loại nặng, dễ cháy nổ hoặc gây hại lâu dài cho sức khỏe và môi trường. Điện thoại hỏng chứa pin lithium và mạch điện tử có kim loại nặng độc hại nên là CTNH.",
@@ -2262,7 +2310,7 @@
     "why": "Bộ 3 mục tiêu môi trường sinh thái xếp liền nhau từ trên trời xuống biển rồi lên đất liền: SDG 13 = Hành động về khí hậu (trời), SDG 14 = Biển (dưới nước), SDG 15 = Đất liền (trên cạn).",
     "ex": "Nhìn từ trên cao xuống: Bầu trời khí hậu (13) → Biển cả (14) → Rừng núi đất liền (15) (Ví dụ minh họa).",
     "mem": "Bộ 3 sinh thái: 13 Trời (Khí hậu) – 14 Biển – 15 Đất.",
-    "trapWhy": "Đề xếp lẫn SDG 12 (Tiêu thụ/sản xuất) và SDG 14 (Biển) sát cạnh để đánh lừa người không học theo cụm."
+    "trapWhy": "Đề xếp lẫn SDG 12 (Tiêu thụ/sản xuất) và SDG 14 (Biển) nằm sát hai bên SDG 13 để đánh lừa người không học theo cụm."
   },
   "q49": {
     "why": "Ngay trước bộ 3 sinh thái (13–14–15) là hai mục tiêu về lối sống đô thị và kinh tế xanh: SDG 11 = Thành phố & cộng đồng bền vững, SDG 12 = Tiêu thụ và sản xuất có trách nhiệm.",
@@ -2407,6 +2455,330 @@
     "why": "Hệ sinh thái công nghiệp là đỉnh cao nhất của Thang quản lý môi trường vì nó biến chất thải và năng lượng thừa của doanh nghiệp này thành đầu vào của doanh nghiệp khác, giảm phát thải về mức thấp nhất.",
     "ex": "Nhà máy đường lấy bã mía đốt phát điện và cung cấp hơi nóng cho nhà máy chế biến thực phẩm kế bên (Ví dụ minh họa).",
     "mem": "Đỉnh thang QLMT = Hệ sinh thái công nghiệp."
+  },
+  "q66": {
+    "why": "Tầng Đối lưu càng lên cao càng lạnh (thuận nhiệt); sang Bình lưu có tầng Ozon hấp thụ tia UV tỏa nhiệt nên lên cao lại nóng dần (nghịch nhiệt); Trung gian lại giảm (thuận nhiệt) và tầng Nhiệt hấp thụ bức xạ mặt trời mạnh nên tăng vọt (nghịch nhiệt).",
+    "ex": "Leo núi ở tầng Đối lưu (như Đà Lạt, Fansipan) càng lên cao càng rét — đó chính là thuận nhiệt mở đầu chuỗi (Ví dụ minh họa).",
+    "mem": "4 tầng từ dưới lên: Thuận – Nghịch – Thuận – Nghịch (nhớ chữ T đứng đầu).",
+    "trapWhy": "Đề hay đảo ngược thành Nghịch – Thuận – Nghịch – Thuận để đánh lừa."
+  },
+  "q67": {
+    "why": "90% khí Ozon nằm ở tầng bình lưu, nhưng mật độ phân tử O3 tập trung dày đặc nhất (nồng độ cực đại) nằm gọn trong dải độ cao 20 – 30 km so với mặt đất.",
+    "ex": "Nếu tầng bình lưu là một tòa nhà nhiều tầng thì phòng chứa nhiều Ozon nhất nằm ở tầng 20 đến 30 (Ví dụ minh họa).",
+    "mem": "Ozon cực đại = 20 – 30 km (nhớ cặp số tròn chục 20–30).",
+    "trapWhy": "Các mốc gần kề như 15–20 km hay 15–30 km rất dễ chọn nhầm nếu không khóa cứng mốc 20–30 km."
+  },
+  "q68": {
+    "why": "Cân bằng hệ sinh thái diễn ra trong thời gian ngắn/trung hạn nhờ 3 cơ chế: điều chỉnh tốc độ dòng năng lượng, điều chỉnh tính đa dạng sinh học và tốc độ chuyển hóa vật chất. Tiến hóa là quá trình hàng triệu năm nên không phải cơ chế điều chỉnh cân bằng hệ sinh thái.",
+    "ex": "Khi số sâu tăng mạnh, chim ăn sâu tăng theo để kéo cân bằng lại (tính ĐDSH) chứ không chờ chim tiến hóa thành loài mới (Ví dụ minh họa).",
+    "mem": "3 cơ chế cân bằng HST: Dòng năng lượng – ĐDSH – Chuyển hóa vật chất (LOẠI tiến hóa).",
+    "trapWhy": "Chữ \"tiến hóa của sinh vật\" nghe rất khoa học sinh học nên dễ bị bỏ qua khi câu hỏi yêu cầu tìm đáp án KHÔNG ĐÚNG."
+  },
+  "q69": {
+    "why": "Môi trường có 4 chức năng chính; hành động san lấp bãi bồi và phá bỏ rừng ngập mặn đánh trực tiếp vào nơi cư trú, sinh sản của loài thủy sản — tức làm mất chức năng Cung cấp không gian sống trước khi nhà máy kịp xả thải.",
+    "ex": "Phá bỏ ngôi nhà của đàn cá và chim biển trước khi kịp mở nhà máy là mất ngay \"không gian sống\" (Ví dụ minh họa).",
+    "mem": "San lấp, mất nơi cư trú/sinh sản → Chức năng Không gian sống.",
+    "trapWhy": "Nhiều người thấy \"khu công nghiệp\" nên chọn nhầm \"Chứa đựng chất thải\" (nhưng nhà máy chưa vận hành, mới ở giai đoạn san lấp mặt bằng)."
+  },
+  "q70": {
+    "why": "Phong hóa vật lý chỉ dùng lực cơ học (như co giãn vì chênh lệch nhiệt độ ngày đêm, nước đóng băng) làm tảng đá vỡ vụn thành mảnh nhỏ hơn mà giữ nguyên thành phần khoáng vật/hóa học ban đầu.",
+    "ex": "Đập một viên phấn thành nhiều mảnh phấn nhỏ: kích thước nhỏ đi nhưng chất phấn không hề biến thành chất khác (Ví dụ minh họa).",
+    "mem": "Vật lý = Đổi kích thước, GIỮ NGUYÊN thành phần | Hóa học/Sinh học = Đổi thành phần.",
+    "trapWhy": "Phong hóa hóa học (nước mưa + CO2 hòa tan đá vôi) và sinh học (rễ cây tiết axit) đều làm biến đổi thành phần hóa học của đá."
+  },
+  "q71": {
+    "why": "HDI đặt con người làm trung tâm qua 3 chiều: Sức khỏe (tuổi thọ), Giáo dục (số năm đi học) và Kinh tế (mức sống/GNI). Còn GDP tính mọi thứ sản xuất bên trong biên giới địa lý, trong khi GNP tính sản lượng do công dân quốc gia đó tạo ra.",
+    "ex": "Nhà máy của hãng Hàn Quốc đặt tại Việt Nam được tính vào GDP của Việt Nam (địa lý), nhưng lợi nhuận của công dân Hàn Quốc tính vào GNP của Hàn Quốc (Ví dụ minh họa).",
+    "mem": "HDI = Giáo dục + Sức khỏe + Kinh tế (0–1) | GDP = Địa lý (D=Đất), GNP = Người (N=National/Công dân).",
+    "trapWhy": "Các phương án sai thường nhồi chữ \"thể chế chính trị\" vào 3 tiêu chí của HDI hoặc đảo ngược định nghĩa GDP/GNP."
+  },
+  "q72": {
+    "why": "Cách mạng Xanh thập niên 1950–1960 tập trung tăng sản lượng lương thực nhanh bằng giống mới thân lùn, tưới tiêu, cơ giới hóa và lạm dụng phân bón/thuốc trừ sâu hóa học — trái ngược hoàn toàn với canh tác hữu cơ.",
+    "ex": "Mục tiêu của Cách mạng Xanh là cứu đói nhanh bằng phân hóa học và giống lai, nên phải trả giá bằng xói mòn đất và ô nhiễm nước ngầm (Ví dụ minh họa).",
+    "mem": "Cách mạng Xanh = Hóa chất & Giống lai → KHÔNG có Canh tác hữu cơ.",
+    "trapWhy": "Thấy chữ \"Xanh\" trong Cách mạng Xanh dễ tưởng là thân thiện môi trường kiểu hữu cơ — đây là cái bẫy ngữ nghĩa cực lớn."
+  },
+  "q73": {
+    "why": "Slide Chương 2 nhấn mạnh áp lực khổng lồ của du lịch ven biển: trong tổng số 8 triệu tấn nhựa đổ ra đại dương mỗi năm, có tới 70% rác thải biển bắt nguồn từ hoạt động du lịch ven biển.",
+    "ex": "Chai nhựa, hộp xốp, túi nilon bỏ lại dọc các bãi biển du lịch chiếm tới 7/10 lượng rác biển (Ví dụ minh họa).",
+    "mem": "Du lịch ven biển = 70% rác biển (8 triệu tấn nhựa/năm • 6–8% GDP toàn cầu).",
+    "trapWhy": "Dễ đoán nhầm 30% hoặc 50% vì không ngờ tỷ trọng từ du lịch ven biển lại cao tới 70%."
+  },
+  "q74": {
+    "why": "Theo bảng quy hoạch điện Việt Nam (2030 → 2045) trong slide Chương 3, không phải mọi nhiệt điện đều giảm: Nhiệt điện than giảm (28%→18%), Thủy điện giảm (18%→9%), Nhập khẩu điện giảm (5%→2%), nhưng Nhiệt điện khí TĂNG từ 19% lên 24% (cùng Gió, Mặt trời và Thủy điện tích năng).",
+    "ex": "Điện khí ít phát thải hơn điện than và linh hoạt hơn nắng/gió nên được tăng tỷ trọng làm nguồn chuyển tiếp đến năm 2045 (Ví dụ minh họa).",
+    "mem": "2030→2045 TĂNG: Gió (14→22), Mặt trời (13→20), Điện KHÍ (19→24), Tích năng (1→3).",
+    "trapWhy": "Rất dễ bị bẫy nghĩ rằng \"nhiệt điện\" nào cũng bị cắt giảm giống nhiệt điện than."
+  },
+  "q75": {
+    "why": "Báo cáo Đánh giá toàn cầu về ĐDSH và Dịch vụ hệ sinh thái năm 2019 cảnh báo 1 triệu trong tổng số 8 triệu loài trên Trái Đất đang đứng bên bờ tuyệt chủng; còn Việt Nam là quốc gia giàu ĐDSH khi sở hữu 16% số loài thế giới và xếp hạng 16 toàn cầu.",
+    "ex": "Nhớ cặp số song sinh của Việt Nam: 16% số loài và hạng 16 toàn cầu (Ví dụ minh họa).",
+    "mem": "Thế giới: 1/8 triệu loài tuyệt chủng | Việt Nam: song sinh 16% – hạng 16.",
+    "trapWhy": "Các đáp án nhiễu đổi số 16 thành 10, 12, 20 rất dễ rối nếu không nhớ mẹo \"16 kép\"."
+  },
+  "q76": {
+    "why": "Trong 7 mã nhựa truyền thống (slide Chương 4), mã số 5 (PP — Polypropylene) có điểm nóng chảy cao nên an toàn quay lò vi sóng; mã số 3 (PVC — Polyvinyl Chloride) có nguyên tố Clo nên khó tái chế và khi đốt sinh khí độc hại.",
+    "ex": "Lật đáy hộp đựng thức ăn dùng được trong lò vi sóng ở siêu thị bạn sẽ thấy hình tam giác có số 5 (PP) (Ví dụ minh họa).",
+    "mem": "5-PP = quay microwave | 3-PVC = chứa Clo (chữ C trong PVC = Chloride/Clo).",
+    "trapWhy": "1-PET thường chỉ dùng 1 lần cho chai nước mát (không chịu nhiệt cao), còn 6-PS là hộp xốp giòn dễ thôi nhiễm khi gặp nóng."
+  },
+  "q77": {
+    "why": "Nhựa sinh học định nghĩa qua 2 đặc tính độc lập: Bio-based (làm từ cây trồng/sinh khối) và Biodegradable (vi sinh vật phân hủy được). Bio-PET dù làm từ thực vật nhưng cấu trúc hóa học y hệt PET thường nên không tự phân hủy ngoài tự nhiên sau 6 tháng.",
+    "ex": "Quảng cáo nói \"làm từ cây mía nên tự hủy như lá cây\" là đánh tráo nguồn gốc đầu vào với khả năng phân hủy cuối vòng đời (Ví dụ minh họa).",
+    "mem": "Bẫy quảng cáo Bio-PET = Đánh tráo Bio-based (gốc) ↔ Biodegradable (tự hủy).",
+    "trapWhy": "Bio-PET vẫn làm từ thực vật được và vẫn tái chế như PET được, nên các đáp án B, C đều sai."
+  },
+  "q78": {
+    "why": "Trong phân loại tác động ô nhiễm không khí ở Chương 4 và bài test Online 2, mưa axit chủ yếu phá hủy công trình xây dựng, làm chua đất và suy giảm ĐDSH thủy sinh; còn giảm tầm nhìn và kích thích hệ hô hấp là tác động đặc trưng của khói mù quang hóa.",
+    "ex": "Sương mù quang hóa dày đặc ở đô thị làm cay mắt, ho và che khuất tầm nhìn xe cộ, khác với nước mưa axit ăn mòn tượng đá và làm chua đất (Ví dụ minh họa).",
+    "mem": "Mưa axit = Công trình, đất chua, ĐDSH | Khói mù quang hóa = Tầm nhìn & Hô hấp.",
+    "trapWhy": "Câu phủ định \"KHÔNG ĐÚNG\" rất dễ đánh lừa vì nghe kích thích hô hấp có vẻ cũng liên quan đến không khí."
+  },
+  "q79": {
+    "why": "Các khí CO, CO2, SO2 phát thải trực tiếp từ ống khói là chất ô nhiễm sơ cấp; còn axit nitric (HNO3) không bay thẳng từ ống khói mà sinh ra khi NOx phản ứng hóa học với hơi nước trong khí quyển nên là chất thứ cấp. Mưa axit chủ yếu do dư thừa SO2 và NO2.",
+    "ex": "SO2 và NO2 bay lên gặp hơi nước tạo ra axit H2SO4 và HNO3 rơi xuống thành mưa axit (Ví dụ minh họa).",
+    "mem": "Thứ cấp = HNO3, O3 đối lưu | Mưa axit = SO2 + NO2.",
+    "trapWhy": "Rất hay chọn nhầm SO2 hoặc CO2 là chất thứ cấp vì chúng nổi tiếng gây ô nhiễm."
+  },
+  "q80": {
+    "why": "Theo quy trình 5 bước xử lý nước thải trong slide Chương 4: Bước 04 (Lọc tinh) loại bỏ hạt lơ lửng mịn và vi sinh vật sót lại qua lớp vật liệu lọc hoặc màng lọc (UF, MF); Bước 05 (Khử trùng cuối) diệt vi khuẩn, virus bằng tia UV, ozone hoặc clo trước khi xả ra môi trường.",
+    "ex": "Lọc màng UF/MF giống tấm lưới siêu nhỏ giữ cặn mịn, sau đó chiếu đèn UV hoặc châm clo để diệt sạch vi khuẩn ở bước cuối cùng (Ví dụ minh họa).",
+    "mem": "B4 Lọc tinh = UF, MF | B5 Khử trùng = UV, Ozone, Clo.",
+    "trapWhy": "Song chắn rác và bể lắng cát nằm ở bước xử lý sơ bộ đầu tiên (Bước 01), không phải bước 04–05."
+  },
+  "q81": {
+    "why": "Bảng so sánh trong slide Chương 5 tách rạch ròi 4 tiêu chí: Trung hòa Carbon chỉ xét CO2, không bắt buộc cắt giảm (cho phép mua tín chỉ bù); trong khi Net Zero xét tất cả các loại KNK, bắt buộc cắt giảm 90%–95% trên toàn bộ chuỗi cung ứng và chỉ bù đắp 5%–10% bằng hấp thụ/loại bỏ vĩnh viễn.",
+    "ex": "Trung hòa Carbon giống như vẫn xả CO2 rồi mua tín chỉ bù; Net Zero giống như phải tự khóa vòi giảm 90–95% mọi loại khí nhà kính trước rồi mới bù phần dư nhỏ nhất (Ví dụ minh họa).",
+    "mem": "Trung hòa = chỉ CO2, ko bắt buộc cắt | Net Zero = tất cả KNK, cắt 90–95%, toàn chuỗi.",
+    "trapWhy": "Đáp án A và B cố tình hoán đổi hoàn toàn định nghĩa của hai khái niệm này cho nhau."
+  },
+  "q82": {
+    "why": "Nghị định thư Kyoto (1997) có 3 cơ chế linh hoạt: JI (Đồng thực hiện) diễn ra giữa các nước công nghiệp phát triển với nhau; CDM (Cơ chế phát triển sạch) cho phép nước phát triển đầu tư dự án giảm phát thải tại nước đang phát triển; Kinh doanh phát thải cho phép mua bán hạn ngạch.",
+    "ex": "Một tập đoàn châu Âu xây dự án điện gió tại Việt Nam (nước đang phát triển) để lấy tín chỉ giảm phát thải chính là cơ chế CDM (Ví dụ minh họa).",
+    "mem": "Kyoto 1997: JI (Phát triển ↔ Phát triển) | CDM (Phát triển → Đang phát triển).",
+    "trapWhy": "Dễ nhầm JI với CDM vì cả hai đều là làm dự án giảm phát thải ở nước khác; còn \"Sản xuất sạch hơn\" là phương án bẫy không thuộc Kyoto."
+  },
+  "q83": {
+    "why": "Công nghệ thu giữ carbon CCS/CCUS hỗ trợ tách CO2 linh hoạt theo 3 công nghệ ứng với cả 3 giai đoạn của quá trình đốt nhiên liệu: trước khi đốt (Pre-combustion), trong khi đốt (Oxy-fuel) và sau khi đốt (Post-combustion).",
+    "ex": "Tùy thiết kế nhà máy điện cũ hay xây mới mà kỹ sư chọn tách CO2 trước, trong hay sau buồng đốt (Ví dụ minh họa).",
+    "mem": "Tách CO2 trong CCS/CCUS = Cả 3 (Trước + Trong + Sau khi đốt).",
+    "trapWhy": "Nhiều người nghĩ khói chỉ có sau khi đốt nên chọn nhầm \"Chỉ sau quá trình đốt\"."
+  },
+  "q84": {
+    "why": "Theo slide Chương 5 và đề Online 2, có 3 cách tiếp cận chủ yếu để giảm thiểu tốc độ & cường độ BĐKH: (1) Giảm phát thải KNK, (2) Lưu giữ carbon, (3) Tăng cường dùng nguyên liệu & năng lượng sạch. Tăng cường phúc lợi xã hội là mục tiêu phát triển chung, không phải cách tiếp cận giảm thiểu BĐKH.",
+    "ex": "Cắt giảm khí thải, trồng rừng lưu giữ carbon và dùng điện sạch đánh trực tiếp vào tốc độ nóng lên toàn cầu (Ví dụ minh họa).",
+    "mem": "3 trụ giảm thiểu BĐKH: Giảm thải – Lưu giữ C – Năng lượng sạch (LOẠI phúc lợi xã hội).",
+    "trapWhy": "Thấy cụm từ tích cực \"Tăng cường phúc lợi cho hệ thống xã hội\" nên rất dễ bỏ qua khi đọc lướt câu phủ định."
+  },
+  "q85": {
+    "why": "Slide Chương 5 liệt kê 5 xu hướng giảm phát thải toàn cầu: với các ngành nặng khó chạy bằng pin/điện trực tiếp (luyện thép, hóa chất, tàu biển) phải chuyển sang Hydro xanh & Ammonia xanh; còn CBAM là Cơ chế Điều chỉnh/Thuế Carbon Biên giới đánh vào hàng hóa phát thải cao khi xuất khẩu.",
+    "ex": "Thép xuất khẩu sang châu Âu phải khai báo lượng phát thải để đóng thuế biên giới CBAM nếu không chuyển sang công nghệ Hydro xanh (Ví dụ minh họa).",
+    "mem": "Ngành khó điện hóa (thép, tàu biển) = Hydro xanh & Ammonia xanh | CBAM = Thuế Carbon Biên giới.",
+    "trapWhy": "Điện mặt trời áp mái không đủ nhiệt lượng/năng lượng để chạy lò luyện thép hay tàu biển cỡ lớn."
+  },
+  "q86": {
+    "why": "Trong bảng 10 chỉ thị chuẩn của Thước đo BS (slide Chương 6), chỉ thị Ie3 (Số trẻ em dưới 5 tuổi không bị viêm phổi cấp) cùng Ie2 (Số hộ gia đình được cấp nước sạch) dùng để phản ánh mức độ sạch của môi trường không khí và nguồn nước nên được xếp ở trục Phúc lợi sinh thái (Ie).",
+    "ex": "Trẻ nhỏ rất nhạy cảm với không khí ô nhiễm nên tỷ lệ trẻ <5 tuổi không viêm phổi cấp chính là \"nhiệt kế\" đo sức khỏe sinh thái (Ie3) (Ví dụ minh họa).",
+    "mem": "Bẫy BS: Ie2 (Nước sạch) & Ie3 (Trẻ <5t không viêm phổi cấp) đều nằm ở trục SINH THÁI Ie!",
+    "trapWhy": "Nghe đến \"trẻ em\" và \"viêm phổi\" ai cũng theo phản xạ chọn nhầm Phúc lợi xã hội (Ih)."
+  },
+  "q87": {
+    "why": "Tỷ lệ nước thải chưa qua xử lý là chỉ tiêu NGHỊCH BIẾN (giá trị càng thấp càng tốt), nên phải dùng công thức tử số là (x_max - x_i): S_i = (80 - 35) / (80 - 10) × 100 = 45 / 70 × 100 ≈ 64,29 điểm.",
+    "ex": "Nếu nước thải chưa xử lý giảm từ 80% về tận mục tiêu 10% thì đạt 100 điểm; hiện ở 35% tức là đã đi được 45 trên tổng chặng đường 70 bước (≈64,29 điểm) (Ví dụ minh họa).",
+    "mem": "Nghịch biến (càng thấp càng tốt) → Tử số = x_max - x_i = (80 - 35)/(80 - 10)×100 = 64,29.",
+    "trapWhy": "Nếu bấm nhầm theo công thức đồng biến (35 - 10)/(80 - 10)×100 sẽ ra đúng đáp án bẫy A = 35,71!"
+  },
+  "q88": {
+    "why": "Thang 4 màu chính sách PSDGI (slide Chương 6) phân cấp hành động theo điểm: Xanh lá (80–100: duy trì/chia sẻ); Vàng (60–79.9: rà soát tối ưu); Cam (40–59.9: tiến độ chậm → ưu tiên phân bổ ngân sách & điều chỉnh quy hoạch); Đỏ (<40: thách thức rất nghiêm trọng → cần chương trình can thiệp khẩn cấp & nguồn lực hỗ trợ).",
+    "ex": "Giống đèn giao thông quản trị: Xanh chạy tiếp, Vàng rà soát, Cam phải rót thêm ngân sách chỉnh quy hoạch, Đỏ phải cấp cứu khẩn cấp (Ví dụ minh họa).",
+    "mem": "PSDGI 4 màu: 80 Xanh – 60 Vàng – 40 Cam (ngân sách/quy hoạch) – <40 Đỏ (khẩn cấp).",
+    "trapWhy": "Dễ nhầm mốc 40–59.9 là mức thấp nhất hoặc tráo hành động giữa màu Vàng và màu Cam."
+  },
+  "q89": {
+    "why": "Theo sơ đồ 3 phương pháp đánh giá định lượng SDGs tại Việt Nam (slide Chương 6): (1) SDG Index Score (thang 0–100), (2) Ma trận trọng số AHP phân tích thứ bậc để gán trọng số do 145 chỉ tiêu trong Thông tư 02/2025/TT-BKHĐT có tầm quan trọng khác nhau tùy vùng, và (3) Thẻ điểm Scorecard ESG cho doanh nghiệp.",
+    "ex": "Vùng đồng bằng ven biển sẽ gán trọng số AHP khác với vùng núi cao cho 145 chỉ tiêu phát triển bền vững (Ví dụ minh họa).",
+    "mem": "AHP (Ma trận trọng số) ↔ 145 chỉ tiêu • Thông tư 02/2025/TT-BKHĐT.",
+    "trapWhy": "Dễ chọn nhầm 17 chỉ tiêu (nhầm với 17 mục tiêu SDGs) thay vì 145 chỉ tiêu của Thông tư 02/2025/TT-BKHĐT."
+  },
+  "q90": {
+    "why": "Slide Chương 7 trình bày Thang quản lý môi trường gồm 10 bậc tiến hóa từ bậc 1 thấp nhất là \"Không quản lý\" lên bậc 10 cao nhất là \"Hệ sinh thái công nghiệp\". Đồng thời Mục 1.1 nêu quốc gia PTBV cần giữ vị trí trọng tâm của tam giác đều Kinh tế – Môi trường – Xã hội.",
+    "ex": "Nếu chạy theo tăng trưởng kinh tế ngắn hạn kéo quốc gia lệch về đỉnh Kinh tế, cần sớm điều chỉnh quay về trọng tâm cân bằng 3 đỉnh (Ví dụ minh họa).",
+    "mem": "Thang QLMT 10 bậc: Đáy = 1 Không quản lý | Đỉnh = 10 Hệ sinh thái CN | Quốc gia = Trọng tâm tam giác đều.",
+    "trapWhy": "Nhiều người nhầm bậc 1 là \"Xử lý nước thải\" (thực tế đó là bậc 3, sau bậc 1 Không quản lý và bậc 2 Thải bỏ chất thải)."
+  },
+  "f33": {
+    "why": "Nhiệt độ thay đổi xen kẽ theo cấu trúc hấp thụ bức xạ của từng tầng khí quyển, trong đó Ozon tập trung mạnh nhất ở độ cao 20–30 km làm tầng bình lưu nóng lên theo độ cao (nghịch nhiệt).",
+    "ex": "Ở tầng Đối lưu lên núi càng cao càng lạnh (thuận nhiệt), nhưng lên tầng Bình lưu gặp lớp Ozon hấp thụ tia UV lại nóng dần lên (Ví dụ minh họa).",
+    "mem": "4 tầng dưới→trên: Thuận – Nghịch (O3 20–30km) – Thuận – Nghịch."
+  },
+  "f34": {
+    "why": "4 chức năng bao quát toàn bộ vai trò của môi trường đối với sự sống và kinh tế; còn phong hóa vật lý chỉ phá vỡ cơ học kích thước đá chứ không làm biến đổi thành phần hóa học.",
+    "ex": "Nắng nóng ban ngày và lạnh ban đêm làm tảng đá nứt vỡ ra (phong hóa vật lý) (Ví dụ minh họa).",
+    "mem": "4 chức năng: Không gian – Tài nguyên – Chất thải – Thông tin | Vật lý = chỉ đổi kích thước."
+  },
+  "f35": {
+    "why": "HDI bù đắp thiếu sót của chỉ tiêu kinh tế thuần túy bằng cách gộp Giáo dục, Sức khỏe và Kinh tế vào thang 0–1; còn GDP đo theo phạm vi lãnh thổ địa lý, GNP đo theo quốc tịch công dân.",
+    "ex": "Một nước GDP cao nhưng giáo dục và y tế kém sẽ có HDI thấp hơn nước đầu tư đồng đều cho con người (Ví dụ minh họa).",
+    "mem": "HDI = Giáo dục + Sức khỏe + Kinh tế (0–1) | GDP = Địa lý, GNP = Công dân."
+  },
+  "f36": {
+    "why": "Cách mạng Xanh tăng sản lượng nhờ giống lai & hóa chất (không hữu cơ), khác Nông nghiệp 4.0 dùng công nghệ số giảm lãng phí; du lịch ven biển góp tới 70% rác biển và Việt Nam xếp hạng 16 thế giới về ĐDSH.",
+    "ex": "Điện khí ở VN cũng tăng từ 19% lên 24% giai đoạn 2030→2045 chứ không giảm như điện than (Ví dụ minh họa).",
+    "mem": "CM Xanh ≠ Hữu cơ | Du lịch = 70% rác biển | VN = 16% & hạng 16 | Điện khí TĂNG 19→24%."
+  },
+  "f37": {
+    "why": "Mỗi mã số nhựa 1–7 có đặc tính chịu nhiệt và độ an toàn riêng; đồng thời nguồn gốc sinh học (Bio-based) không đảm bảo tự phân hủy (Biodegradable).",
+    "ex": "Hộp nhựa số 5-PP quay được lò vi sóng, còn ống nhựa 3-PVC chứa Clo không được đốt (Ví dụ minh họa).",
+    "mem": "5-PP (microwave) • 3-PVC (Clo) • 7-OTHER (BPA) • Bio-based ≠ Biodegradable."
+  },
+  "f38": {
+    "why": "Tách rõ hậu quả mưa axit (ăn mòn công trình, chua đất, giảm ĐDSH) với khói mù quang hóa (giảm tầm nhìn, kích thích hô hấp) và nhớ 2 bước cuối xử lý nước thải.",
+    "ex": "Lọc tinh bằng màng UF/MF ở bước 4 xong mới diệt khuẩn bằng UV/ozone/clo ở bước 5 (Ví dụ minh họa).",
+    "mem": "Khói mù = Tầm nhìn & Hô hấp | Nước thải B4 (UF, MF) → B5 (UV, Ozone, Clo)."
+  },
+  "f39": {
+    "why": "Trung hòa Carbon nhẹ hơn (chỉ CO2, không bắt buộc cắt giảm) so với Net Zero (tất cả KNK, bắt buộc cắt 90–95% toàn chuỗi cung ứng); CCS/CCUS tách được CO2 ở cả 3 giai đoạn đốt.",
+    "ex": "Doanh nghiệp chọn Net Zero phải rà soát phát thải từ cả nhà cung cấp nguyên liệu và khách hàng (Ví dụ minh họa).",
+    "mem": "Trung hòa (CO2, ko bắt cắt) ≠ Net Zero (All KNK, cắt 90–95%) | CCS = Trước/Trong/Sau."
+  },
+  "f40": {
+    "why": "Kyoto 1997 thiết lập 3 cơ chế thị trường giảm phát thải quốc tế (JI, CDM, Kinh doanh phát thải); xu hướng mới thêm Hydro xanh cho công nghiệp nặng và thuế biên giới CBAM. Thời tiết đo ngắn hạn từng ngày, Khí hậu đo trung bình dài hạn (~30 năm).",
+    "ex": "Hôm nay Đà Lạt mưa to là Thời tiết, còn khí hậu ôn hòa mát mẻ quanh năm qua 30 năm là Khí hậu (Ví dụ minh họa).",
+    "mem": "Kyoto: JI (PT↔PT), CDM (PT→Đang PT), Kinh doanh PT | Khí hậu = trung bình 30 năm."
+  },
+  "f41": {
+    "why": "Trong bảng BS chuẩn, chất lượng nước sạch hộ gia đình (Ie2) và tỷ lệ trẻ <5 tuổi không viêm phổi cấp (Ie3) được dùng làm chỉ báo môi trường sống nên nằm ở trục Phúc lợi sinh thái Ie.",
+    "ex": "Nhìn thấy chữ Ie3 (trẻ <5 tuổi không viêm phổi cấp) trong bảng dự án A/B của slide Chương 6 luôn nằm ở bảng Phúc lợi sinh thái (Ví dụ minh họa).",
+    "mem": "Bẫy BS: Nước sạch (Ie2) & Trẻ <5t không viêm phổi cấp (Ie3) = Sinh thái Ie."
+  },
+  "f42": {
+    "why": "Chuẩn hóa đưa các chỉ tiêu khác đơn vị về chung thang 0–100: đồng biến lấy (x_i - x_min), nghịch biến phải đảo thành (x_max - x_i) rồi chia (x_max - x_min), sau đó đối chiếu 4 màu chính sách.",
+    "ex": "Tỷ lệ nước thải chưa xử lý 35% (x_max=80, x_min=10) là nghịch biến → (80-35)/(80-10)×100 = 64,29 điểm (màu Vàng) (Ví dụ minh họa).",
+    "mem": "Nghịch biến: (Max - x)/(Max - Min)×100 | 80 Xanh – 60 Vàng – 40 Cam – <40 Đỏ."
+  },
+  "f43": {
+    "why": "Việt Nam kết hợp 3 cách tiếp cận định lượng cho SDGs: quy về điểm tổng hợp 0–100, gán trọng số vùng bằng AHP cho 145 chỉ tiêu Thông tư 02/2025/TT-BKHĐT, và dùng thẻ điểm ESG cho doanh nghiệp.",
+    "ex": "Doanh nghiệp dùng bộ thẻ điểm ESG để đo lường đóng góp bền vững thay vì chỉ báo cáo tài chính (Ví dụ minh họa).",
+    "mem": "3 PP định lượng VN: SDG Index (0–100) + AHP (145 chỉ tiêu TT 02/2025) + Scorecard ESG."
+  },
+  "f44": {
+    "why": "Thang quản lý môi trường đi đủ 10 bậc từ thụ động nhất (1 Không quản lý) đến tuần hoàn cao nhất (10 Hệ sinh thái công nghiệp); còn quốc gia PTBV luôn phải neo ở trọng tâm tam giác đều 3 đỉnh.",
+    "ex": "Nâng cấp từ chỉ xử lý nước thải (bậc 3) lên ngăn ngừa ô nhiễm (bậc 7) rồi liên kết khu công nghiệp sinh thái (bậc 10) (Ví dụ minh họa).",
+    "mem": "10 bậc QLMT: 1 Không QL → ... → 8 Giám sát/Kiểm toán → 9 Hệ QLMT → 10 Hệ STCN."
+  },
+  "q91": {
+    "why": "Trong chu trình Nitơ, các vi khuẩn đất chuyển hóa theo chuỗi khép kín: lấy khí N2 thành NH3 (Cố định nitơ), phân hủy xác sinh vật thành NH4+ (Amon hóa), oxy hóa NH4+ thành NO3- cho cây hút (Nitrat hóa), và trả NO3- ngược về khí N2 bay lên trời (Khử nitrat hóa).",
+    "ex": "Nhìn tên gọi là suy ra sản phẩm: \"Nitrat hóa\" tạo ra Nitrat (NO3-), còn \"Khử nitrat\" là phá vỡ Nitrat (NO3-) trả về khí N2 (Ví dụ minh họa).",
+    "mem": "Nitrat hóa = tạo NO3- (NH4+ → NO3-) | Khử nitrat = phá NO3- (NO3- → N2).",
+    "trapWhy": "Rất hay nhầm sang cặp Cố định nitơ / Amon hóa nếu không bám vào chữ \"NO3-\" (Nitrat)."
+  },
+  "q92": {
+    "why": "Ánh sáng Mặt Trời mang bức xạ bước sóng ngắn dễ dàng xuyên qua lớp khí nhà kính xuống làm nóng mặt đất; sau đó mặt đất bức xạ nhiệt ngược lại dạng tia hồng ngoại bước sóng dài thì bị CO2, CH4, H2O giữ lại giúp Trái Đất ấm áp.",
+    "ex": "Giống chiếc ô tô đỗ ngoài nắng đóng kín kính: nắng chiếu xuyên kính vào trong (bước sóng ngắn) nhưng hơi nóng bên trong không thoát ra được (bước sóng dài) làm xe nóng lên (Ví dụ minh họa).",
+    "mem": "Hiệu ứng nhà kính: NGẮN đi qua – DÀI bị giữ lại.",
+    "trapWhy": "Đáp án A đảo ngược \"dài / ngắn\" là bẫy quen thuộc nếu đọc nhanh không hình dung cơ chế."
+  },
+  "q93": {
+    "why": "Sinh vật phân giải (sinh vật phân hủy) làm nhiệm vụ phân hủy xác chết và chất thải hữu cơ thành chất vô cơ trả lại đất; theo slide Chương 1 và Bài tập Online 1, nhóm này gồm nấm, vi khuẩn và các động vật không xương sống (như giun đất, bọ phân...).",
+    "ex": "Lá cây rụng xuống rừng biến mất thành mùn đất nhờ vi khuẩn, nấm mốc và giun đất (động vật không xương sống) ăn và phân giải (Ví dụ minh họa).",
+    "mem": "Phân giải = Nấm + Vi khuẩn + Động vật KHÔNG xương sống (KHÔNG chọn virus).",
+    "trapWhy": "Đáp án A cố tình nhét \"virus\" vào thay cho vi khuẩn — virus là ký sinh nội bào, không phải sinh vật phân giải."
+  },
+  "q94": {
+    "why": "Sự sống trên Trái Đất chỉ phân bố trong một lớp vỏ mỏng gọi là Sinh quyển: sâu xuống lòng đất (thạch quyển) chỉ khoảng 2–3 km, bao trọn toàn bộ nước trên Trái Đất (thủy quyển) và vươn lên bầu khí quyển tới độ cao 10 km.",
+    "ex": "Mọi sinh vật từ vi sinh vật trong đất sâu 2–3 km, cá dưới đáy biển đến chim và bào tử bay cao tới 10 km đều thuộc Sinh quyển (Ví dụ minh họa).",
+    "mem": "Sinh quyển: Đất 2–3 km • Nước toàn bộ • Khí 10 km.",
+    "trapWhy": "Đề hay tráo con số 10 km xuống thạch quyển hoặc kéo sinh quyển lên tận tầng bình lưu 20–30 km (nơi quá lạnh và khắc nghiệt)."
+  },
+  "q95": {
+    "why": "Theo báo cáo của Liên Hợp Quốc trình bày trong infographic slide Chương 2, dân số thế giới dự báo tăng từ 7,7 tỷ (2019) lên 9,7 tỷ người vào năm 2050, kéo theo tỷ lệ dân cư sống ở khu vực thành thị tăng từ 56% lên 68%.",
+    "ex": "Đến năm 2050, cứ 10 người trên Trái Đất thì có gần 7 người (68%) sống tập trung trong các đô thị, tạo áp lực lớn lên rác thải và hạ tầng (Ví dụ minh họa).",
+    "mem": "Mốc 2050: 9,7 tỷ người • 68% sống ở thành thị.",
+    "trapWhy": "Tránh nhầm với dự báo đỉnh dân số thế kỷ là 10,3 tỷ người (báo cáo LHQ 2024) — hỏi riêng mốc năm 2050 thì chốt 9,7 tỷ và 68%."
+  },
+  "q96": {
+    "why": "Theo biểu đồ slide Chương 3, Nông nghiệp là ngành tiêu thụ nước ngọt lớn nhất toàn cầu với 70% (Công nghiệp và Sinh hoạt cộng lại chỉ 30%); đồng thời tài nguyên Đất là nền tảng an ninh lương thực cung cấp hơn 95% thực phẩm trực tiếp và gián tiếp.",
+    "ex": "Tưới tiêu lúa, hoa màu và chăn nuôi ngốn tới 7 phần 10 lượng nước ngọt khai thác, và gần như toàn bộ bữa ăn hàng ngày (>95%) đều bắt nguồn từ đất (Ví dụ minh họa).",
+    "mem": "Nước ngọt = 70% Nông nghiệp (30% CN-SH) | Đất = >95% thực phẩm.",
+    "trapWhy": "Dễ nhầm công nghiệp dùng nhiều nước hơn nông nghiệp nên chọn sai 30%."
+  },
+  "q97": {
+    "why": "Xây đập và tích nước hồ chứa thủy điện khổng lồ tạo áp lực địa chất gây động đất cưỡng bức, làm ngập vùng đất rộng gây mất đất canh tác và thay đổi độ ẩm/nhiệt độ làm biến đổi vi khí hậu khu vực. Vì cả 3 ý A, B, C đều đúng nên câu hỏi \"Tìm đáp án KHÔNG ĐÚNG\" phải chọn \"Cả 3 đáp án đều sai\".",
+    "ex": "Đập thủy điện lớn tích hàng tỷ mét khối nước đè lên vỏ Trái Đất có thể kích hoạt động đất kích thích (động đất cưỡng bức) (Ví dụ minh họa).",
+    "mem": "Bẫy Thủy điện Online 1: A, B, C đều ĐÚNG → hỏi câu KHÔNG ĐÚNG thì chọn D (Cả 3 đáp án đều sai).",
+    "trapWhy": "Nhiều bạn thấy \"động đất cưỡng bức\" nghe lạ tai tưởng thủy điện không gây ra nên khoanh nhầm A."
+  },
+  "q98": {
+    "why": "Slide Chương 3 dẫn chứng điển hình về sinh vật ngoại lai tại Việt Nam: cây Trinh Nữ (mai dương) xâm lấn Vườn quốc gia Tràm Chim phá vỡ bãi ăn khiến đàn Sếu đầu đỏ sụt giảm mạnh (469 con năm 1999 xuống 128 con năm 2003). Ngoài ra, theo bài Online 1, việc sử dụng tài nguyên chịu ảnh hưởng bởi cả 3 yếu tố: trình độ tri thức, KHCN và sự phong phú tài nguyên.",
+    "ex": "Cây mai dương gai mọc dày đặc lấn át năng kim (thức ăn của Sếu đầu đỏ) khiến loài chim quý hiếm bỏ đi (Ví dụ minh họa).",
+    "mem": "Trinh Nữ (mai dương) → xâm lấn Tràm Chim → giảm Sếu đầu đỏ | Nhân tố dùng TN = Cả 3.",
+    "trapWhy": "Cây Tràm là loài bản địa của Tràm Chim, không phải sinh vật ngoại lai xâm hại."
+  },
+  "q99": {
+    "why": "Theo bảng 5 tiêu chí so sánh trong slide Chương 4: Ô nhiễm môi trường (ONMT) do xả chất thải vượt ngưỡng nên biểu hiện nhanh chóng và phân loại theo chất gây ô nhiễm (bụi, kim loại nặng, hữu cơ...); Suy thoái môi trường (STMT) do khai thác quá mức nên biểu hiện từ từ và phân loại theo mức độ suy thoái.",
+    "ex": "Nhà máy xả hóa chất làm cá chết trắng sông chỉ sau 1 đêm (ONMT - nhanh); còn phá rừng làm đồi trọc bạc màu diễn ra qua nhiều năm (STMT - từ từ) (Ví dụ minh họa).",
+    "mem": "ONMT = Nhanh • Theo chất • QCVN/TCVN | STMT = Từ từ • Theo mức độ • Quy hoạch khai thác.",
+    "trapWhy": "Đáp án A cố tình đảo tiêu chí phân loại giữa ONMT và STMT."
+  },
+  "q100": {
+    "why": "Dù phát sinh trong khuôn viên bệnh viện nhưng rác thải khu căn tin, thùng giấy các-tông đựng thuốc/dụng cụ sạch và thực phẩm thừa của bệnh nhân thông thường không chứa mầm bệnh lây nhiễm hay độc chất nên là rác sinh hoạt/tái chế; còn kim tiêm, dao mổ, mẫu bệnh phẩm, bùn xi mạ/dệt nhuộm, giẻ dính dầu mỡ, vỏ thùng sơn, ắc quy hỏng đều là CTNH.",
+    "ex": "Vỏ hộp giấy đựng hộp khẩu trang sạch ở bệnh viện bỏ thùng rác tái chế, không bỏ chung thùng vàng đựng kim tiêm dính máu (Ví dụ minh họa).",
+    "mem": "Rác thường ở bệnh viện = Căn tin + Thùng giấy + Thức ăn thừa (KHÔNG phải CTNH).",
+    "trapWhy": "Bẫy đọc lướt: thấy chữ \"của bệnh nhân\" ở đáp án D dễ nghĩ ngay là rác y tế nguy hại."
+  },
+  "q101": {
+    "why": "Đại dương hấp thụ một phần lớn lượng CO2 dư thừa từ khí quyển; khi CO2 hòa tan vào nước biển sẽ tạo axit cacbonic làm giảm pH (acid hóa đại dương), khiến các loài thủy sinh nhạy cảm (biên độ pH hẹp như san hô, sinh vật vỏ đá vôi) có nguy cơ tuyệt chủng.",
+    "ex": "Giống việc sục khí CO2 vào nước ngọt có ga làm nước có vị chua (axit nhẹ), nước biển hấp thụ nhiều CO2 cũng bị tăng tính axit gây hòa tan vỏ san hô (Ví dụ minh họa).",
+    "mem": "CO2 khí quyển tăng → CO2 biển tăng → Acid hóa → hại loài biên độ pH HẸP.",
+    "trapWhy": "Loài có biên độ pH rộng chịu đựng tốt hơn; chỉ loài có biên độ pH hẹp mới dễ tuyệt chủng khi pH biển thay đổi."
+  },
+  "q102": {
+    "why": "Xử lý, bơm và phân phối nước sạch tiêu thụ rất nhiều điện năng (phát thải KNK), nên dùng nước tiết kiệm giúp giảm phát thải (Giảm thiểu); đồng thời khi BĐKH gây hạn hán và xâm nhập mặn, tiết kiệm nước giúp cộng đồng ứng phó thiếu nước (Thích ứng).",
+    "ex": "Một gia đình khóa vòi nước khi không dùng vừa đỡ tốn điện máy bơm (Giảm thiểu) vừa giữ nước dự trữ mùa khô hạn (Thích ứng) (Ví dụ minh họa).",
+    "mem": "Đời sống vừa Giảm thiểu + Thích ứng = Sử dụng nước hợp lý và tiết kiệm.",
+    "trapWhy": "Thay đổi lịch mùa vụ chỉ là Thích ứng; hạn chế túi ni lông và tiết kiệm điện chủ yếu là Giảm thiểu."
+  },
+  "q103": {
+    "why": "Theo bài kiểm tra Online 2: Dấu chân carbon đo lường được ở cả 3 cấp độ (cá nhân, tổ chức, doanh nghiệp) và mang lại đủ cả 3 lợi ích cho doanh nghiệp (vận hành thị trường tín chỉ, tối ưu chi phí, phát hiện lãng phí vận hành). Chăn nuôi không hợp vệ sinh phát sinh CH4/N2O là Nguyên nhân BĐKH; Thiếu nước sạch là hậu quả (Tác động BĐKH).",
+    "ex": "Bản thân bạn cũng có thể tính dấu chân carbon cá nhân từ tiền điện và số km đi xe máy mỗi tháng (Ví dụ minh họa).",
+    "mem": "Dấu chân C = Cả 3 cấp độ & Cả 3 lợi ích | Chăn nuôi ko VS = Nguyên nhân | Thiếu nước = Tác động.",
+    "trapWhy": "Ba phương án sai đều thu hẹp phạm vi bằng chữ \"Chỉ...\"."
+  },
+  "q104": {
+    "why": "Slide Chương 7 (Mục 1.4.3) quy định mục tiêu cụ thể cho từng nguồn ô nhiễm: ngành dệt nhuộm, thuộc da, luyện kim phải hạ kim loại nặng chì, crom; nước thải sinh hoạt và bệnh viện hạ E.coli, coliform, N, P tổng; bảo vệ đất cần giảm hóa chất, giảm mặn/phèn hóa, tạo lớp phủ tự nhiên ở vùng núi trung du và phân loại rác trước chôn lấp.",
+    "ex": "Nước thải xưởng nhuộm vải và thuộc da chứa nhiều crom/chì, còn nước thải bệnh viện chứa nhiều vi khuẩn E.coli nên mỗi ngành có chỉ tiêu cần hạ khác nhau (Ví dụ minh họa).",
+    "mem": "Ch.7 chất ô nhiễm: Dệt nhuộm/thuộc da (chì, crom) • SH/BV (E.coli, coliform) • Đất (mặn, phèn, lớp phủ trung du).",
+    "trapWhy": "Các phương án sai đều nêu biện pháp phản khoa học như pha loãng, bỏ lớp phủ tự nhiên hoặc chôn lấp chung rác bệnh viện."
+  },
+  "f45": {
+    "why": "Nắm gọn 3 chi tiết Chương 1 rất hay hỏi lẻ: độ dày Sinh quyển (2–3 km đất / 10 km khí), cơ chế bước sóng hiệu ứng nhà kính (ngắn qua, dài giữ) và 3 đại diện sinh vật phân giải.",
+    "ex": "Ánh nắng xuyên qua kính nhà kính (ngắn) rồi nhiệt bị giữ lại bên trong (dài) (Ví dụ minh họa).",
+    "mem": "Sinh quyển 2–3 / 10 km • Kính: Ngắn qua – Dài giữ • Phân giải: Nấm, VK, ĐV không xương sống."
+  },
+  "f46": {
+    "why": "Chu trình Nitơ xoay vòng nhờ 4 nhóm phản ứng vi sinh đất nối tiếp nhau từ khí N2 → NH3/NH4+ → NO3- rồi khử trả về khí N2.",
+    "ex": "Cây họ đậu có vi khuẩn nốt sần cố định khí N2 ngoài trời thành đạm dễ tiêu trong đất (Ví dụ minh họa).",
+    "mem": "4 bước N: Cố định (N2→NH3) → Amon hóa (→NH4+) → Nitrat hóa (→NO3-) → Khử nitrat (→N2)."
+  },
+  "f47": {
+    "why": "Tập hợp trọn bộ con số và ví dụ đặc thù của Chương 2–3 mà các bảng lõi trước chưa liệt kê hết (mốc 2050, nước 70/30, đất >95%, thời gian tạo hóa thạch, phân hạch U-235 và case VQG Tràm Chim).",
+    "ex": "Nông nghiệp dùng tới 70% nước ngọt và đất nuôi sống hơn 95% bữa ăn của loài người (Ví dụ minh họa).",
+    "mem": "2050 (9,7tỷ/68%) • Nước 70/30 • Đất >95% • Than 300tr • Phân hạch U-235 • Trinh Nữ – Tràm Chim – Sếu đầu đỏ."
+  },
+  "f48": {
+    "why": "Nhớ đủ 5 tiêu chí ONMT vs STMT giúp không bị sập bẫy khi đề đổi từ hỏi \"Nguyên nhân\" sang hỏi \"Tốc độ biểu hiện\" hay \"Cách phân loại\".",
+    "ex": "Bột giặt và nước rửa bát sinh ra chất hoạt động bề mặt (dầu mỡ khoáng) trong nước thải sinh hoạt (Ví dụ minh họa).",
+    "mem": "ONMT = Nhanh • Theo chất • QCVN | STMT = Từ từ • Theo mức độ • Quy hoạch khai thác."
+  },
+  "f49": {
+    "why": "Phân biệt CTNH dựa vào 4 đặc tính nguy hại (cháy/nổ, ăn mòn pH≤2 hoặc ≥12.5, độc tính, lây nhiễm) giúp tách chính xác rác thường ngay cả khi chúng nằm trong bệnh viện hay KCN.",
+    "ex": "Thùng giấy các-tông đựng hộp thuốc ở bệnh viện không dính máu/hóa chất nên là rác thường, không phải CTNH (Ví dụ minh họa).",
+    "mem": "4 đặc tính CTNH: Cháy nổ – Ăn mòn (pH ≤2 / ≥12.5) – Độc tính (Dioxin, PCB) – Lây nhiễm."
+  },
+  "f50": {
+    "why": "Tổng kết 4 mảnh ghép cuối của Chương 5 và Chương 7: cơ chế acid hóa đại dương, giải pháp nước tiết kiệm, phạm vi/lợi ích dấu chân carbon và chỉ tiêu hạ ô nhiễm theo ngành ở Chương 7.",
+    "ex": "Xưởng dệt nhuộm phải kiểm soát kim loại nặng chì/crom, còn trạm y tế/sinh hoạt kiểm soát E.coli và coliform (Ví dụ minh họa).",
+    "mem": "Acid hóa (biên độ pH hẹp) • Nước tiết kiệm (Cả 2) • Dấu chân C (3 cấp/3 lợi ích) • Ch.7 (Chì/Crom & E.coli)."
   }
 };
 
@@ -2640,6 +3012,318 @@
       "Vì Hệ sinh thái công nghiệp tuần hoàn chất thải và năng lượng giữa các nhà máy, đứng ở bậc cao nhất của Thang quản lý môi trường",
       "Vì Xử lý chất thải và nước thải ở cuối đường ống là bậc cao nhất của Thang quản lý môi trường",
       "Vì Giám sát và kiểm toán môi trường đứng trên Hệ sinh thái công nghiệp"
+    ],
+    "ans": 0
+  },
+  "q66": {
+    "opts": [
+      "Vì nhiệt độ đổi xen kẽ theo khả năng hấp thụ bức xạ: Đối lưu giảm (thuận), Bình lưu tăng nhờ Ozon (nghịch), Trung gian giảm (thuận), Nhiệt tăng (nghịch)",
+      "Vì càng lên cao khỏi mặt đất thì cả 4 tầng khí quyển đều lạnh dần liên tục",
+      "Vì tầng Đối lưu là tầng nghịch nhiệt nóng dần theo độ cao"
+    ],
+    "ans": 0
+  },
+  "q67": {
+    "opts": [
+      "Vì theo cấu trúc khí quyển tầng bình lưu, mật độ phân tử O3 tập trung dày đặc cực đại ở dải độ cao 20 – 30 km",
+      "Vì Ozon tập trung cực đại ở sát mặt đất từ 0 – 5 km",
+      "Vì nồng độ O3 phân bố đều tuyệt đối ở mọi độ cao từ 0 đến 100 km"
+    ],
+    "ans": 0
+  },
+  "q68": {
+    "opts": [
+      "Vì hệ sinh thái tự điều chỉnh cân bằng qua tốc độ dòng năng lượng, tính ĐDSH và tốc độ chuyển hóa vật chất — không phải khả năng tiến hóa",
+      "Vì tính đa dạng sinh học không liên quan gì đến cân bằng hệ sinh thái",
+      "Vì cân bằng sinh thái chỉ phụ thuộc duy nhất vào tốc độ tiến hóa của loài mới"
+    ],
+    "ans": 0
+  },
+  "q69": {
+    "opts": [
+      "Vì san lấp bãi bồi rừng ngập mặn phá hủy trực tiếp nơi cư trú và sinh sản của sinh vật, tức tổn hại chức năng Cung cấp không gian sống",
+      "Vì nhà máy chưa xây dựng nhưng đã xả thải hóa chất xuống biển",
+      "Vì bãi bồi chỉ làm nhiệm vụ lưu trữ thông tin địa chất cổ đại"
+    ],
+    "ans": 0
+  },
+  "q70": {
+    "opts": [
+      "Vì phong hóa vật lý chỉ dùng tác động cơ học/nhiệt độ làm vỡ nhỏ kích thước đá mà giữ nguyên thành phần hóa học",
+      "Vì phong hóa hóa học chỉ làm thay đổi kích thước đá mà không tạo phản ứng hóa học",
+      "Vì phong hóa sinh học hoàn toàn không có axit từ rễ cây tác động vào đá"
+    ],
+    "ans": 0
+  },
+  "q71": {
+    "opts": [
+      "Vì HDI đo 3 chiều Giáo dục – Sức khỏe – Kinh tế (thang 0–1); còn GDP tính theo lãnh thổ địa lý và GNP tính theo công dân quốc gia",
+      "Vì HDI đo 3 tiêu chí Y tế – Giáo dục – Thể chế chính trị",
+      "Vì GDP tính theo quốc tịch công dân còn GNP tính theo biên giới địa lý"
+    ],
+    "ans": 0
+  },
+  "q72": {
+    "opts": [
+      "Vì Cách mạng Xanh dùng giống lai năng suất cao, tưới tiêu, cơ giới hóa và phân bón/thuốc hóa học nên KHÔNG dùng canh tác hữu cơ",
+      "Vì Cách mạng Xanh cấm tuyệt đối việc sử dụng giống mới và phân bón hóa học",
+      "Vì Cách mạng Xanh ra đời nhờ ứng dụng Drone và Blockchain"
+    ],
+    "ans": 0
+  },
+  "q73": {
+    "opts": [
+      "Vì theo số liệu slide Chương 2, du lịch ven biển tạo ra khoảng 70% lượng rác thải biển trong tổng 8 triệu tấn nhựa đổ ra đại dương mỗi năm",
+      "Vì ngành du lịch chỉ gây ra dưới 10% lượng rác thải nhựa tại các vùng biển",
+      "Vì du lịch chỉ mang lại 6–8% GDP và không tạo áp lực rác thải lên môi trường biển"
+    ],
+    "ans": 0
+  },
+  "q74": {
+    "opts": [
+      "Vì theo bảng quy hoạch điện VN 2030→2045, Nhiệt điện khí tăng từ 19% lên 24% (cùng Gió, Mặt trời), còn Than, Thủy điện và Nhập khẩu điện đều giảm",
+      "Vì mọi loại nhiệt điện bao gồm cả điện khí và điện than đều giảm về 0%",
+      "Vì Thủy điện tăng gấp đôi tỷ trọng từ 9% lên 18% vào năm 2045"
+    ],
+    "ans": 0
+  },
+  "q75": {
+    "opts": [
+      "Vì Báo cáo 2019 cảnh báo 1/8 triệu loài nguy cơ tuyệt chủng, còn Việt Nam sở hữu 16% số loài và xếp hạng 16 toàn cầu về ĐDSH",
+      "Vì Trái Đất chỉ có tổng cộng 1 triệu loài sinh vật và Việt Nam xếp hạng 20",
+      "Vì Báo cáo 2019 cho thấy không có loài nào đang đứng bên bờ tuyệt chủng"
+    ],
+    "ans": 0
+  },
+  "q76": {
+    "opts": [
+      "Vì 5-PP chịu nhiệt tốt dùng cho hộp quay lò vi sóng, còn 3-PVC chứa Clo nên khó tái chế và đốt sinh khí độc",
+      "Vì 3-PVC chịu nhiệt quay lò vi sóng tốt nhất còn 5-PP chứa khí Clo độc hại",
+      "Vì 6-PS (hộp xốp) là loại nhựa chịu nhiệt tốt và dễ tái chế nhất"
+    ],
+    "ans": 0
+  },
+  "q77": {
+    "opts": [
+      "Vì nguyên liệu đầu vào có nguồn gốc thực vật (Bio-based) không đồng nghĩa vật liệu đó tự phân hủy sinh học (Biodegradable)",
+      "Vì nhựa Bio-PET hoàn toàn không thể sản xuất từ sinh khối thực vật",
+      "Vì nhựa PET hóa thạch có thể tự phân hủy hoàn toàn trong 1 tháng"
+    ],
+    "ans": 0
+  },
+  "q78": {
+    "opts": [
+      "Vì giảm tầm nhìn và gây kích thích hệ hô hấp là tác động đặc trưng của khói mù quang hóa, còn mưa axit làm hỏng công trình, chua đất, giảm ĐDSH",
+      "Vì mưa axit không làm tăng độ chua của đất hay ăn mòn công trình xây dựng",
+      "Vì khói mù quang hóa chỉ làm ăn mòn tượng đá chứ không ảnh hưởng tầm nhìn"
+    ],
+    "ans": 0
+  },
+  "q79": {
+    "opts": [
+      "Vì HNO3 sinh ra từ phản ứng hóa học của NOx trong khí quyển (thứ cấp), và mưa axit hình thành chủ yếu do dư thừa SO2 và NO2",
+      "Vì CO và SO2 không thải từ ống khói mà sinh ra do phản ứng quang hóa",
+      "Vì mưa axit do khí N2 và O2 tự nhiên trong không khí gây ra"
+    ],
+    "ans": 0
+  },
+  "q80": {
+    "opts": [
+      "Vì theo quy trình 5 bước slide Ch.4, Bước 04 lọc tinh dùng vật liệu lọc/màng UF, MF và Bước 05 khử trùng cuối dùng tia UV, ozone hoặc clo",
+      "Vì Bước 04 và Bước 05 là song chắn rác thô và bể lắng cát",
+      "Vì bước khử trùng cuối chỉ cần pha loãng nước thải bằng nước sông"
+    ],
+    "ans": 0
+  },
+  "q81": {
+    "opts": [
+      "Vì Trung hòa Carbon chỉ xét CO2 và không bắt buộc cắt giảm, còn Net Zero xét tất cả KNK và bắt buộc cắt giảm 90%–95% trên toàn bộ chuỗi cung ứng",
+      "Vì Trung hòa Carbon khắt khe hơn Net Zero và cấm mua tín chỉ carbon",
+      "Vì Net Zero chỉ áp dụng cho khí CO2 tại nhà máy mà không tính chuỗi cung ứng"
+    ],
+    "ans": 0
+  },
+  "q82": {
+    "opts": [
+      "Vì Cơ chế phát triển sạch (CDM) cho phép nước phát triển làm dự án giảm phát thải tại nước đang phát triển, khác với JI giữa các nước phát triển",
+      "Vì Đồng thực hiện (JI) dành riêng cho nước đang phát triển đầu tư vào nước phát triển",
+      "Vì Sản xuất sạch hơn là cơ chế chính thức của Nghị định thư Kyoto"
+    ],
+    "ans": 0
+  },
+  "q83": {
+    "opts": [
+      "Vì công nghệ CCS/CCUS hỗ trợ tách CO2 ở cả 3 giai đoạn: trước khi đốt, trong khi đốt và sau khi đốt nhiên liệu",
+      "Vì khí CO2 chỉ có thể tách được duy nhất ở giai đoạn sau khi đốt",
+      "Vì CCS/CCUS hoàn toàn không áp dụng cho quá trình đốt nhiên liệu"
+    ],
+    "ans": 0
+  },
+  "q84": {
+    "opts": [
+      "Vì 3 cách tiếp cận giảm thiểu BĐKH gồm giảm phát thải KNK, lưu giữ carbon và dùng NL sạch — không phải tăng cường phúc lợi xã hội",
+      "Vì lưu giữ carbon không phải là cách tiếp cận giảm thiểu BĐKH",
+      "Vì sử dụng năng lượng sạch chỉ thuộc nhóm thích ứng chứ không giảm thiểu"
+    ],
+    "ans": 0
+  },
+  "q85": {
+    "opts": [
+      "Vì Hydro xanh & Ammonia xanh thay thế nhiên liệu cho ngành nặng khó điện hóa (thép, tàu biển), còn CBAM là Thuế Carbon Biên giới",
+      "Vì CBAM là tiêu chuẩn đo bụi mịn trong không khí đô thị",
+      "Vì ngành luyện thép và tàu biển chỉ cần dùng pin mặt trời áp mái là đủ"
+    ],
+    "ans": 0
+  },
+  "q86": {
+    "opts": [
+      "Vì trong bảng 10 chỉ thị BS gốc, Ie3 (trẻ <5 tuổi không viêm phổi cấp) và Ie2 (nước sạch) phản ánh chất lượng môi trường nên xếp vào trục Phúc lợi sinh thái Ie",
+      "Vì mọi chỉ thị có nhắc đến con người hay trẻ em đều bắt buộc nằm ở trục xã hội Ih",
+      "Vì chỉ thị trẻ em dưới 5 tuổi thuộc công thức tính GDP"
+    ],
+    "ans": 0
+  },
+  "q87": {
+    "opts": [
+      "Vì nước thải chưa xử lý là chỉ tiêu nghịch biến (càng thấp càng tốt) nên S_i = (80 - 35)/(80 - 10) × 100 = 45/70 × 100 ≈ 64,29",
+      "Vì phải dùng công thức đồng biến (35 - 10)/(80 - 10) × 100 = 35,71",
+      "Vì chỉ cần lấy 100 trừ thẳng 35 là ra 65,00"
+    ],
+    "ans": 0
+  },
+  "q88": {
+    "opts": [
+      "Vì thang 4 màu PSDGI quy định Cam (40–59,9) là tiến độ chậm cần ưu tiên ngân sách & chỉnh quy hoạch, còn Đỏ (<40) là nghiêm trọng cần can thiệp khẩn cấp",
+      "Vì màu Cam và Đỏ đều biểu thị địa phương đã đạt mục tiêu 2030",
+      "Vì chỉ mức Xanh lá (80–100) mới cần chương trình can thiệp khẩn cấp"
+    ],
+    "ans": 0
+  },
+  "q89": {
+    "opts": [
+      "Vì phương pháp Ma trận trọng số (AHP) được áp dụng để gán trọng số vùng cho 145 chỉ tiêu trong Thông tư 02/2025/TT-BKHĐT",
+      "Vì AHP chỉ dùng để tính điểm cho 5 chỉ thị đơn của chỉ số LSI",
+      "Vì Thông tư 02/2025/TT-BKHĐT chỉ có đúng 10 chỉ tiêu"
+    ],
+    "ans": 0
+  },
+  "q90": {
+    "opts": [
+      "Vì Thang QLMT 10 bậc bắt đầu từ bậc 1 Không quản lý lên bậc 10 Hệ sinh thái công nghiệp, và quốc gia PTBV phải giữ trọng tâm tam giác đều 3 đỉnh",
+      "Vì bậc 1 của Thang QLMT là Hệ quản lý môi trường và quốc gia chỉ cần đứng ở đỉnh Kinh tế",
+      "Vì Thang QLMT chỉ có 3 bậc bắt đầu từ Xử lý nước thải"
+    ],
+    "ans": 0
+  },
+  "q91": {
+    "opts": [
+      "Vì chuyển NH4+ thành Nitrat (NO3-) là Nitrat hóa, còn chuyển ngược NO3- về khí N2 là Khử nitrat hóa",
+      "Vì Cố định nitơ là quá trình biến NO3- bay thành khí N2",
+      "Vì Amon hóa là quá trình chuyển hóa NH4+ thành NO3-"
+    ],
+    "ans": 0
+  },
+  "q92": {
+    "opts": [
+      "Vì khí nhà kính cho bức xạ Mặt Trời bước sóng ngắn xuyên qua xuống đất và giữ lại bức xạ nhiệt bước sóng dài phát ra từ mặt đất",
+      "Vì khí nhà kính chặn toàn bộ bức xạ bước sóng ngắn từ Mặt Trời không cho chiếu xuống đất",
+      "Vì khí nhà kính chỉ hấp thụ tia tử ngoại ở tầng bình lưu"
+    ],
+    "ans": 0
+  },
+  "q93": {
+    "opts": [
+      "Vì nấm, vi khuẩn và các động vật không xương sống phân hủy xác chết, chất thải hữu cơ thành chất vô cơ trả lại môi trường",
+      "Vì virus và thực vật xanh là nhóm sinh vật phân giải chính",
+      "Vì động vật ăn cỏ và ăn thịt làm nhiệm vụ phân hủy xác sinh vật thành muối khoáng"
+    ],
+    "ans": 0
+  },
+  "q94": {
+    "opts": [
+      "Vì giới hạn Sinh quyển bao gồm phần thạch quyển dày 2–3 km kể từ mặt đất, toàn bộ thủy quyển và khí quyển tới độ cao 10 km",
+      "Vì sinh vật chỉ sống được trên mặt đất liền chứ không sống được dưới thủy quyển",
+      "Vì Sinh quyển kéo dài sâu 10 km trong lòng đất và lên tới tận tầng nhiệt"
+    ],
+    "ans": 0
+  },
+  "q95": {
+    "opts": [
+      "Vì theo dự báo LHQ trên slide Chương 2, năm 2050 dân số đạt khoảng 9,7 tỷ người với 68% sống tại khu vực thành thị",
+      "Vì năm 2050 dân số thế giới sẽ giảm về 7,5 tỷ người và dưới 50% sống ở đô thị",
+      "Vì tỷ lệ đô thị hóa toàn cầu năm 2050 được dự báo giữ nguyên ở mức 45%"
+    ],
+    "ans": 0
+  },
+  "q96": {
+    "opts": [
+      "Vì nông nghiệp tiêu thụ 70% lượng nước ngọt toàn cầu (CN & SH 30%), còn đất cung cấp hơn 95% lượng thực phẩm cho con người",
+      "Vì công nghiệp mới là ngành tiêu thụ 70% nước ngọt và đất chỉ cung cấp 50% thực phẩm",
+      "Vì nước ngọt được chia đều 50% cho nông nghiệp và 50% cho sinh hoạt"
+    ],
+    "ans": 0
+  },
+  "q97": {
+    "opts": [
+      "Vì cả động đất cưỡng bức, mất đất canh tác và thay đổi khí hậu khu vực ĐỀU là tác động tiêu cực thật của thủy điện nên câu tìm ý sai phải chọn \"Cả 3 đáp án đều sai\"",
+      "Vì khai thác thủy điện không bao giờ gây mất đất canh tác hay thay đổi khí hậu khu vực",
+      "Vì hồ chứa thủy điện chỉ gây động đất cưỡng bức chứ không gây mất đất"
+    ],
+    "ans": 0
+  },
+  "q98": {
+    "opts": [
+      "Vì cây Trinh Nữ (mai dương) xâm lấn VQG Tràm Chim làm giảm đàn Sếu đầu đỏ, và sử dụng tài nguyên phụ thuộc cả 3 yếu tố (tri thức, KHCN, sự phong phú tài nguyên)",
+      "Vì cây Tràm bản địa là loài ngoại lai gây hại cho Sếu đầu đỏ",
+      "Vì việc sử dụng tài nguyên của con người không phụ thuộc vào trình độ tri thức và KHCN"
+    ],
+    "ans": 0
+  },
+  "q99": {
+    "opts": [
+      "Vì ONMT do xả thải nên biểu hiện nhanh và phân loại theo chất ô nhiễm, còn STMT do khai thác quá mức nên biểu hiện từ từ và phân loại theo mức độ",
+      "Vì ONMT biểu hiện từ từ theo mức độ còn STMT biểu hiện nhanh chóng theo chất ô nhiễm",
+      "Vì cả ONMT và STMT đều chỉ xử lý bằng cách ngăn chặn xả thải"
+    ],
+    "ans": 0
+  },
+  "q100": {
+    "opts": [
+      "Vì rác căn tin, thùng giấy đựng thuốc sạch và thực phẩm thừa không mang đặc tính độc hại/lây nhiễm nên là rác thường, khác với kim tiêm hay bùn xi mạ",
+      "Vì tất cả mọi vật dụng thải ra trong bệnh viện đều bắt buộc là chất thải nguy hại",
+      "Vì bùn thải xi mạ và ắc quy hỏng được xếp là rác thải sinh hoạt thông thường"
+    ],
+    "ans": 0
+  },
+  "q101": {
+    "opts": [
+      "Vì CO2 khí quyển tăng làm tăng lượng CO2 hòa tan trong nước biển gây acid hóa, đe dọa tuyệt chủng các loài có biên độ pH hẹp",
+      "Vì nồng độ CO2 giảm mạnh khiến nước biển chuyển sang tính axit ăn mòn",
+      "Vì loài có biên độ pH rộng dễ bị tuyệt chủng hơn loài có biên độ pH hẹp"
+    ],
+    "ans": 0
+  },
+  "q102": {
+    "opts": [
+      "Vì tiết kiệm nước vừa giảm điện năng/KNK cho bơm và xử lý nước (Giảm thiểu) vừa giúp ứng phó hạn hán, thiếu nước (Thích ứng)",
+      "Vì thay đổi lịch mùa vụ giúp cắt giảm trực tiếp khí CO2 từ nhà máy điện",
+      "Vì tiết kiệm nước không liên quan gì đến việc giảm phát thải khí nhà kính"
+    ],
+    "ans": 0
+  },
+  "q103": {
+    "opts": [
+      "Vì dấu chân carbon đo được cho cả 3 cấp độ (cá nhân, tổ chức, DN) với đủ 3 lợi ích DN; chăn nuôi không hợp vệ sinh là Nguyên nhân và thiếu nước sạch là Tác động BĐKH",
+      "Vì dấu chân carbon chỉ áp dụng cho quy mô quốc gia và không giúp tối ưu chi phí",
+      "Vì chăn nuôi không hợp vệ sinh là Biểu hiện còn thiếu nước sạch là Nguyên nhân BĐKH"
+    ],
+    "ans": 0
+  },
+  "q104": {
+    "opts": [
+      "Vì slide Chương 7 đặt mục tiêu hạ chì/crom cho dệt nhuộm–thuộc da–luyện kim, hạ E.coli/coliform cho SH–bệnh viện và bảo vệ đất chống mặn/phèn/tạo lớp phủ vùng núi trung du",
+      "Vì ngành dệt nhuộm và bệnh viện chỉ cần pha loãng nước thải trước khi xả ra sông",
+      "Vì mục tiêu bảo vệ đất yêu cầu san bỏ lớp phủ tự nhiên ở vùng núi trung du"
     ],
     "ans": 0
   }
@@ -3040,6 +3724,228 @@
     "chap": "Ch.7",
     "def": "Bậc cao nhất (đỉnh) của Thang quản lý môi trường — nơi chất thải và năng lượng thừa của nhà máy này làm nguyên liệu cho nhà máy khác.",
     "ex": "Khu công nghiệp sinh thái tuần hoàn nước làm mát và phế phẩm giữa các nhà máy liền kề (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_hdi",
+    "term": "Chỉ số HDI",
+    "aliases": [
+      "HDI"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Chỉ số phát triển con người (0 ≤ HDI ≤ 1) lấy con người làm trung tâm qua 3 tiêu chí: Giáo dục, Sức khỏe và Kinh tế (VN thuộc nhóm cao từ 2019).",
+    "ex": "HDI = 1 là mức lý tưởng, HDI = 0 là xã hội không có phát triển nhân văn; năm 2021 VN đạt 0,703 (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_gdpgnp",
+    "term": "GDP vs GNP",
+    "aliases": [
+      "GDP",
+      "GNP"
+    ],
+    "chap": "Ch.1-3",
+    "def": "GDP đo tổng sản phẩm hàng hóa/dịch vụ sản xuất trong lãnh thổ địa lý 1 nước; GNP đo sản phẩm do công dân nước đó tạo ra.",
+    "ex": "Nhà máy nước ngoài đặt tại VN tính vào GDP Việt Nam nhưng lợi nhuận công dân họ tính vào GNP nước họ (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_phonghoa",
+    "term": "Phong hóa vật lý",
+    "aliases": [
+      "phong hóa vật lý"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Quá trình phá vỡ đá chỉ làm thay đổi kích thước mà không làm thay đổi thành phần hóa học của đá (khác phong hóa hóa học & sinh học).",
+    "ex": "Chênh lệch nhiệt độ nóng lạnh giữa ngày và đêm làm tảng đá nứt vỡ thành nhiều mảnh nhỏ (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_thuannhiet",
+    "term": "Thuận nhiệt / Nghịch nhiệt",
+    "aliases": [
+      "Thuận nhiệt",
+      "Nghịch nhiệt"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Quy luật nhiệt độ khí quyển từ dưới lên: Đối lưu (Thuận nhiệt - lên cao lạnh) → Bình lưu (Nghịch nhiệt - nóng dần) → Trung gian (Thuận) → Nhiệt (Nghịch).",
+    "ex": "Leo lên đỉnh núi cao ở tầng Đối lưu thấy trời lạnh hơn dưới chân núi chính là thuận nhiệt (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_khoimu",
+    "term": "Khói mù quang hóa",
+    "aliases": [
+      "khói mù quang hóa"
+    ],
+    "chap": "Ch.4",
+    "def": "Hiện tượng ô nhiễm không khí do phản ứng quang hóa dưới ánh nắng, đặc trưng bởi tác động giảm tầm nhìn và gây kích thích hệ hô hấp.",
+    "ex": "Lớp sương mù đục ngầu giữa trưa nắng gắt ở thành phố đông xe cộ gây cay mắt, khó thở (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_muaaxit",
+    "term": "Mưa axit",
+    "aliases": [
+      "mưa axit"
+    ],
+    "chap": "Ch.4",
+    "def": "Hiện tượng nước mưa mang tính axit do khí quyển dư thừa SO2 và NO2 (tạo axit thứ cấp như HNO3), làm hỏng công trình, chua đất và giảm ĐDSH.",
+    "ex": "Nước mưa làm bào mòn tượng đá ngoài trời và khiến đất trồng trọt bị chua hóa (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_ccs",
+    "term": "CCS/CCUS",
+    "aliases": [
+      "CCS",
+      "CCUS"
+    ],
+    "chap": "Ch.5",
+    "def": "Công nghệ thu giữ, sử dụng và lưu trữ carbon; việc tách khí CO2 có thể thực hiện cả trước, sau và trong khi đốt nhiên liệu.",
+    "ex": "Lắp hệ thống tách CO2 ngay tại nhà máy nhiệt điện rồi bơm lưu trữ an toàn dưới tầng địa chất sâu (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_kyoto",
+    "term": "Nghị định thư Kyoto (JI & CDM)",
+    "aliases": [
+      "Nghị định thư Kyoto",
+      "CDM",
+      "Đồng thực hiện"
+    ],
+    "chap": "Ch.5",
+    "def": "Hiệp định khí hậu hiệu lực năm 1997 với 3 cơ chế: Đồng thực hiện (JI: phát triển↔phát triển), Cơ chế phát triển sạch (CDM: phát triển→đang phát triển) và Kinh doanh phát thải.",
+    "ex": "Nước phát triển tài trợ dự án năng lượng sạch tại nước đang phát triển để tính tín chỉ giảm phát thải (CDM) (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_cbam",
+    "term": "CBAM (Thuế Carbon Biên giới)",
+    "aliases": [
+      "CBAM",
+      "Thuế Carbon Biên giới"
+    ],
+    "chap": "Ch.5",
+    "def": "Cơ chế định giá/thuế carbon biên giới trong xu hướng tài chính xanh toàn cầu nhằm đánh thuế hàng nhập khẩu có cường độ phát thải cao.",
+    "ex": "Thép hoặc xi măng xuất khẩu sang châu Âu phải khai báo lượng phát thải CO2 để tính phí CBAM (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_hydro",
+    "term": "Hydro xanh & Ammonia xanh",
+    "aliases": [
+      "Hydro xanh",
+      "Ammonia xanh"
+    ],
+    "chap": "Ch.5",
+    "def": "Nhiên liệu sạch sản xuất bằng năng lượng tái tạo, là xu hướng giảm phát thải dành cho các ngành nặng khó điện hóa (thép, hóa chất, vận tải biển).",
+    "ex": "Dùng Hydro xanh thay than cốc trong luyện thép hoặc Ammonia xanh chạy tàu biển đường dài (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_psdgi",
+    "term": "PSDGI (Chuẩn hóa nghịch biến)",
+    "aliases": [
+      "PSDGI",
+      "AHP",
+      "Thông tư 02/2025/TT-BKHĐT"
+    ],
+    "chap": "Ch.6",
+    "def": "Bộ chỉ số SDGs cấp tỉnh quy về thang 0–100 (nghịch biến: (x_max - x_i)/(x_max - x_min)×100), chia 4 màu chính sách (Xanh/Vàng/Cam/Đỏ) và gán trọng số AHP cho 145 chỉ tiêu (Thông tư 02/2025/TT-BKHĐT).",
+    "ex": "Tỷ lệ nước thải chưa xử lý 35% (x_max=80, x_min=10) chuẩn hóa nghịch biến đạt 64,29 điểm (màu Vàng) (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_khihau",
+    "term": "Thời tiết vs Khí hậu (30 năm)",
+    "aliases": [
+      "Thời tiết",
+      "30 năm"
+    ],
+    "chap": "Ch.5",
+    "def": "Thời tiết là trạng thái khí quyển trong thời gian ngắn (giờ, ngày); Khí hậu là trạng thái trung bình dài hạn của thời tiết tại một khu vực trong khoảng 30 năm.",
+    "ex": "Chiều nay trời đổ mưa rào là Thời tiết; vùng cao nguyên mát mẻ quanh năm qua 30 năm là Khí hậu (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_nito4",
+    "term": "Chu trình Nitơ (4 bước)",
+    "aliases": [
+      "Nitrat hóa",
+      "Khử nitrat hóa",
+      "Cố định nitơ",
+      "Amon hóa"
+    ],
+    "chap": "Ch.1-3",
+    "def": "4 quá trình chính nhờ vi khuẩn đất: Cố định nitơ (N2→NH3), Amon hóa (xác SV→NH4+), Nitrat hóa (NH4+→NO3-) và Khử nitrat hóa (NO3-→N2).",
+    "ex": "Vi khuẩn trong đất biến xác lá cây thành NH4+, rồi chuyển thành NO3- cho rễ cây hấp thụ (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_svpg",
+    "term": "Sinh vật phân giải",
+    "aliases": [
+      "sinh vật phân giải",
+      "sinh vật phân hủy"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Nhóm sinh vật cuối chuỗi thức ăn làm nhiệm vụ phân hủy xác chết và chất thải hữu cơ thành chất vô cơ; gồm nấm, vi khuẩn và động vật không xương sống.",
+    "ex": "Nấm mốc, vi khuẩn đất và giun đất phân hủy lá rụng thành đất mùn (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_sinhquyen",
+    "term": "Giới hạn Sinh quyển",
+    "aliases": [
+      "Sinh quyển",
+      "Biosphere"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Toàn bộ thế giới sinh vật và môi trường bao quanh: tồn tại ở phần thạch quyển dày 2–3 km kể từ mặt đất, toàn bộ thủy quyển và khí quyển tới độ cao 10 km.",
+    "ex": "Mọi hệ sinh thái trên đất liền, dưới đại dương và trong tầng không khí thấp dưới 10 km (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_hunk",
+    "term": "Hiệu ứng nhà kính (bước sóng ngắn/dài)",
+    "aliases": [
+      "bước sóng ngắn",
+      "bước sóng dài",
+      "Hiệu ứng nhà kính"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Cơ chế tại tầng Đối lưu: khí nhà kính cho bức xạ Mặt Trời bước sóng ngắn đi qua và giữ lại bức xạ nhiệt hồng ngoại bước sóng dài (tự nhiên có lợi cho Trái Đất).",
+    "ex": "Giống nhà kính trồng rau hay ô tô đóng kín cửa đỗ ngoài nắng giữ hơi ấm bên trong (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_phanhach",
+    "term": "Phản ứng phân hạch (U-235)",
+    "aliases": [
+      "phân hạch",
+      "U-235"
+    ],
+    "chap": "Ch.1-3",
+    "def": "Phản ứng hạt nhân bắn nơtron vào hạt nhân nguyên tử Uranium-235 tách đôi giải phóng nhiệt năng lớn dùng để phát điện (năng lượng không tái tạo & có giới hạn).",
+    "ex": "Lò phản ứng nhà máy điện hạt nhân dùng thanh nhiên liệu U-235 để đun sôi nước quay tuabin (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_hdmb",
+    "term": "Chất hoạt động bề mặt",
+    "aliases": [
+      "chất hoạt động bề mặt"
+    ],
+    "chap": "Ch.4",
+    "def": "Chỉ tiêu ô nhiễm (gắn với dầu mỡ khoáng) trong nước thải sinh hoạt phát sinh chủ yếu từ xà phòng giặt, nước rửa chén bát và sữa tắm.",
+    "ex": "Bọt xà phòng trắng xóa nổi trên kênh rạch nơi xả nước giặt giũ sinh hoạt (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_acidbien",
+    "term": "Acid hóa đại dương",
+    "aliases": [
+      "acid hóa đại dương",
+      "acid hóa",
+      "biên độ pH hẹp"
+    ],
+    "chap": "Ch.5",
+    "def": "Hiện tượng gia tăng CO2 khí quyển làm tăng lượng CO2 hòa tan trong nước biển, giảm pH đại dương và đe dọa tuyệt chủng các loài có biên độ pH hẹp.",
+    "ex": "San hô và sinh vật vỏ đá vôi khó tạo vỏ và chết dần khi nước biển tăng tính axit (Ví dụ minh họa)."
+  },
+  {
+    "id": "g_sxsach",
+    "term": "Sản xuất sạch hơn & Mục tiêu chất ô nhiễm (Ch.7)",
+    "aliases": [
+      "Sản xuất sạch hơn",
+      "E.coli",
+      "coliform"
+    ],
+    "chap": "Ch.7",
+    "def": "Giải pháp hạ BOD/COD/SS trong nước thải công nghiệp; đồng thời ngành dệt nhuộm/thuộc da/luyện kim hạ chì, crom và SH/bệnh viện hạ E.coli, coliform; bảo vệ đất giảm mặn/phèn, tạo lớp phủ trung du.",
+    "ex": "Tối ưu quy trình nhuộm vải để giảm xả crom và hóa chất độc ngay tại xưởng thay vì chỉ xử lý cuối ống (Ví dụ minh họa)."
   }
 ];
 
@@ -3448,7 +4354,12 @@
       f16: 'v_cc3', f17: 'v_ccact', f18: 'v_ccact', f19: 'v_lsi', f20: 'v_bs',
       f21: 'v_bs', f22: 'v_bs', f23: 'v_qlmt', f24: 'v_qlmt', f25: 'v_qlmt',
       f26: 'v_3sys', f27: 'v_pyramid', f28: 'v_num4', f29: 'v_pyramid', f30: 'v_invasive',
-      f31: 'v_ccact', f32: 'v_qlmt'
+      f31: 'v_ccact', f32: 'v_qlmt',
+      f33: 'v_atmo', f34: 'v_3sys', f35: 'v_3sys', f36: 'v_econ',
+      f37: 'v_water5r', f38: 'v_water5r', f39: 'v_ccact', f40: 'v_ccact',
+      f41: 'v_bs', f42: 'v_sdg3', f43: 'v_sdg3', f44: 'v_qlmt',
+      f45: 'v_atmo', f46: 'v_flow', f47: 'v_econ', f48: 'v_water5r',
+      f49: 'v_water5r', f50: 'v_cc3'
     };
 
     function getVisualForMcq(q) {
@@ -4448,7 +5359,27 @@
       { id: 'f29', cat: 'Ch.1-3', trapCat: true, q: 'Mô hình Kim tự tháp giải pháp năng lượng (3 tầng từ đáy lên đỉnh)?', a: 'Đáy: Tiết kiệm năng lượng → Giữa: Sử dụng năng lượng hiệu quả → Đỉnh: Phát triển năng lượng tái tạo.', trap: 'Đáp án đúng phải đủ cả 3 vế!' },
       { id: 'f30', cat: 'Ch.1-3', trapCat: false, q: '3 đặc điểm nhận diện Sinh vật ngoại lai xâm hại?', a: '1. Biên độ sinh thái rộng; 2. Phát tán nhanh; 3. Khả năng cạnh tranh lớn.', trap: 'Từ khóa bắt đáp án nhanh Chương 3.' },
       { id: 'f31', cat: 'Ch.5', trapCat: true, q: 'Quy tắc NET ZERO (Phát thải ròng bằng 0) cho phép mua tối đa bao nhiêu tín chỉ carbon?', a: 'Cắt giảm tối thiểu 90% phát thải thực tế, chỉ được mua tín chỉ bù đắp tối đa 10% (VD: 50.000 tấn → tối đa 5.000 tấn).', trap: 'Không phải 0% và cũng không phải 50%!' },
-      { id: 'f32', cat: 'Ch.7', trapCat: false, q: 'Đỉnh cao nhất của Thang quản lý môi trường (Chương 7) là gì?', a: 'Hệ sinh thái công nghiệp (tuần hoàn chất thải và năng lượng giữa các doanh nghiệp).', trap: 'Cao hơn Hệ quản lý môi trường và Giám sát/Kiểm toán.' }
+      { id: 'f32', cat: 'Ch.7', trapCat: false, q: 'Đỉnh cao nhất của Thang quản lý môi trường (Chương 7) là gì?', a: 'Hệ sinh thái công nghiệp (tuần hoàn chất thải và năng lượng giữa các doanh nghiệp).', trap: 'Cao hơn Hệ quản lý môi trường và Giám sát/Kiểm toán.' },
+      // === GÓI 20% NÂNG CẤP 9–10 ĐIỂM (f33 - f44) ===
+      {"id": "f33", "cat": "Ch.1-3", "trapCat": true, "tier": "10", "q": "Quy luật Thuận/Nghịch nhiệt 4 tầng khí quyển (dưới → trên) & độ cao Ozon cực đại?", "a": "Đối lưu (Thuận nhiệt) → Bình lưu (Nghịch nhiệt, O3 cực đại ở 20–30 km) → Trung gian (Thuận nhiệt) → Nhiệt (Nghịch nhiệt).", "trap": "Bẫy: Thuận – Nghịch – Thuận – Nghịch xen kẽ, bắt đầu bằng Thuận nhiệt!"},
+      {"id": "f34", "cat": "Ch.1-3", "trapCat": false, "tier": "10", "q": "4 Chức năng của môi trường & phân biệt 3 dạng phong hóa hình thành đất?", "a": "4 chức năng: Không gian sống; Cung cấp tài nguyên; Chứa đựng chất thải; Lưu trữ thông tin. Phong hóa vật lý: chỉ đổi kích thước, không đổi thành phần đá (khác hóa học/sinh học).", "trap": "San lấp rừng ngập mặn/bãi bồi → tổn hại trực tiếp chức năng Không gian sống."},
+      {"id": "f35", "cat": "Ch.1-3", "trapCat": false, "tier": "10", "q": "Chỉ số HDI (khoảng giá trị, 3 tiêu chí) & phân biệt GDP với GNP?", "a": "0 ≤ HDI ≤ 1 (3 tiêu chí: Giáo dục, sức khỏe, kinh tế; VN thuộc nhóm cao từ 2019, năm 2021 đạt 0,703). GDP tính theo lãnh thổ địa lý; GNP tính theo công dân quốc gia.", "trap": "Đừng tráo GDP (địa lý) với GNP (quốc tịch công dân)."},
+      {"id": "f36", "cat": "Ch.1-3", "trapCat": true, "tier": "10", "q": "Cách mạng Xanh vs Nông nghiệp 4.0 & 2 con số vàng của Du lịch / ĐDSH?", "a": "CM Xanh (1950–60): giống lùn, hóa chất, mất ĐDSH (KHÔNG canh tác hữu cơ). NN 4.0: IoT, AI, Drone. Du lịch: 70% rác biển từ du lịch ven biển. ĐDSH: 1/8 triệu loài nguy cơ tuyệt chủng; VN hạng 16 (16% số loài).", "trap": "Quy hoạch điện 2030→2045: Nhiệt điện khí TĂNG (19%→24%), chỉ Than & Thủy điện giảm!"},
+      {"id": "f37", "cat": "Ch.4", "trapCat": true, "tier": "10", "q": "Bảng 7 mã nhựa truyền thống (1–7) & Bẫy quảng cáo nhựa Bio-based vs Biodegradable?", "a": "1-PET, 2-HDPE, 3-PVC (chứa Clo, đốt độc), 4-LDPE, 5-PP (chịu nhiệt microwave), 6-PS (xốp), 7-OTHER (có thể chứa BPA). Bio-based (gốc thực vật) KHÔNG đồng nghĩa Biodegradable (phân hủy sinh học).", "trap": "PLA (từ tinh bột ngô/sắn) và PHA (vi khuẩn tích tụ) thỏa mãn cả 2 điều kiện."},
+      {"id": "f38", "cat": "Ch.4", "trapCat": true, "tier": "10", "q": "Phân biệt Mưa axit vs Khói mù quang hóa & Bước 4–5 xử lý nước thải?", "a": "Mưa axit (SO2, NO2; HNO3 là chất thứ cấp): hỏng công trình, chua đất, giảm ĐDSH. Khói mù quang hóa: giảm tầm nhìn & kích thích hệ hô hấp. Xử lý nước thải: B4 Lọc tinh (UF, MF) → B5 Khử trùng (UV, ozone, clo).", "trap": "Theo đề Online 2, \"kích thích hệ hô hấp\" thuộc Khói mù quang hóa, KHÔNG chọn cho mưa axit."},
+      {"id": "f39", "cat": "Ch.5", "trapCat": true, "tier": "10", "q": "Bảng 4 tiêu chí so sánh Trung hòa Carbon vs Net Zero & giai đoạn tách CO2 trong CCS/CCUS?", "a": "Trung hòa Carbon: chỉ CO2, KHÔNG bắt buộc cắt giảm, mua tín chỉ bù. Net Zero: tất cả KNK, bắt buộc cắt 90–95% toàn chuỗi cung ứng (chỉ bù 5–10% vĩnh viễn). CCS/CCUS: tách CO2 cả trước, sau và trong khi đốt.", "trap": "Trung hòa Carbon không bắt buộc cắt giảm trực tiếp; CO2 không thể tạo nguyên liệu hóa thạch mới."},
+      {"id": "f40", "cat": "Ch.5", "trapCat": true, "tier": "10", "q": "3 Cơ chế Nghị định thư Kyoto (1997), CBAM, Hydro xanh & Thời tiết vs Khí hậu?", "a": "Kyoto (1997, giảm về mức 1990 cho 2008–2012): (1) JI (nước phát triển ↔ phát triển), (2) CDM (phát triển → đang phát triển), (3) Kinh doanh phát thải. Hydro xanh/Ammonia xanh cho ngành khó điện hóa; CBAM = Thuế Carbon Biên giới. Khí hậu xét trung bình dài hạn (~30 năm), khác Thời tiết (ngắn hạn).", "trap": "\"Sản xuất sạch hơn\" KHÔNG phải 1 trong 3 cơ chế của Nghị định thư Kyoto."},
+      {"id": "f41", "cat": "Ch.6", "trapCat": true, "tier": "10", "q": "10 chỉ thị đơn của Thước đo BS (IUCN 1994) — Bẫy nào nằm ở trục Sinh thái Ie?", "a": "Ih (Xã hội): BHYT, thu nhập ngoài ăn uống, >15t biết chữ, không phạm pháp, nữ/nam cán bộ xã. Ie (Sinh thái): đất sạch, hộ dùng nước sạch (Ie2), trẻ <5t không viêm phổi cấp (Ie3), cây/con bản địa, đất dùng hợp lý.", "trap": "Cực dễ nhầm Ie2 (nước sạch) và Ie3 (trẻ <5 tuổi không viêm phổi cấp) sang Phúc lợi xã hội Ih!"},
+      {"id": "f42", "cat": "Ch.6", "trapCat": true, "tier": "10", "q": "Công thức chuẩn hóa PSDGI (Đồng biến vs Nghịch biến) & Thang 4 màu chính sách?", "a": "Đồng biến: (x_i - x_min)/(x_max - x_min)×100. Nghịch biến (càng thấp càng tốt): (x_max - x_i)/(x_max - x_min)×100. 4 màu: 80–100 Xanh lá (duy trì); 60–79.9 Vàng (rà soát); 40–59.9 Cam (ưu tiên ngân sách/quy hoạch); <40 Đỏ (can thiệp khẩn cấp).", "trap": "Chỉ tiêu nghịch biến (VD: nước thải chưa xử lý) phải lấy x_max trừ x_i trên tử!"},
+      {"id": "f43", "cat": "Ch.6", "trapCat": false, "tier": "10", "q": "3 Phương pháp toán học & thống kê đánh giá định lượng SDGs tại Việt Nam?", "a": "1. Điểm số Tổng hợp (SDG Index Score, quy về thang 0–100); 2. Ma trận Trọng số (AHP — áp dụng cho 145 chỉ tiêu trong Thông tư 02/2025/TT-BKHĐT); 3. Bộ thẻ điểm (Scorecard) ESG cho doanh nghiệp.", "trap": "Nhớ đúng cặp: AHP ↔ 145 chỉ tiêu trong Thông tư 02/2025/TT-BKHĐT."},
+      {"id": "f44", "cat": "Ch.7", "trapCat": false, "tier": "10", "q": "Thang quản lý môi trường 10 bậc (đáy → đỉnh) & Tam giác cân bằng phát triển?", "a": "10 bậc: 1 Không QL → 2 Thải bỏ → 3 XL nước thải → 4 XL chất thải → 5 Bảo tồn nước → 6 Bảo tồn NL → 7 Giảm thải & ngăn ngừa ON → 8 Giám sát & kiểm toán → 9 Hệ QLMT → 10 Hệ sinh thái CN. Quốc gia PTBV giữ trọng tâm tam giác đều Kinh tế – MT – XH.", "trap": "Bậc 1 là \"Không quản lý\", bậc 10 là \"Hệ sinh thái công nghiệp\" (không phải bậc 9 Hệ QLMT)."},
+      // === GÓI VÉT 5% CUỐI CÙNG (f45 - f50) ===
+      {"id": "f45", "cat": "Ch.1-3", "trapCat": true, "tier": "10", "pack": "final", "q": "Giới hạn Sinh quyển, cơ chế bước sóng Hiệu ứng nhà kính & nhóm Sinh vật phân giải?", "a": "Sinh quyển: thạch quyển dày 2–3 km, toàn bộ thủy quyển & khí quyển cao 10 km. Hiệu ứng NK (tầng Đối lưu): cho bước sóng NGẮN qua, giữ bước sóng DÀI (tự nhiên có lợi). SV phân giải: nấm, vi khuẩn, động vật không xương sống.", "trap": "Đừng đảo ngược bước sóng dài/ngắn và đừng chọn \"nấm, virus, giun\" cho SV phân giải!"},
+      {"id": "f46", "cat": "Ch.1-3", "trapCat": true, "tier": "10", "pack": "final", "q": "4 quá trình chính trong Chu trình tuần hoàn Nitơ (nhờ vi khuẩn đất)?", "a": "1. Cố định nitơ (N2 → NH3); 2. Amon hóa (xác SV, chất thải → NH4+); 3. Nitrat hóa (NH4+ → NO3-); 4. Khử nitrat hóa (NO3- → N2).", "trap": "Rất hay nhầm chiều Nitrat hóa (tạo NO3-) với Khử nitrat hóa (từ NO3- trả về khí N2)."},
+      {"id": "f47", "cat": "Ch.1-3", "trapCat": true, "tier": "10", "pack": "final", "q": "Bộ mốc 2050, Nước 70/30, Đất >95%, Hóa thạch, Phân hạch U-235 & Case Tràm Chim?", "a": "2050: 9,7 tỷ người, 68% đô thị. Nước ngọt: 70% Nông nghiệp / 30% CN-SH (>2 tỷ người thiếu nước ở Châu Á, Châu Phi). Đất: >95% thực phẩm. Than 300tr năm; Dầu/Khí 50–100tr năm; Hạt nhân: phân hạch U-235. Cây Trinh Nữ (mai dương) xâm lấn VQG Tràm Chim làm giảm Sếu đầu đỏ.", "trap": "Bẫy Online 1 thủy điện: cả động đất cưỡng bức, mất đất canh tác, đổi khí hậu khu vực ĐỀU đúng → tìm câu sai chọn \"Cả 3 đáp án đều sai\"."},
+      {"id": "f48", "cat": "Ch.4", "trapCat": true, "tier": "10", "pack": "final", "q": "Bảng 5 tiêu chí phân biệt ONMT vs STMT & nguồn nước thải sinh hoạt?", "a": "ONMT: do xả thải, biểu hiện NHANH, lệch QCVN/TCVN, phân loại theo CHẤT gây ô nhiễm. STMT: do khai thác quá mức, biểu hiện TỪ TỪ, giảm cả chất & lượng, phân loại theo MỨC ĐỘ, khắc phục bằng quy hoạch khai thác. Xà phòng/nước rửa chén sinh chất hoạt động bề mặt.", "trap": "Cực dễ đảo cặp: ONMT = nhanh/theo chất | STMT = từ từ/theo mức độ."},
+      {"id": "f49", "cat": "Ch.4", "trapCat": true, "tier": "10", "pack": "final", "q": "4 đặc tính nhận biết CTNH & tách rác thường vs CTNH ở bệnh viện / KCN?", "a": "4 đặc tính CTNH: Dễ cháy/nổ; Ăn mòn (pH ≤ 2 hoặc ≥ 12.5); Độc tính (chì, thủy ngân, cadimi, asen, Dioxin, PCB); Lây nhiễm. Rác thường: rác căn tin, thùng giấy thuốc, thực phẩm thừa. CTNH: kim tiêm, dao mổ, mẫu bệnh phẩm, dược phẩm hết hạn, bùn xi mạ/dệt nhuộm, giẻ dầu mỡ, vỏ thùng sơn, ắc quy hỏng.", "trap": "Đừng thấy chữ \"ở bệnh viện\" mà gom cả rác căn tin, thùng giấy đựng thuốc vào CTNH!"},
+      {"id": "f50", "cat": "Ch.5", "trapCat": false, "tier": "10", "pack": "final", "q": "Acid hóa đại dương, Dùng nước tiết kiệm, Dấu chân C & Mục tiêu chất ô nhiễm Ch.7?", "a": "Acid hóa đại dương: CO2 tăng → CO2 hòa tan tăng → đe dọa loài biên độ pH hẹp. Dùng nước tiết kiệm = Vừa Giảm thiểu vừa Thích ứng. Dấu chân C: 3 cấp độ (cá nhân, tổ chức, DN) & 3 lợi ích DN. Ch.7: Dệt nhuộm/thuộc da hạ chì, crom; SH/BV hạ E.coli, coliform; Đất giảm mặn/phèn, tạo lớp phủ trung du.", "trap": "\"Chăn nuôi không hợp vệ sinh\" = Nguyên nhân BĐKH; \"Thiếu nước sạch\" = Tác động BĐKH."}
     ];
 
     let flashFilter = 'DUE', filteredCards = [], flashIdx = 0, isFlipped = false, fcSwiped = 0, fcTransitioning = false, fcChangeTimer = null;
@@ -4458,7 +5389,7 @@
     function isDue(c) { const s = appState.srs[c.id]; return !s || s.due <= Date.now(); }
 
     function initFlashcards() {
-      const cats = ['DUE', 'ALL', 'Ch.1-3', 'Ch.4', 'Ch.5', 'Ch.6', 'Ch.7', 'Lỗi sai cũ'];
+      const cats = ['DUE', 'FINAL5', 'TIER10', 'ALL', 'Ch.1-3', 'Ch.4', 'Ch.5', 'Ch.6', 'Ch.7', 'Lỗi sai cũ'];
       document.getElementById('flash-filters').innerHTML = cats.map(c => `<button onclick="setFlashFilter('${c}')" data-fcat="${c}" class="fc-filter-btn btn btn-sm"></button>`).join('');
       setFlashFilter('DUE');
       const el = document.querySelector('.flashcard-container');
@@ -4478,6 +5409,8 @@
       fcTransitioning = false;
       flashFilter = cat;
       if (cat === 'ALL') filteredCards = [...FLASHCARDS];
+      else if (cat === 'FINAL5') filteredCards = FLASHCARDS.filter(c => c.pack === 'final');
+      else if (cat === 'TIER10') filteredCards = FLASHCARDS.filter(c => c.tier === '10');
       else if (cat === 'DUE') filteredCards = FLASHCARDS.filter(isDue).sort((a, b) => ((appState.srs[b.id] || {}).miss || 0) - ((appState.srs[a.id] || {}).miss || 0));
       else if (cat === 'Lỗi sai cũ') filteredCards = FLASHCARDS.filter(c => c.trapCat);
       else filteredCards = FLASHCARDS.filter(c => c.cat === cat);
@@ -4512,7 +5445,7 @@
       document.getElementById('flash-stats').textContent = `Đã thuộc: ${masteredCount} / ${FLASHCARDS.length} • Đến hạn: ${FLASHCARDS.filter(isDue).length}`;
       document.querySelectorAll('.fc-filter-btn').forEach(b => {
         const c = b.dataset.fcat;
-        b.textContent = c === 'ALL' ? 'Tất cả' : c === 'DUE' ? `⏰ Đến hạn (${FLASHCARDS.filter(isDue).length})` : c;
+        b.textContent = c === 'ALL' ? `Tất cả (${FLASHCARDS.length})` : c === 'FINAL5' ? `🎯 Vét 5% (${FLASHCARDS.filter(x => x.pack === 'final').length})` : c === 'TIER10' ? `🌟 Gói 10đ (${FLASHCARDS.filter(x => x.tier === '10').length})` : c === 'DUE' ? `⏰ Đến hạn (${FLASHCARDS.filter(isDue).length})` : c;
         b.className = 'fc-filter-btn btn btn-sm ' + (c === flashFilter ? 'btn-primary' : 'btn-soft');
       });
       document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', isFlipped);
@@ -4529,7 +5462,7 @@
         return;
       }
       const card = filteredCards[flashIdx];
-      document.getElementById('fc-tag').textContent = card.cat + (card.trapCat ? ' • ⚠️ Bẫy' : '');
+      document.getElementById('fc-tag').textContent = card.cat + (card.pack === 'final' ? ' • 🎯 Vét 5%' : card.tier === '10' ? ' • 🌟 Gói 10đ' : '') + (card.trapCat ? ' • ⚠️ Bẫy' : '');
       document.getElementById('fc-counter').textContent = `${flashIdx + 1} / ${filteredCards.length}`;
       document.getElementById('fc-front').textContent = card.q;
       document.getElementById('fc-back').textContent = card.a;
@@ -4676,7 +5609,48 @@
       { cat: 'Ch.7', q: 'Công cụ Luật pháp – Chính sách trong quản lý môi trường bao gồm:', opts: ['Văn bản luật quốc tế, luật quốc gia, văn bản dưới luật, kế hoạch và chính sách MT', 'Thuế môi trường, phí xả thải và ký quỹ', 'ĐTM, quan trắc và xử lý chất thải', 'Tuyên truyền, giáo dục cộng đồng'], ans: 0, exp: 'Luật pháp – Chính sách gồm hệ thống văn bản luật quốc tế, luật quốc gia, văn bản dưới luật và các chiến lược/kế hoạch MT.' },
       { cat: 'Ch.7', q: 'Công cụ Kinh tế trong quản lý môi trường tác động trực tiếp vào yếu tố nào?', opts: ['Thu nhập bằng tiền (chi phí/lợi nhuận) của hoạt động sản xuất kinh doanh', 'Chỉ kiểm soát kỹ thuật tại cửa xả', 'Chỉ vận động doanh nghiệp tự nguyện', 'Thay thế hoàn toàn pháp luật'], ans: 0, exp: 'Công cụ kinh tế đánh trực tiếp vào chi phí và lợi nhuận bằng tiền để khuyến khích giảm phát thải.' },
       { cat: 'Ch.7', q: 'Theo xu hướng quản lý môi trường tại Việt Nam (Chương 7), chất thải nguy hại và chất thải bệnh viện phải được xử lý thế nào?', opts: ['Chôn lấp chung với rác sinh hoạt', 'Phải thu gom và xử lý riêng', 'Chỉ cần tái chế toàn bộ', 'Pha loãng trước khi xả thải'], ans: 1, exp: 'Chất thải nguy hại và chất thải y tế/bệnh viện bắt buộc phải phân loại, thu gom và xử lý riêng biệt.' },
-      { cat: 'Ch.7', q: 'Đặc trưng cốt lõi của Công cụ quản lý môi trường (Mục 1.6 slide Chương 7) là:', opts: ['Tổng hợp các biện pháp hoạt động về luật, chính sách, kinh tế, kỹ thuật, xã hội nhằm bảo vệ môi trường và phát triển kinh tế, xã hội', 'Chỉ bao gồm các quy định xử phạt hành chính của cơ quan nhà nước', 'Chỉ áp dụng các thiết bị quan trắc tự động tại nhà máy', 'Thay thế hoàn toàn luật bảo vệ môi trường bằng tự nguyện cộng đồng'], ans: 0, exp: 'Đặc trưng công cụ QLMT là sự tổng hợp đồng bộ các biện pháp luật, chính sách, kinh tế, kỹ thuật và xã hội để BVMT và phát triển KT-XH.' }
+      { cat: 'Ch.7', q: 'Đặc trưng cốt lõi của Công cụ quản lý môi trường (Mục 1.6 slide Chương 7) là:', opts: ['Tổng hợp các biện pháp hoạt động về luật, chính sách, kinh tế, kỹ thuật, xã hội nhằm bảo vệ môi trường và phát triển kinh tế, xã hội', 'Chỉ bao gồm các quy định xử phạt hành chính của cơ quan nhà nước', 'Chỉ áp dụng các thiết bị quan trắc tự động tại nhà máy', 'Thay thế hoàn toàn luật bảo vệ môi trường bằng tự nguyện cộng đồng'], ans: 0, exp: 'Đặc trưng công cụ QLMT là sự tổng hợp đồng bộ các biện pháp luật, chính sách, kinh tế, kỹ thuật và xã hội để BVMT và phát triển KT-XH.' },
+      // === GÓI 20% NÂNG CẤP 9–10 ĐIỂM (q66 - q90) ===
+      {"cat": "Ch.1-3", "tier": "10", "q": "Sự biến đổi nhiệt độ theo độ cao trong 4 tầng khí quyển từ dưới lên trên (Đối lưu → Bình lưu → Trung gian → Nhiệt) theo đúng thứ tự là:", "opts": ["Nghịch nhiệt → Thuận nhiệt → Nghịch nhiệt → Thuận nhiệt", "Thuận nhiệt → Nghịch nhiệt → Thuận nhiệt → Nghịch nhiệt", "Thuận nhiệt → Thuận nhiệt → Nghịch nhiệt → Nghịch nhiệt", "Nghịch nhiệt → Nghịch nhiệt → Thuận nhiệt → Thuận nhiệt"], "ans": 1, "exp": "Từ dưới lên trên: Đối lưu (Thuận nhiệt: lên cao giảm) → Bình lưu (Nghịch nhiệt: O3 hấp thụ UV làm tăng) → Trung gian (Thuận nhiệt) → Nhiệt (Nghịch nhiệt)."},
+      {"cat": "Ch.1-3", "tier": "10", "q": "Trong tầng bình lưu, nồng độ khí Ozon (O3) đạt mức tối đa ở khoảng độ cao nào?", "opts": ["10 – 15 km", "15 – 20 km", "20 – 30 km", "30 – 50 km"], "ans": 2, "exp": "Theo slide Chương 1 & Bài tập 1, nồng độ Ozon trong tầng bình lưu tập trung tối đa ở độ cao 20 – 30 km."},
+      {"cat": "Ch.1-3", "tier": "10", "q": "CHỌN ĐÁP ÁN KHÔNG ĐÚNG: Cân bằng trong hệ sinh thái được tự điều chỉnh thông qua:", "opts": ["Tốc độ dòng năng lượng đi qua hệ", "Tính đa dạng sinh học của hệ", "Khả năng tiến hóa của sinh vật", "Tốc độ chuyển hóa vật chất bên trong hệ"], "ans": 2, "exp": "Hệ sinh thái tự điều chỉnh cân bằng qua 3 cơ chế: tốc độ dòng năng lượng, tính đa dạng sinh học và tốc độ chuyển hóa vật chất (không phải khả năng tiến hóa)."},
+      {"cat": "Ch.1-3", "tier": "10", "q": "Một dự án khu công nghiệp san lấp 500 ha bãi bồi rừng ngập mặn làm mất nơi sinh sản của thủy sản tự nhiên. Chức năng nào của môi trường bị tổn hại trực tiếp nhất ở giai đoạn đầu?", "opts": ["Cung cấp không gian sống cho con người và các loài sinh vật", "Chứa đựng và phân hủy chất thải vận hành nhà máy", "Lưu trữ và cung cấp thông tin lịch sử địa chất", "Cung cấp năng lượng mặt trời cho sản xuất"], "ans": 0, "exp": "4 chức năng môi trường: Không gian sống, Cung cấp tài nguyên, Chứa đựng chất thải, Lưu trữ thông tin. San lấp bãi bồi/rừng ngập mặn phá hủy trực tiếp chức năng Không gian sống."},
+      {"cat": "Ch.1-3", "tier": "10", "q": "Trong sự hình thành đất, quá trình phong hóa nào chỉ làm thay đổi kích thước mà không làm thay đổi thành phần hóa học của đá?", "opts": ["Phong hóa hóa học", "Phong hóa vật lý", "Phong hóa sinh học", "Phong hóa hữu cơ"], "ans": 1, "exp": "Phong hóa vật lý (như co giãn nhiệt ngày đêm) chỉ làm nứt vỡ kích thước đá mà không đổi thành phần hóa học; phong hóa hóa học/sinh học làm biến đổi thành phần đá."},
+      {"cat": "Ch.1-3", "tier": "10", "q": "Chỉ số phát triển con người HDI (0 ≤ HDI ≤ 1) đánh giá dựa trên 3 tiêu chí nào, và GDP khác GNP ở điểm cốt lõi nào?", "opts": ["Giáo dục, sức khỏe, kinh tế; GDP tính theo lãnh thổ địa lý, GNP tính theo công dân quốc gia", "Y tế, giáo dục, thể chế chính trị; GDP tính theo công dân, GNP tính theo lãnh thổ địa lý", "Học vấn, kinh tế, chính trị; GDP và GNP hoàn toàn giống nhau", "Tuổi thọ, dân số, tỷ lệ rừng; GDP chỉ tính nông nghiệp, GNP chỉ tính công nghiệp"], "ans": 0, "exp": "HDI đánh giá 3 chiều: Giáo dục (số năm đi học), Sức khỏe (tuổi thọ) và Kinh tế (GNI/người). GDP đo sản lượng trong lãnh thổ địa lý, còn GNP đo sản lượng do công dân nước đó tạo ra."},
+      {"cat": "Ch.1-3", "tier": "10", "q": "CHỌN ĐÁP ÁN KHÔNG ĐÚNG: Phương pháp nào sau đây KHÔNG được sử dụng trong cuộc Cách mạng Xanh (thập niên 1950–1960)?", "opts": ["Sử dụng giống mới năng suất cao, thân lùn, ngắn ngày", "Áp dụng hệ thống tưới tiêu chủ động", "Tăng cường cơ giới hóa và sử dụng phân bón, thuốc hóa học", "Áp dụng phương pháp canh tác hữu cơ bền vững"], "ans": 3, "exp": "Cách mạng Xanh dựa trên giống lai, tưới tiêu, cơ giới hóa và hóa chất nông nghiệp (gây xói mòn đất, mất ĐDSH do độc canh); canh tác hữu cơ KHÔNG thuộc Cách mạng Xanh."},
+      {"cat": "Ch.1-3", "tier": "10", "q": "Theo số liệu slide Chương 2 về tác động của du lịch lên môi trường, tỷ lệ rác thải biển đến từ hoạt động du lịch ven biển chiếm khoảng bao nhiêu?", "opts": ["30%", "50%", "70%", "90%"], "ans": 2, "exp": "Slide Chương 2: Du lịch đóng góp 6–8% GDP toàn cầu, nhưng có 8 triệu tấn nhựa đổ ra biển/năm và 70% rác biển đến từ du lịch ven biển."},
+      {"cat": "Ch.1-3", "tier": "10", "q": "Theo bảng quy hoạch cơ cấu nguồn điện Việt Nam giai đoạn 2030 → 2045 (slide Chương 3), ngoài Điện gió và Điện mặt trời, nguồn điện nào sau đây có xu hướng TĂNG tỷ trọng?", "opts": ["Nhiệt điện than (28% → 18%)", "Nhiệt điện khí (19% → 24%)", "Thủy điện (18% → 9%)", "Nhập khẩu điện (5% → 2%)"], "ans": 1, "exp": "Giai đoạn 2030 → 2045: Nhiệt điện khí tăng (19% → 24%) và Thủy điện tích năng tăng (1% → 3%); còn Than, Thủy điện và Nhập khẩu điện đều giảm."},
+      {"cat": "Ch.1-3", "tier": "10", "q": "Báo cáo Đánh giá toàn cầu về ĐDSH năm 2019 cảnh báo bao nhiêu loài trên tổng số loài của Trái Đất có nguy cơ tuyệt chủng, và Việt Nam xếp hạng bao nhiêu toàn cầu về ĐDSH?", "opts": ["1 triệu / 8 triệu loài; Việt Nam xếp hạng 16 (sở hữu 16% số loài)", "2 triệu / 10 triệu loài; Việt Nam xếp hạng 10 (sở hữu 10% số loài)", "500 nghìn / 5 triệu loài; Việt Nam xếp hạng 20 (sở hữu 5% số loài)", "1 triệu / 12 triệu loài; Việt Nam xếp hạng 12 (sở hữu 12% số loài)"], "ans": 0, "exp": "Báo cáo 2019: 1 triệu / 8 triệu loài đứng bên bờ tuyệt chủng. Việt Nam sở hữu khoảng 16% số loài thế giới và xếp hạng 16 toàn cầu về đa dạng tài nguyên sinh vật."},
+      {"cat": "Ch.4", "tier": "10", "q": "Trong bảng 7 mã nhựa truyền thống (1–7), loại nhựa chịu nhiệt tốt dùng cho hộp quay lò vi sóng và loại nhựa chứa Clo khó tái chế, dễ sinh khí độc khi đốt lần lượt là:", "opts": ["1-PET và 4-LDPE", "5-PP và 3-PVC", "6-PS và 2-HDPE", "7-OTHER và 1-PET"], "ans": 1, "exp": "5-PP (Polypropylene) chịu nhiệt tốt dùng cho hộp microwave; 3-PVC (Polyvinyl Chloride) chứa Clo, khó tái chế và phát thải khí độc khi đốt."},
+      {"cat": "Ch.4", "tier": "10", "q": "Một hãng đồ uống quảng cáo \"Chai nhựa Bio-PET 100% nguồn gốc thực vật nên tự phân hủy hoàn toàn ngoài tự nhiên sau 6 tháng\". Quảng cáo này sai cốt lõi ở điểm nào?", "opts": ["Đánh tráo khái niệm giữa Bio-based (nguồn gốc sinh học) và Biodegradable (phân hủy sinh học)", "Bio-PET không thể sản xuất từ nguyên liệu thực vật", "Nhựa sinh học hoàn toàn không thể tái chế được", "Thời gian phân hủy của PET là 1 tháng chứ không phải 6 tháng"], "ans": 0, "exp": "Nhựa có nguồn gốc thực vật (Bio-based) không đồng nghĩa với có khả năng tự phân hủy sinh học (Biodegradable). Bio-PET và Bio-PE có cấu trúc như nhựa hóa thạch nên không tự phân hủy."},
+      {"cat": "Ch.4", "tier": "10", "q": "CHỌN ĐÁP ÁN KHÔNG ĐÚNG: Theo phân loại tác động ô nhiễm không khí (Chương 4), ảnh hưởng nào KHÔNG phải do mưa axit gây ra (mà là đặc trưng của khói mù quang hóa)?", "opts": ["Giảm tuổi thọ các công trình xây dựng", "Tăng độ chua của đất canh tác", "Suy giảm đa dạng sinh học thủy sinh", "Giảm tầm nhìn và gây kích thích hệ hô hấp"], "ans": 3, "exp": "Mưa axit (do dư SO2, NO2) làm ăn mòn công trình, chua đất, giảm ĐDSH; còn giảm tầm nhìn và kích thích hệ hô hấp là tác động đặc trưng của khói mù quang hóa."},
+      {"cat": "Ch.4", "tier": "10", "q": "Trong các khí sau, chất nào là chất ô nhiễm không khí THỨ CẤP (hình thành qua phản ứng hóa học trong khí quyển), và cặp khí chính gây mưa axit là gì?", "opts": ["CO là thứ cấp; mưa axit do N2 và O2", "HNO3 là thứ cấp; mưa axit do dư thừa SO2 và NO2", "SO2 là thứ cấp; mưa axit do CH4 và CO2", "CO2 là thứ cấp; mưa axit do O3 và CFCs"], "ans": 1, "exp": "HNO3 (axit nitric) hình thành từ phản ứng của NOx với hơi nước trong khí quyển nên là chất ô nhiễm thứ cấp; mưa axit sinh ra chủ yếu do dư thừa SO2 và NO2."},
+      {"cat": "Ch.4", "tier": "10", "q": "Trong quy trình 5 bước xử lý nước thải (slide Chương 4), Bước 04 (Lọc tinh) và Bước 05 (Khử trùng cuối) lần lượt sử dụng kỹ thuật nào?", "opts": ["Song chắn rác thô / Bể lắng cát", "Lớp vật liệu lọc hoặc công nghệ lọc màng (UF, MF) / Tia UV, ozone hoặc clo", "Keo tụ hóa học / Đốt bùn trực tiếp", "Chỉ pha loãng bằng nước sạch / Để bay hơi tự nhiên"], "ans": 1, "exp": "Slide Chương 4: Bước 04 Lọc tinh dùng vật liệu lọc hoặc màng lọc (UF, MF) loại bỏ hạt lơ lửng mịn; Bước 05 Khử trùng cuối tiêu diệt mầm bệnh bằng tia UV, ozone hoặc clo."},
+      {"cat": "Ch.5", "tier": "10", "q": "So sánh chuẩn Trung hòa Carbon và Net Zero theo bảng slide Chương 5, phát biểu nào sau đây CHÍNH XÁC?", "opts": ["Trung hòa Carbon bắt buộc tính tất cả các loại KNK trong toàn bộ chuỗi cung ứng", "Net Zero không bắt buộc cắt giảm trực tiếp mà cho phép mua tín chỉ bù đắp 100%", "Trung hòa Carbon chỉ tính CO2 và không bắt buộc cắt giảm; Net Zero tính tất cả KNK, bắt buộc cắt giảm 90%–95% trên toàn bộ chuỗi cung ứng", "Cả hai đều cấm tuyệt đối các biện pháp hấp thụ hoặc bù đắp carbon"], "ans": 2, "exp": "Slide Chương 5: Trung hòa Carbon chỉ tính CO2, không bắt buộc cắt giảm (cho phép mua tín chỉ bù); Net Zero tính tất cả KNK, bắt buộc cắt giảm 90%–95% toàn chuỗi cung ứng (chỉ bù 5%–10% bằng loại bỏ vĩnh viễn)."},
+      {"cat": "Ch.5", "tier": "10", "q": "Trong 3 cơ chế đặc biệt của Nghị định thư Kyoto (có hiệu lực năm 1997), cơ chế nào cho phép các nước công nghiệp phát triển thực hiện dự án giảm phát thải tại các NƯỚC ĐANG PHÁT TRIỂN?", "opts": ["Đồng thực hiện (JI)", "Cơ chế phát triển sạch (CDM)", "Kinh doanh phát thải", "Sản xuất sạch hơn"], "ans": 1, "exp": "3 cơ chế Kyoto (1997): Đồng thực hiện (JI: giữa các nước phát triển), Cơ chế phát triển sạch (CDM: nước phát triển làm dự án ở nước đang phát triển), và Kinh doanh phát thải. Sản xuất sạch hơn không thuộc 3 cơ chế Kyoto."},
+      {"cat": "Ch.5", "tier": "10", "q": "Trong giải pháp thu giữ và lưu trữ/sử dụng carbon (CCS/CCUS), việc tách khí CO2 được thực hiện ở giai đoạn nào của quá trình đốt nhiên liệu?", "opts": ["Chỉ sau quá trình đốt", "Trước hoặc trong quá trình đốt", "Cả trước, sau và trong khi đốt", "Sau hoặc trước quá trình đốt"], "ans": 2, "exp": "Theo bài kiểm tra Online 2 (Chương 5), công nghệ tách CO2 trong CCS/CCUS có thể thực hiện ở cả 3 giai đoạn: trước khi đốt, trong khi đốt và sau khi đốt."},
+      {"cat": "Ch.5", "tier": "10", "q": "CHỌN ĐÁP ÁN KHÔNG ĐÚNG: Cách tiếp cận chủ yếu trong quản lý nhằm giảm thiểu tốc độ và cường độ của biến đổi khí hậu là:", "opts": ["Tăng cường phúc lợi cho hệ thống xã hội", "Tăng cường sử dụng nguyên liệu và năng lượng sạch", "Lưu giữ carbon", "Giảm sự phát thải khí nhà kính"], "ans": 0, "exp": "3 cách tiếp cận giảm thiểu BĐKH là: Giảm phát thải KNK, Lưu giữ carbon và Tăng cường sử dụng nguyên liệu/năng lượng sạch (Tăng cường phúc lợi xã hội không nằm trong 3 cách tiếp cận giảm thiểu này)."},
+      {"cat": "Ch.5", "tier": "10", "q": "Trong 5 xu hướng lớn giảm phát thải toàn cầu (slide Chương 5), giải pháp dành cho các ngành khó điện hóa (thép, hóa chất, vận tải biển) và cơ chế CBAM lần lượt là:", "opts": ["Nhiệt điện than sạch / Quỹ bảo hiểm nông nghiệp", "Hydro xanh & Ammonia xanh / Thuế Carbon Biên giới (CBAM)", "Khí hóa thạch giá rẻ / Miễn thuế xuất nhập khẩu", "Chỉ dùng điện mặt trời áp mái / Tiêu chuẩn AQI"], "ans": 1, "exp": "Slide Chương 5: Hydro xanh & Ammonia xanh dùng cho các ngành khó điện hóa (thép, hóa chất, vận tải biển); CBAM là cơ chế Thuế Carbon Biên giới trong xu hướng tài chính xanh & định giá carbon."},
+      {"cat": "Ch.6", "tier": "10", "q": "Trong bảng 10 chỉ thị đơn của Thước đo độ bền vững BS (slide Chương 6), chỉ thị \"Số trẻ em dưới 5 tuổi không bị viêm phổi cấp\" (Ie3) được xếp vào trục nào?", "opts": ["Phúc lợi xã hội (I_h)", "Phúc lợi sinh thái (I_e)", "Chỉ số kinh tế vĩ mô (GDP)", "Không nằm trong thước đo BS"], "ans": 1, "exp": "Bẫy bảng BS Chương 6: Cả Ie2 (Hộ gia đình được cấp nước sạch) và Ie3 (Trẻ em dưới 5 tuổi không bị viêm phổi cấp) đều phản ánh chất lượng môi trường sống nên xếp ở trục Phúc lợi sinh thái (I_e)."},
+      {"cat": "Ch.6", "tier": "10", "q": "Áp dụng công thức chuẩn hóa chỉ tiêu NGHỊCH BIẾN trong SDG Index cấp tỉnh (slide Chương 6): Tỉnh X có tỷ lệ nước thải chưa xử lý x_i = 35%, ngưỡng xấu nhất x_max = 80%, mục tiêu tối ưu x_min = 10%. Điểm chuẩn hóa S_i bằng:", "opts": ["35,71", "50,00", "64,29", "75,00"], "ans": 2, "exp": "Chỉ tiêu nghịch biến (càng thấp càng tốt): S_i = (x_max - x_i) / (x_max - x_min) × 100 = (80 - 35) / (80 - 10) × 100 = 45/70 × 100 ≈ 64,29 điểm."},
+      {"cat": "Ch.6", "tier": "10", "q": "Theo Thang phân loại 4 màu ưu tiên chính sách địa phương PSDGI (slide Chương 6), mức điểm 40 – 59,9 (màu Cam) và mức điểm < 40 (màu Đỏ) tương ứng định hướng hành động nào?", "opts": ["Cam: Duy trì nguồn lực / Đỏ: Rà soát tối ưu nhẹ", "Cam: Ưu tiên phân bổ ngân sách và điều chỉnh quy hoạch / Đỏ: Cần chương trình can thiệp khẩn cấp và nguồn lực hỗ trợ", "Cam: Đã đạt mục tiêu 2030 / Đỏ: Tiến độ trung bình", "Cả Cam và Đỏ đều không cần can thiệp quy hoạch"], "ans": 1, "exp": "Thang 4 màu PSDGI: 80–100 Xanh lá (duy trì/chia sẻ); 60–79.9 Vàng (rà soát chỉ tiêu thấp); 40–59.9 Cam (ưu tiên ngân sách & điều chỉnh quy hoạch); <40 Đỏ (can thiệp khẩn cấp & nguồn lực hỗ trợ)."},
+      {"cat": "Ch.6", "tier": "10", "q": "Trong 3 phương pháp toán học & thống kê đánh giá định lượng SDGs tại Việt Nam (slide Chương 6), phương pháp Ma trận trọng số (AHP) được áp dụng cho bao nhiêu chỉ tiêu theo văn bản nào?", "opts": ["17 chỉ tiêu theo Hiến pháp", "145 chỉ tiêu trong Thông tư 02/2025/TT-BKHĐT", "50 chỉ tiêu theo QCVN nước mặt", "10 chỉ tiêu theo Thước đo BS"], "ans": 1, "exp": "Slide Chương 6: 3 phương pháp đánh giá định lượng SDGs tại VN gồm (1) SDG Index Score (thang 0–100), (2) Ma trận trọng số AHP áp dụng cho 145 chỉ tiêu trong Thông tư 02/2025/TT-BKHĐT, và (3) Bộ thẻ điểm Scorecard ESG cho doanh nghiệp."},
+      {"cat": "Ch.7", "tier": "10", "q": "Theo slide Chương 7, bậc thấp nhất (bậc 1) ở đáy Thang quản lý môi trường 10 bậc là gì, và một quốc gia phát triển bền vững cần duy trì vị trí nào trong Tam giác Kinh tế – Môi trường – Xã hội?", "opts": ["Bậc 1: Xử lý nước thải / Đứng cố định ở đỉnh Kinh tế", "Bậc 1: Không quản lý / Duy trì vị trí trọng tâm của tam giác đều 3 đỉnh Kinh tế, Môi trường, Xã hội", "Bậc 1: Giám sát môi trường / Đứng ở đỉnh Xã hội", "Bậc 1: Hệ quản lý môi trường / Không cần cân bằng 3 đỉnh"], "ans": 1, "exp": "Thang QLMT gồm 10 bậc từ bậc 1 (Không quản lý) → bậc 2 (Thải bỏ chất thải) → ... → bậc 10 (Hệ sinh thái công nghiệp). Quốc gia PTBV phải giữ vị trí trọng tâm tam giác đều 3 đỉnh Kinh tế – Môi trường – Xã hội."},
+      // === GÓI VÉT 5% CUỐI CÙNG (q91 - q104) ===
+      {"cat": "Ch.1-3", "tier": "10", "pack": "final", "q": "Trong chu trình tuần hoàn Nitơ (N), quá trình chuyển hóa NH4+ → NO3- và NO3- → N2 lần lượt gọi là:", "opts": ["Cố định nitơ / Amon hóa", "Nitrat hóa / Khử nitrat hóa", "Amon hóa / Nitrat hóa", "Khử nitrat hóa / Cố định nitơ"], "ans": 1, "exp": "4 quá trình chính chu trình Nitơ nhờ vi khuẩn đất: Cố định nitơ (N2 → NH3), Amon hóa (xác SV/chất thải → NH4+), Nitrat hóa (NH4+ → NO3-) và Khử nitrat hóa (NO3- → N2)."},
+      {"cat": "Ch.1-3", "tier": "10", "pack": "final", "q": "Khí nhà kính trong tầng đối lưu có đặc tính cho phép các bức xạ có bước sóng _____ đi qua và giữ lại các bức xạ có bước sóng _____:", "opts": ["dài / ngắn", "ngắn / dài", "tử ngoại / khả kiến", "hồng ngoại / tử ngoại"], "ans": 1, "exp": "Cơ chế hiệu ứng nhà kính tại tầng đối lưu: cho bức xạ Mặt Trời bước sóng ngắn đi qua xuống mặt đất và giữ lại bức xạ nhiệt hồng ngoại bước sóng dài (hiệu ứng nhà kính tự nhiên có lợi cho Trái Đất)."},
+      {"cat": "Ch.1-3", "tier": "10", "pack": "final", "q": "Nhóm sinh vật nào sau đây được phân loại là sinh vật phân giải trong hệ sinh thái?", "opts": ["Nấm, virus, giun", "Nấm, vi khuẩn, các động vật không xương sống", "Thực vật xanh và tảo", "Động vật ăn cỏ và ăn thịt"], "ans": 1, "exp": "Theo slide Chương 1 & Bài tập Online 1: sinh vật sản xuất thực hiện quang tổng hợp; sinh vật phân giải gồm nấm, vi khuẩn và các động vật không xương sống."},
+      {"cat": "Ch.1-3", "tier": "10", "pack": "final", "q": "Theo slide Chương 1, Sinh quyển (Biosphere) tồn tại trong giới hạn không gian nào sau đây?", "opts": ["Chỉ trên bề mặt đất liền, không bao gồm đại dương", "Phần thạch quyển dày 2–3 km kể từ mặt đất, toàn bộ thủy quyển và khí quyển tới độ cao 10 km", "Thạch quyển sâu 10 km và khí quyển lên tới tận tầng nhiệt", "Chỉ tồn tại trong phạm vi tầng bình lưu từ 20–30 km"], "ans": 1, "exp": "Slide Chương 1: Sinh quyển tồn tại ở phần thạch quyển dày 2–3 km kể từ mặt đất, toàn bộ thủy quyển và khí quyển tới độ cao 10 km (duy trì bởi các hệ sinh thái)."},
+      {"cat": "Ch.1-3", "tier": "10", "pack": "final", "q": "Theo dự báo năm 2050 trong slide Chương 2, dân số thế giới và tỷ lệ dân số sống ở thành thị ước tính lần lượt là:", "opts": ["8,5 tỷ người / 50%", "9,7 tỷ người / 68%", "11 tỷ người / 80%", "7,5 tỷ người / 45%"], "ans": 1, "exp": "Theo infographic Liên Hợp Quốc trong slide Chương 2, dân số thế giới dự báo năm 2050 ước đạt 9,7 tỷ người và tỷ lệ dân số sống ở thành thị đạt 68%."},
+      {"cat": "Ch.1-3", "tier": "10", "pack": "final", "q": "Theo slide Chương 3, tỷ lệ sử dụng nước ngọt toàn cầu cho Nông nghiệp là bao nhiêu, và tài nguyên Đất cung cấp bao nhiêu phần trăm thực phẩm cho con người?", "opts": ["Nước cho nông nghiệp 30% / Đất cung cấp 50% thực phẩm", "Nước cho nông nghiệp 50% / Đất cung cấp 75% thực phẩm", "Nước cho nông nghiệp 70% / Đất cung cấp hơn 95% thực phẩm", "Nước cho nông nghiệp 90% / Đất cung cấp 60% thực phẩm"], "ans": 2, "exp": "Slide Chương 3: Nước ngọt sử dụng 70% cho Nông nghiệp (30% cho Công nghiệp & Sinh hoạt; hơn 2 tỷ người thiếu nước tập trung ở Châu Á & Châu Phi). Tài nguyên Đất cung cấp hơn 95% thực phẩm trực tiếp và gián tiếp."},
+      {"cat": "Ch.1-3", "tier": "10", "pack": "final", "q": "TÌM ĐÁP ÁN KHÔNG ĐÚNG: Tác động tiêu cực tới môi trường do quá trình khai thác thủy điện là:", "opts": ["Động đất cưỡng bức", "Mất đất canh tác", "Thay đổi thời tiết, khí hậu khu vực", "Cả 3 đáp án đều sai"], "ans": 3, "exp": "Bẫy kinh điển Online 1: cả 3 hiện tượng động đất cưỡng bức, mất đất canh tác và thay đổi thời tiết/khí hậu khu vực ĐỀU là tác động tiêu cực thật của thủy điện, nên đáp án tìm câu KHÔNG ĐÚNG là \"Cả 3 đáp án đều sai\"."},
+      {"cat": "Ch.1-3", "tier": "10", "pack": "final", "q": "Theo slide Chương 3 & Online 1, loài cây ngoại lai nào xâm lấn Vườn quốc gia Tràm Chim làm giảm mạnh đàn Sếu đầu đỏ, và nhân tố nào thuộc phía dân số ảnh hưởng đến việc sử dụng tài nguyên?", "opts": ["Cây Bạch đàn / Chỉ phụ thuộc số lượng dân số", "Cây Trinh Nữ (mai dương) / Cả 3 yếu tố: trình độ tri thức, sự phát triển KHCN và sự phong phú tài nguyên", "Cây Thông nhựa / Không phụ thuộc trình độ KHCN", "Cây Tràm bản địa / Chỉ phụ thuộc khí hậu"], "ans": 1, "exp": "Case study slide Chương 3: Cây Trinh Nữ (mai dương) xâm lấn VQG Tràm Chim làm giảm đàn Sếu đầu đỏ (469 con năm 1999 xuống 128 con năm 2003). Online 1: nhân tố ảnh hưởng sử dụng tài nguyên gồm cả 3 (tri thức, KHCN, sự phong phú tài nguyên)."},
+      {"cat": "Ch.4", "tier": "10", "pack": "final", "q": "Đối chiếu bảng 5 tiêu chí phân biệt Ô nhiễm môi trường (ONMT) và Suy thoái môi trường (STMT) trong slide Chương 4, nhận định nào ĐÚNG?", "opts": ["ONMT phân loại theo mức độ; STMT phân loại theo chất gây ô nhiễm", "ONMT biểu hiện nhanh chóng và phân loại dựa vào chất gây ô nhiễm; STMT biểu hiện từ từ và phân loại dựa trên mức độ", "ONMT chỉ giảm số lượng tài nguyên; STMT không làm đổi chất lượng", "Biện pháp chính với STMT chỉ là ngăn chặn xả thải"], "ans": 1, "exp": "Bảng Chương 4: ONMT biểu hiện nhanh chóng, không phù hợp QCVN/TCVN, phân loại theo chất gây ô nhiễm; STMT biểu hiện từ từ, giảm cả chất lượng & số lượng, phân loại theo mức độ và khắc phục bằng quy hoạch lại khai thác."},
+      {"cat": "Ch.4", "tier": "10", "pack": "final", "q": "Trong phân loại chất thải rắn tại bệnh viện và khu công nghiệp (slide Chương 4), nhóm vật liệu nào KHÔNG thuộc chất thải nguy hại (là rác thông thường/tái chế)?", "opts": ["Bùn thải xử lý nước thải xi mạ/dệt nhuộm, giẻ lau dính dầu mỡ, vỏ thùng sơn, ắc quy hỏng", "Kim tiêm, dao mổ, mẫu bệnh phẩm, dược phẩm hết hạn", "Chất thải chứa kim loại nặng (chì, thủy ngân, cadimi, asen), Dioxin, PCB", "Rác thải khu căn tin, thùng giấy đựng thuốc và thực phẩm thừa của bệnh nhân"], "ans": 3, "exp": "Slide Chương 4: CTNH mang 4 đặc tính (dễ cháy/nổ, ăn mòn pH≤2 hoặc ≥12.5, độc tính như Dioxin/PCB/kim loại nặng, lây nhiễm). Rác căn tin, thùng giấy thuốc và thực phẩm thừa là rác thông thường."},
+      {"cat": "Ch.5", "tier": "10", "pack": "final", "q": "Theo slide Chương 5, hiện tượng acid hóa đại dương xảy ra do nguyên nhân trực tiếp nào và đe dọa tuyệt chủng lớn nhất nhóm sinh vật nào?", "opts": ["Gia tăng CO2 khí quyển làm tăng hàm lượng CO2 hòa tan trong nước biển; đe dọa loài có biên độ pH hẹp", "Giảm CO2 trong nước biển; đe dọa loài có biên độ pH rộng", "Tăng lượng muối NaCl do bốc hơi; chỉ ảnh hưởng chim biển", "Thủng tầng Ozon làm nước biển đóng băng toàn bộ"], "ans": 0, "exp": "Slide Chương 5: Sự gia tăng CO2 trong khí quyển làm tăng CO2 hòa tan trong nước biển dẫn tới acid hóa đại dương, gây nguy cơ tuyệt chủng các loài có biên độ pH hẹp."},
+      {"cat": "Ch.5", "tier": "10", "pack": "final", "q": "Trong đời sống hàng ngày (đề Online 2), giải pháp nào sau đây vừa mang tính GIẢM THIỂU vừa mang tính THÍCH ỨNG với biến đổi khí hậu?", "opts": ["Thay đổi lịch mùa vụ", "Sử dụng nước hợp lý và tiết kiệm", "Hạn chế dùng túi ni lông", "Sử dụng tiết kiệm điện"], "ans": 1, "exp": "Đề Online 2: Sử dụng nước hợp lý và tiết kiệm vừa giảm năng lượng/phát thải cho việc bơm và xử lý nước (Giảm thiểu) vừa giúp chống chịu hạn hán, thiếu nước (Thích ứng)."},
+      {"cat": "Ch.5", "tier": "10", "pack": "final", "q": "Theo đề kiểm tra Online 2 (Chương 5), Dấu chân carbon được đo ở cấp độ nào, mang lại lợi ích gì cho doanh nghiệp, và cụm từ \"Chăn nuôi không hợp vệ sinh\" / \"Thiếu nước sạch\" lần lượt thuộc nhóm nào của BĐKH?", "opts": ["Chỉ cấp quốc gia / Chỉ để nộp thuế / Biểu hiện & Nguyên nhân", "Cả 3 cấp độ (cá nhân, tổ chức, doanh nghiệp) / Cả 3 lợi ích (thị trường tín chỉ, tối ưu chi phí, phát hiện lãng phí) / Nguyên nhân & Tác động", "Chỉ cấp cá nhân / Chỉ phát hiện lãng phí / Tác động & Biểu hiện", "Chỉ cấp doanh nghiệp / Không tối ưu chi phí / Biểu hiện & Tác động"], "ans": 1, "exp": "Tổng hợp Online 2: Dấu chân carbon đo cho cả 3 cấp độ (cá nhân, tổ chức, doanh nghiệp) và mang đủ cả 3 lợi ích; \"Chăn nuôi không hợp vệ sinh\" là Nguyên nhân BĐKH, còn \"Thiếu nước sạch\" là Tác động BĐKH."},
+      {"cat": "Ch.7", "tier": "10", "pack": "final", "q": "Theo Mục 1.4.3 (Mục tiêu đối với chất ô nhiễm — slide Chương 7), cặp mục tiêu bảo vệ môi trường nước và môi trường đất nào sau đây CHÍNH XÁC?", "opts": ["Dệt nhuộm/thuộc da/luyện kim hạ chì, crom; nước SH/bệnh viện hạ E.coli, coliform; bảo vệ đất chống xâm nhập mặn, phèn hóa và tạo lớp phủ tự nhiên vùng núi trung du", "Dệt nhuộm chỉ cần pha loãng nước thải; đất vùng núi trung du cần san phẳng bỏ lớp phủ tự nhiên", "Nước thải bệnh viện chôn lấp chung rác sinh hoạt; không cần phân loại rác trước khi chôn lấp", "Chỉ đặt mục tiêu cấp nước sạch cho thành thị, không áp dụng cho nông thôn"], "ans": 0, "exp": "Slide Chương 7 (Mục 1.4.3): Công nghiệp (dệt nhuộm, thuộc da, luyện kim) hạ kim loại nặng chì, crom và hạ BOD/COD/SS bằng sản xuất sạch hơn; SH/bệnh viện hạ E.coli, coliform, N, P tổng; bảo vệ đất hạn chế hóa chất, giảm mặn/phèn hóa, tạo lớp phủ vùng núi trung du và phân loại rác trước chôn lấp."}
     ];
     MCQ_BANK.forEach((q, i) => { q.id = 'q' + i; });
 
@@ -4806,7 +5780,7 @@
       try { s = JSON.parse(localStorage.getItem(SESS_KEY)); } catch (e) {}
       const valid = isRecord(s) &&
         ['exam', 'practice', 'review'].includes(s.mode) &&
-        Array.isArray(s.list) && s.list.length > 0 && s.list.length <= 100 &&
+        Array.isArray(s.list) && s.list.length > 0 && s.list.length <= Math.max(150, MCQ_BANK.length) &&
         s.list.every(validSavedQuestion) &&
         Number.isInteger(s.idx) && s.idx >= 0 && s.idx < s.list.length &&
         (s.mode !== 'exam' || (Number.isFinite(Number(s.endAt)) && Number(s.endAt) > 0));
@@ -4854,11 +5828,18 @@
       document.getElementById('btn-resume').classList.toggle('hidden', !hasSession());
       const ch = document.getElementById('mcq-chapter-select').value;
       const byCh = /^Ch\./.test(ch);
+      const byT10 = ch === 'TIER10';
+      const byF5 = ch === 'FINAL5';
       const n = byCh
         ? Object.keys(appState.wrongBank).filter(id => (MCQ_BANK.find(q => q.id === id) || {}).cat === ch).length
           + (ch === 'Ch.6' ? Object.values(appState.dynMiss).reduce((a, b) => a + b, 0) : 0)
-        : wrongCount();
-      document.getElementById('btn-review-wrong').textContent = `🔥 Chỉ ôn lại câu làm sai${byCh ? ' • ' + ch : ''} (${n})`;
+        : byF5
+          ? Object.keys(appState.wrongBank).filter(id => (MCQ_BANK.find(q => q.id === id) || {}).pack === 'final').length
+          : byT10
+            ? Object.keys(appState.wrongBank).filter(id => (MCQ_BANK.find(q => q.id === id) || {}).tier === '10').length
+            : wrongCount();
+      const lbl = byCh ? ' • ' + ch : (byF5 ? ' • Vét 5%' : byT10 ? ' • Gói 10đ' : '');
+      document.getElementById('btn-review-wrong').textContent = `🔥 Chỉ ôn lại câu làm sai${lbl} (${n})`;
     }
 
     function renderProgress() {
@@ -4894,35 +5875,43 @@
         const chap = document.getElementById('mcq-chapter-select').value;
         if (chap === 'DYN-CALC') mcqList = genSet({ lsi: 5, bs: 5, w: 2 });
         else if (chap === 'DYN-SDG') mcqList = genSet({ sdg: 17 });
+        else if (chap === 'FINAL5') mcqList = MCQ_BANK.filter(q => q.pack === 'final').map(prepQ);
+        else if (chap === 'TIER10') mcqList = MCQ_BANK.filter(q => q.tier === '10').map(prepQ);
         else { const base = chap === 'ALL' ? shuf(MCQ_BANK) : MCQ_BANK.filter(q => q.cat === chap); mcqList = base.map(prepQ); }
-        badge = 'Luyện tập: ' + (chap === 'ALL' ? `${MCQ_BANK.length} câu` : chap.startsWith('DYN') ? 'Phân tầng 5 vùng' : chap);
+        badge = 'Luyện tập: ' + (chap === 'ALL' ? `${MCQ_BANK.length} câu` : chap === 'FINAL5' ? `🎯 Vét 5% (${mcqList.length} câu)` : chap === 'TIER10' ? `🌟 Gói 10đ (${mcqList.length} câu)` : chap.startsWith('DYN') ? 'Phân tầng 5 vùng' : chap);
       } else if (mode === 'review') {
         const ch = document.getElementById('mcq-chapter-select').value;
         const byCh = /^Ch\./.test(ch);
+        const byT10 = ch === 'TIER10';
+        const byF5 = ch === 'FINAL5';
         mcqList = Object.keys(appState.wrongBank)
           .map(id => ({ q: MCQ_BANK.find(q => q.id === id), stats: appState.wrongBank[id] }))
-          .filter(x => x.q && (!byCh || x.q.cat === ch))
+          .filter(x => x.q && (!byCh || x.q.cat === ch) && (!byT10 || x.q.tier === '10') && (!byF5 || x.q.pack === 'final'))
           .sort((a, b) => (Number(b.stats.miss) || 0) - (Number(a.stats.miss) || 0) ||
             (Number(a.stats.streak) || 0) - (Number(b.stats.streak) || 0))
           .map(x => prepQ(x.q));
-        if (!byCh || ch === 'Ch.6') {
+        if (!byT10 && !byF5 && (!byCh || ch === 'Ch.6')) {
           for (const t in appState.dynMiss) {
             for (let k = 0; k < Math.min(appState.dynMiss[t], 3); k++) if (GEN[t]) mcqList.push(GEN[t]());
           }
         }
         if (!mcqList.length) {
-          showToast(byCh ? `Chưa có câu sai nào ở ${ch}!` : 'Chưa có câu sai nào — hãy luyện/thi thử trước!');
+          showToast(byCh ? `Chưa có câu sai nào ở ${ch}!` : byF5 ? 'Chưa có câu sai nào ở Gói Vét 5%!' : byT10 ? 'Chưa có câu sai nào ở Gói 10đ!' : 'Chưa có câu sai nào — hãy luyện/thi thử trước!');
           return;
         }
         mcqList = shuf(mcqList);
-        badge = 'Ôn câu sai' + (byCh ? ' • ' + ch : '');
+        badge = 'Ôn câu sai' + (byCh ? ' • ' + ch : byF5 ? ' • Vét 5%' : byT10 ? ' • Gói 10đ' : '');
       } else {
+        const corePool = MCQ_BANK.filter(q => q.tier !== '10');
+        const t10Pool = MCQ_BANK.filter(q => q.tier === '10');
         if (variant === 'full60') {
-          mcqList = shuf(MCQ_BANK).slice(0, 60).map(prepQ);
-          badge = 'Thi thử 60 câu chuẩn';
+          // 45 core (75%) + 15 tier-10 (25%) = 60 questions / 60 mins
+          mcqList = shuf([...shuf(corePool).slice(0, 45), ...shuf(t10Pool).slice(0, 15)]).map(prepQ);
+          badge = 'Thi thử 60 câu chuẩn (có Gói 10đ)';
         } else if (variant === 'mix60') {
-          mcqList = shuf([...shuf(MCQ_BANK).slice(0, 46).map(prepQ), ...genSet({ lsi: 5, bs: 5, w: 2, sdg: 2 })]);
-          badge = 'Thi thử 60 câu trộn tính';
+          // 34 core + 12 tier-10 + 14 dynamic calc/SDG = 60 questions / 60 mins
+          mcqList = shuf([...shuf(corePool).slice(0, 34).map(prepQ), ...shuf(t10Pool).slice(0, 12).map(prepQ), ...genSet({ lsi: 5, bs: 5, w: 2, sdg: 2 })]);
+          badge = 'Thi thử 60 câu trộn tính (có Gói 10đ)';
         } else {
           mcqList = shuf(MCQ_BANK).slice(0, Math.min(count, MCQ_BANK.length)).map(prepQ);
           badge = `Thi thử ${mcqList.length} câu`;
@@ -5011,7 +6000,7 @@
     function renderMcqQuestion() {
       const q = mcqList[mcqIdx], imm = mcqMode !== 'exam';
       document.getElementById('mcq-progress-text').textContent = `Câu ${mcqIdx + 1} / ${mcqList.length}` + (imm ? '' : ` • đã làm ${Object.keys(mcqAnswers).length}`);
-      document.getElementById('mcq-q-chap').textContent = q.cat + (q.dyn ? ' • câu tính' : '');
+      document.getElementById('mcq-q-chap').textContent = q.cat + (q.pack === 'final' ? ' • 🎯 Vét 5%' : q.tier === '10' ? ' • 🌟 Gói 10đ' : '') + (q.dyn ? ' • câu tính' : '');
       document.getElementById('mcq-q-text').textContent = `Câu ${mcqIdx + 1}: ${q.q}`;
 
       const revBadge = document.getElementById('mcq-review-badge');
