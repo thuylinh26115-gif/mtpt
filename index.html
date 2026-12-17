@@ -1094,7 +1094,10 @@
         <div id="panel-flash" class="hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div id="flash-filters" class="flex flex-wrap gap-1.5"></div>
-            <div id="flash-stats" class="text-xs font-bold" style="color:var(--brand)">Đã thuộc: 0 / 50</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-fc-hide-mastered" onclick="toggleHideMastered()" class="btn btn-sm btn-soft" aria-pressed="false">🙈 Ẩn đã thuộc: TẮT</button>
+              <div id="flash-stats" class="text-xs font-bold" style="color:var(--brand)">Đã thuộc: 0 / 50</div>
+            </div>
           </div>
 
           <div class="landscape-split grid resp-12 gap-4 items-center">
@@ -1297,7 +1300,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 no-print">
           <div>
             <h2 class="font-extrabold text-xl">⚡ Sơ đồ Trực quan & Cheat-sheet 18/12</h2>
-            <p class="text-xs muted">15 sơ đồ tư duy 80/20 + 6 bảng sống còn (chạm vào sơ đồ bất kỳ để phóng to)</p>
+            <p class="text-xs muted">25 sơ đồ tư duy 100% + 6 bảng sống còn (chạm vào sơ đồ bất kỳ để phóng to)</p>
           </div>
           <button onclick="window.print()" class="btn btn-primary">🖨️ In / Lưu PDF</button>
         </div>
@@ -1319,7 +1322,7 @@
         <div class="card space-y-3 print-break-inside-avoid">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">🖼️ Thư viện 15 Sơ đồ Gợi nhớ 80/20 (Chạm để phóng to)</h3>
+              <h3 class="font-bold text-sm uppercase" style="color:var(--brand)">🖼️ Thư viện 25 Sơ đồ Gợi nhớ 100% (Chạm để phóng to)</h3>
               <p class="text-xs muted">Mỗi sơ đồ khóa chặt 1 cụm bẫy trắc nghiệm thường gặp trong đề thi</p>
             </div>
             <div id="vis-gallery-filters" class="flex flex-wrap gap-1.5 no-print"></div>
@@ -1463,7 +1466,7 @@
   <script>
 
     /* =====================================================================
-       VISUAL MEMORY SYSTEM (14 VIETNAMESE SVG INFOGRAPHICS + REAL PHOTOS)
+       VISUAL MEMORY SYSTEM (25 VIETNAMESE SVG INFOGRAPHICS + REAL PHOTOS)
        ===================================================================== */
     const VISUAL_DIAGRAMS = {
       v_3sys: {
@@ -1492,26 +1495,33 @@
       },
       v_atmo: {
         cat: 'Ch.1-3',
-        title: '4 Tầng Khí quyển & Tầng Ozon (90% Bình lưu)',
-        cap: 'Từ dưới lên: Đối lưu (10% O3, hiệu ứng nhà kính) → Bình lưu (90% O3 ở 20–30km, chặn tia UV-B) → Trung gian → Nhiệt.',
+        title: '4 Tầng Khí quyển (Thuận/Nghịch nhiệt), Ozon & Sinh quyển',
+        cap: 'Từ dưới lên: Thuận → Nghịch → Thuận → Nghịch. O3 cực đại 20–30km chặn UV-B. Hiệu ứng NK: bước sóng ngắn qua, dài giữ. Sinh quyển: 2–3km đất & 10km khí.',
         svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
           <rect width="420" height="155" rx="10" fill="#f8fafc"/>
-          <rect x="14" y="12" width="235" height="28" rx="5" fill="#e0e7ff" stroke="#4338ca"/>
-          <text x="131" y="30" font-size="10" font-weight="700" text-anchor="middle" fill="#312e81">4. Tầng Nhiệt (trên cùng)</text>
-          <rect x="14" y="44" width="235" height="28" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
-          <text x="131" y="62" font-size="10" font-weight="700" text-anchor="middle" fill="#1e3a8a">3. Tầng Trung gian</text>
-          <rect x="14" y="76" width="235" height="34" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
-          <text x="131" y="91" font-size="10.5" font-weight="800" text-anchor="middle" fill="#065f46">2. Tầng Bình lưu: 90% O3 ★</text>
-          <text x="131" y="104" font-size="9" font-weight="600" text-anchor="middle" fill="#065f46">Cao 20–30km • Chặn tia UV-B</text>
-          <rect x="14" y="114" width="235" height="30" rx="5" fill="#fef3c7" stroke="#b45309"/>
-          <text x="131" y="133" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">1. Tầng Đối lưu (10% O3 • Hiệu ứng NK)</text>
-          <rect x="262" y="14" width="144" height="128" rx="8" fill="#ecfdf5" stroke="#059669"/>
-          <text x="334" y="36" font-size="10.5" font-weight="800" text-anchor="middle" fill="#065f46">☀️ BỨC XẠ UV-B</text>
-          <text x="334" y="55" font-size="10" font-weight="700" text-anchor="middle" fill="#047857">Bị O3 bình lưu</text>
-          <text x="334" y="70" font-size="10" font-weight="700" text-anchor="middle" fill="#047857">hấp thụ 90–95%</text>
-          <line x1="276" y1="84" x2="392" y2="84" stroke="#a7f3d0"/>
-          <text x="334" y="103" font-size="9.5" font-weight="700" text-anchor="middle" fill="#be123c">Thủ phạm thủng O3:</text>
-          <text x="334" y="120" font-size="12" font-weight="800" text-anchor="middle" fill="#be123c">Khí CFCs</text>
+          <rect x="10" y="10" width="236" height="27" rx="5" fill="#e0e7ff" stroke="#4338ca"/>
+          <text x="16" y="27" font-size="9" font-weight="800" fill="#4338ca">↗ Nghịch</text>
+          <text x="155" y="27" font-size="9.5" font-weight="700" text-anchor="middle" fill="#312e81">4. Tầng Nhiệt (nóng lên)</text>
+          <rect x="10" y="40" width="236" height="27" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+          <text x="16" y="57" font-size="9" font-weight="800" fill="#1d4ed8">↘ Thuận</text>
+          <text x="155" y="57" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">3. Tầng Trung gian (lạnh)</text>
+          <rect x="10" y="70" width="236" height="36" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+          <text x="16" y="87" font-size="9" font-weight="800" fill="#047857">↗ Nghịch</text>
+          <text x="156" y="84" font-size="10" font-weight="800" text-anchor="middle" fill="#065f46">2. Bình lưu: 90% O3 ★</text>
+          <text x="156" y="99" font-size="8.8" font-weight="700" text-anchor="middle" fill="#065f46">Cực đại 20–30km • Chặn UV-B</text>
+          <rect x="10" y="110" width="236" height="35" rx="5" fill="#fef3c7" stroke="#b45309"/>
+          <text x="16" y="128" font-size="9" font-weight="800" fill="#b45309">↘ Thuận</text>
+          <text x="156" y="124" font-size="9.5" font-weight="800" text-anchor="middle" fill="#92400e">1. Đối lưu (10% O3 • HƯNK)</text>
+          <text x="156" y="138" font-size="8.5" font-weight="700" text-anchor="middle" fill="#92400e">☀️ Sóng ngắn qua • 🔥 Dài giữ</text>
+          <rect x="254" y="10" width="156" height="72" rx="8" fill="#ecfdf5" stroke="#059669"/>
+          <text x="332" y="28" font-size="9.8" font-weight="800" text-anchor="middle" fill="#065f46">☀️ O3 BÌNH LƯU</text>
+          <text x="332" y="45" font-size="9" font-weight="700" text-anchor="middle" fill="#047857">Hấp thụ tia UV-B</text>
+          <text x="332" y="62" font-size="9" font-weight="800" text-anchor="middle" fill="#be123c">Thủ phạm: Khí CFCs</text>
+          <text x="332" y="75" font-size="8.2" text-anchor="middle" fill="#475569">→ Tăng tia UV tới mặt đất</text>
+          <rect x="254" y="88" width="156" height="57" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+          <text x="332" y="105" font-size="9.5" font-weight="800" text-anchor="middle" fill="#1e40af">🌍 SINH QUYỂN</text>
+          <text x="332" y="121" font-size="8.8" font-weight="700" text-anchor="middle" fill="#1e293b">Đất 2–3 km • Khí 10 km</text>
+          <text x="332" y="136" font-size="8.5" font-weight="700" text-anchor="middle" fill="#047857">+ Toàn bộ Thủy quyển</text>
         </svg>`
       },
       v_flow: {
@@ -1521,8 +1531,8 @@
         svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
           <rect width="420" height="155" rx="10" fill="#f8fafc"/>
           <rect x="12" y="12" width="396" height="58" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-          <text x="24" y="30" font-size="10.5" font-weight="800" fill="#92400e">⚡ DÒNG NĂNG LƯỢNG: ĐI 1 CHIỀU &amp; TỎA NHIỆT (Không tuần hoàn)</text>
-          <text x="210" y="53" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">☀️ Mặt trời ➔ 🌱 SV Sản xuất ➔ 🦌 SV Tiêu thụ ➔ 🍄 Phân giải ➔ 🔥 Nhiệt</text>
+          <text x="20" y="30" font-size="9.2" font-weight="800" fill="#92400e">⚡ DÒNG NĂNG LƯỢNG: ĐI 1 CHIỀU &amp; TỎA NHIỆT (Không tuần hoàn)</text>
+          <text x="210" y="53" font-size="9.2" font-weight="700" text-anchor="middle" fill="#1e293b">☀️ Mặt trời ➔ 🌱 SV Sản xuất ➔ 🦌 SV Tiêu thụ ➔ 🍄 Phân giải ➔ 🔥 Nhiệt</text>
           <rect x="12" y="80" width="192" height="63" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
           <text x="108" y="99" font-size="10.5" font-weight="800" text-anchor="middle" fill="#065f46">🔄 CHU TRÌNH HOÀN HẢO</text>
           <text x="108" y="117" font-size="12" font-weight="800" text-anchor="middle" fill="#047857">Cacbon (C) &amp; Nitơ (N)</text>
@@ -1628,8 +1638,8 @@
           <text x="22" y="67" font-size="9.5" fill="#1e293b">• <tspan font-weight="800">BOD:</tspan> Oxy VSV ăn HC dễ phân hủy</text>
           <text x="22" y="84" font-size="9.5" fill="#1e293b">• <tspan font-weight="800" fill="#047857">RO:</tspan> Công nghệ xử lý tiên tiến</text>
           <text x="22" y="101" font-size="9.5" fill="#1e293b">• <tspan font-weight="800">Phú dưỡng:</tspan> Nước + NO3⁻ + PO4³⁻</text>
-          <text x="22" y="118" font-size="9.5" fill="#1e293b">• <tspan font-weight="800">AQI:</tspan> Không khí | <tspan font-weight="800">O3 mặt đất:</tspan> Thứ cấp</text>
-          <text x="22" y="135" font-size="9.5" fill="#1e293b">• <tspan font-weight="800">Chất phân tán:</tspan> Chia dầu thành giọt nhỏ</text>
+          <text x="19" y="118" font-size="8.6" fill="#1e293b">• <tspan font-weight="800">AQI:</tspan> Không khí | <tspan font-weight="800">O3 mặt đất:</tspan> Thứ cấp</text>
+          <text x="19" y="135" font-size="8.5" fill="#1e293b">• <tspan font-weight="800">Chất phân tán:</tspan> Chia dầu thành giọt nhỏ</text>
           <rect x="214" y="12" width="194" height="131" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
           <text x="311" y="31" font-size="10.5" font-weight="800" text-anchor="middle" fill="#065f46">♻️ CHẤT THẢI &amp; NHỰA 5R</text>
           <text x="224" y="51" font-size="9.5" fill="#1e293b">• <tspan font-weight="800" fill="#047857">5R:</tspan> Refuse, Reduce, Reuse,</text>
@@ -1676,22 +1686,25 @@
       v_ccact: {
         cat: 'Ch.4-5',
         title: 'Giảm thiểu vs Thích ứng & Quy tắc NET ZERO (90% + 10%)',
-        cap: 'Giảm thiểu = giảm KNK (trồng rừng, NL sạch, trung hòa carbon). Thích ứng = chống chịu (dạy bơi, không xây trong 3m đỉnh triều, giống cây). AI GT = Cả hai.',
+        cap: 'Giảm thiểu = giảm KNK (trồng rừng, NL sạch, trung hòa carbon). Thích ứng = chống chịu (dạy bơi, tránh 3m đỉnh triều, giống cây). AI GT & Tiết kiệm nước = Cả hai.',
         svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
           <rect width="420" height="155" rx="10" fill="#f8fafc"/>
-          <rect x="12" y="12" width="192" height="84" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
-          <text x="108" y="30" font-size="10" font-weight="800" text-anchor="middle" fill="#065f46">🌱 GIẢM THIỂU (Mitigation)</text>
-          <text x="20" y="47" font-size="9" fill="#1e293b">• Tích cực trồng rừng lưu giữ C</text>
-          <text x="20" y="63" font-size="9" fill="#1e293b">• Năng lượng sạch, Trung hòa carbon</text>
-          <text x="20" y="79" font-size="9" fill="#1e293b">• Giảm thải KNK, nông nghiệp hữu cơ</text>
-          <rect x="216" y="12" width="192" height="84" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
-          <text x="312" y="30" font-size="10" font-weight="800" text-anchor="middle" fill="#1e40af">🛡️ THÍCH ỨNG (Adaptation)</text>
-          <text x="224" y="47" font-size="9" fill="#1e293b">• Dạy bơi cho trẻ em vùng lũ</text>
-          <text x="224" y="63" font-size="9" fill="#1e293b">• Không xây trong 3m đỉnh triều</text>
-          <text x="224" y="79" font-size="9" fill="#1e293b">• Giống cây chịu hạn/mặn, gia cố điện</text>
-          <rect x="12" y="103" width="396" height="40" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-          <text x="210" y="120" font-size="9.5" font-weight="800" text-anchor="middle" fill="#92400e">⚖️ NET ZERO: Cắt giảm ≥90% phát thải + Mua tín chỉ tối đa 10% (VD: 50.000t ➔ max 5.000t)</text>
-          <text x="210" y="135" font-size="9" font-weight="700" text-anchor="middle" fill="#047857">🤖 Vừa Giảm thiểu + Vừa Thích ứng: AI phân luồng giao thông thông minh thời gian thực</text>
+          <rect x="12" y="10" width="193" height="82" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="108" y="28" font-size="10" font-weight="800" text-anchor="middle" fill="#065f46">🌱 GIẢM THIỂU (Mitigation)</text>
+          <text x="20" y="45" font-size="9" fill="#1e293b">• Tích cực trồng rừng lưu giữ C</text>
+          <text x="20" y="61" font-size="9" fill="#1e293b">• Năng lượng sạch, Trung hòa C</text>
+          <text x="20" y="77" font-size="9" fill="#1e293b">• Giảm KNK, nông nghiệp hữu cơ</text>
+          <rect x="215" y="10" width="193" height="82" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="311" y="28" font-size="10" font-weight="800" text-anchor="middle" fill="#1e40af">🛡️ THÍCH ỨNG (Adaptation)</text>
+          <text x="223" y="45" font-size="9" fill="#1e293b">• Dạy bơi cho trẻ em vùng lũ</text>
+          <text x="223" y="61" font-size="9" fill="#1e293b">• Không xây trong 3m đỉnh triều</text>
+          <text x="223" y="77" font-size="9" fill="#1e293b">• Giống chịu hạn/mặn, gia cố điện</text>
+          <rect x="12" y="99" width="193" height="46" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="108" y="116" font-size="9.2" font-weight="800" text-anchor="middle" fill="#92400e">⚖️ NET ZERO (Cắt ≥90%)</text>
+          <text x="108" y="133" font-size="8.8" font-weight="700" text-anchor="middle" fill="#b45309">Mua bù ≤10% (50k t ➔ 5k t)</text>
+          <rect x="215" y="99" width="193" height="46" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+          <text x="311" y="116" font-size="9.2" font-weight="800" text-anchor="middle" fill="#065f46">⚡ VỪA GIẢM + THÍCH ỨNG</text>
+          <text x="311" y="133" font-size="8.8" font-weight="700" text-anchor="middle" fill="#047857">🤖 AI phân luồng • 💧 Tiết kiệm nước</text>
         </svg>`
       },
       v_lsi: {
@@ -1751,27 +1764,30 @@
       },
       v_qlmt: {
         cat: 'Ch.6-7',
-        title: 'Thang Quản lý Môi trường & 4 Nhóm Công cụ (Chương 7)',
-        cap: 'Đỉnh thang QLMT = Hệ sinh thái công nghiệp. Công cụ Kinh tế hiệu quả nhất trong KTTT. ĐTM, GIS thuộc Kỹ thuật quản lý (Hỗ trợ).',
+        title: 'Thang QLMT 10 Bậc, Tam giác Cân bằng & 4 Nhóm Công cụ',
+        cap: 'Thang QLMT 10 bậc: Bậc 1 (Không quản lý) → Bậc 10 (Hệ sinh thái CN). Quốc gia PTBV giữ trọng tâm tam giác đều KT–MT–XH. Kinh tế hiệu quả nhất KTTT.',
         svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
           <rect width="420" height="155" rx="10" fill="#f8fafc"/>
-          <text x="108" y="23" font-size="10" font-weight="800" text-anchor="middle" fill="#0f172a">🪜 THANG QUẢN LÝ MT</text>
-          <rect x="78" y="32" width="128" height="24" rx="5" fill="#047857"/>
-          <text x="142" y="48" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">4. HỆ SINH THÁI CN ★</text>
-          <rect x="58" y="60" width="132" height="23" rx="5" fill="#0d9488"/>
-          <text x="124" y="75" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">3. Hệ quản lý môi trường</text>
-          <rect x="36" y="87" width="136" height="23" rx="5" fill="#3b82f6"/>
-          <text x="104" y="102" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">2. Giám sát &amp; Kiểm toán</text>
-          <rect x="14" y="114" width="140" height="23" rx="5" fill="#64748b"/>
-          <text x="84" y="129" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">1. Xử lý chất thải/nước thải</text>
-          <rect x="214" y="14" width="194" height="128" rx="8" fill="#ecfdf5" stroke="#047857"/>
-          <text x="311" y="31" font-size="10" font-weight="800" text-anchor="middle" fill="#065f46">🧰 4 NHÓM CÔNG CỤ QLMT</text>
-          <text x="222" y="49" font-size="8.8" fill="#1e293b">1. <tspan font-weight="800">Luật pháp:</tspan> Điều chỉnh vĩ mô</text>
-          <text x="222" y="66" font-size="8.8" fill="#047857">2. <tspan font-weight="800">Kinh tế:</tspan> Hiệu quả nhất KTTT</text>
-          <text x="222" y="83" font-size="8.8" fill="#1e293b">3. <tspan font-weight="800">Kỹ thuật:</tspan> ĐTM, GIS (Hỗ trợ)</text>
-          <text x="222" y="100" font-size="8.8" fill="#1e293b">4. <tspan font-weight="800">Giáo dục:</tspan> Nâng cao nhận thức</text>
-          <text x="222" y="120" font-size="8.3" font-weight="700" fill="#be123c">• Hành động: Luật + Kinh tế</text>
-          <text x="222" y="133" font-size="8.3" font-weight="700" fill="#92400e">• CTNH &amp; CT bệnh viện: Xử lý riêng</text>
+          <text x="106" y="21" font-size="9.8" font-weight="800" text-anchor="middle" fill="#0f172a">🪜 THANG QLMT (10 BẬC)</text>
+          <rect x="70" y="28" width="134" height="22" rx="4" fill="#047857"/>
+          <text x="137" y="42" font-size="8.8" font-weight="800" text-anchor="middle" fill="#fff">Bậc 10: HỆ SINH THÁI CN ★</text>
+          <rect x="52" y="53" width="142" height="21" rx="4" fill="#0d9488"/>
+          <text x="123" y="67" font-size="8.8" font-weight="700" text-anchor="middle" fill="#fff">Bậc 9: Hệ quản lý MT</text>
+          <rect x="34" y="77" width="148" height="21" rx="4" fill="#3b82f6"/>
+          <text x="108" y="91" font-size="8.8" font-weight="700" text-anchor="middle" fill="#fff">Bậc 8: Giám sát &amp; Kiểm toán</text>
+          <rect x="14" y="101" width="156" height="21" rx="4" fill="#64748b"/>
+          <text x="92" y="115" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff">Bậc 1: Không QL (2–7: Thải/XL)</text>
+          <polygon points="36,145 14,145 25,127" fill="#d1fae5" stroke="#047857" stroke-width="1.3"/>
+          <circle cx="25" cy="139" r="2.2" fill="#be123c"/>
+          <text x="121" y="140" font-size="8.5" font-weight="800" text-anchor="middle" fill="#065f46">▲ Trọng tâm Tam giác KT–MT–XH</text>
+          <rect x="212" y="12" width="198" height="132" rx="8" fill="#ecfdf5" stroke="#047857"/>
+          <text x="311" y="29" font-size="9.8" font-weight="800" text-anchor="middle" fill="#065f46">🧰 4 NHÓM CÔNG CỤ QLMT</text>
+          <text x="220" y="47" font-size="8.8" fill="#1e293b">1. <tspan font-weight="800">Luật pháp:</tspan> Điều chỉnh vĩ mô</text>
+          <text x="220" y="64" font-size="8.8" fill="#047857">2. <tspan font-weight="800">Kinh tế:</tspan> Hiệu quả nhất KTTT</text>
+          <text x="220" y="81" font-size="8.8" fill="#1e293b">3. <tspan font-weight="800">Kỹ thuật:</tspan> ĐTM, GIS (Hỗ trợ)</text>
+          <text x="220" y="98" font-size="8.8" fill="#1e293b">4. <tspan font-weight="800">Giáo dục:</tspan> Nâng cao nhận thức</text>
+          <text x="220" y="118" font-size="8.3" font-weight="700" fill="#be123c">• Hành động: Luật + Kinh tế</text>
+          <text x="220" y="133" font-size="8.3" font-weight="700" fill="#92400e">• CTNH &amp; CT bệnh viện: Xử lý riêng</text>
         </svg>`
       },
       v_sdg3: {
@@ -1828,24 +1844,360 @@
       v_num4: {
         cat: 'Ch.1-3',
         title: 'Bộ 4 Con số Vàng Ch.1–3 & Quy hoạch Điện 2030→2045',
-        cap: '90% O3 bình lưu • 78% N2 khí quyển • 2.5% nước ngọt • 99% băng ở cực. Điện 2030→2045: Than & Thủy điện giảm; Gió & Mặt trời tăng mạnh.',
+        cap: '90% O3 bình lưu • 78% N2 khí quyển • 2.5% nước ngọt (69% là băng) • 99% băng ở 2 cực. Điện 2030→2045: Than & Thủy giảm; Gió, Mặt trời & Điện khí tăng.',
         svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
           <rect width="420" height="155" rx="10" fill="#f8fafc"/>
-          <rect x="14" y="14" width="92" height="62" rx="8" fill="#d1fae5" stroke="#047857"/>
-          <text x="60" y="42" font-size="18" font-weight="800" text-anchor="middle" fill="#065f46">90%</text>
-          <text x="60" y="60" font-size="9" font-weight="700" text-anchor="middle" fill="#065f46">O3 Bình lưu</text>
-          <rect x="114" y="14" width="92" height="62" rx="8" fill="#e0e7ff" stroke="#4338ca"/>
-          <text x="160" y="42" font-size="18" font-weight="800" text-anchor="middle" fill="#312e81">78%</text>
-          <text x="160" y="60" font-size="9" font-weight="700" text-anchor="middle" fill="#312e81">Khí N2</text>
-          <rect x="214" y="14" width="92" height="62" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
-          <text x="260" y="42" font-size="18" font-weight="800" text-anchor="middle" fill="#0369a1">2,5%</text>
-          <text x="260" y="60" font-size="9" font-weight="700" text-anchor="middle" fill="#0369a1">Nước ngọt</text>
-          <rect x="314" y="14" width="92" height="62" rx="8" fill="#f3e8ff" stroke="#7e22ce"/>
-          <text x="360" y="42" font-size="18" font-weight="800" text-anchor="middle" fill="#6b21a8">99%</text>
-          <text x="360" y="60" font-size="9" font-weight="700" text-anchor="middle" fill="#6b21a8">Băng ở cực</text>
-          <rect x="14" y="86" width="392" height="56" rx="8" fill="#fffbeb" stroke="#d97706"/>
-          <text x="210" y="106" font-size="10" font-weight="800" text-anchor="middle" fill="#92400e">⚡ QUY HOẠCH ĐIỆN VIỆT NAM (2030 ➔ 2045)</text>
-          <text x="210" y="126" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e293b">📉 Than (28%→18%) &amp; Thủy điện (18%→9%)  |  📈 Gió (14%→22%) &amp; Mặt trời (13%→20%)</text>
+          <rect x="12" y="12" width="93" height="66" rx="8" fill="#d1fae5" stroke="#047857"/>
+          <text x="58" y="40" font-size="18" font-weight="800" text-anchor="middle" fill="#065f46">90%</text>
+          <text x="58" y="57" font-size="9" font-weight="700" text-anchor="middle" fill="#065f46">O3 Bình lưu</text>
+          <text x="58" y="70" font-size="7.8" text-anchor="middle" fill="#047857">(10% Đối lưu)</text>
+          <rect x="113" y="12" width="93" height="66" rx="8" fill="#e0e7ff" stroke="#4338ca"/>
+          <text x="159" y="40" font-size="18" font-weight="800" text-anchor="middle" fill="#312e81">78%</text>
+          <text x="159" y="57" font-size="9" font-weight="700" text-anchor="middle" fill="#312e81">Khí Nitơ (N2)</text>
+          <text x="159" y="70" font-size="7.8" text-anchor="middle" fill="#4338ca">(21% Oxy)</text>
+          <rect x="214" y="12" width="93" height="66" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="260" y="40" font-size="18" font-weight="800" text-anchor="middle" fill="#0369a1">2,5%</text>
+          <text x="260" y="57" font-size="9" font-weight="700" text-anchor="middle" fill="#0369a1">Nước ngọt</text>
+          <text x="260" y="70" font-size="7.8" text-anchor="middle" fill="#0284c7">(97,5% mặn)</text>
+          <rect x="315" y="12" width="93" height="66" rx="8" fill="#f3e8ff" stroke="#7e22ce"/>
+          <text x="361" y="40" font-size="18" font-weight="800" text-anchor="middle" fill="#6b21a8">99%</text>
+          <text x="361" y="57" font-size="8.8" font-weight="700" text-anchor="middle" fill="#6b21a8">Băng ở 2 cực</text>
+          <text x="361" y="70" font-size="7.8" text-anchor="middle" fill="#7e22ce">(69% nước ngọt)</text>
+          <rect x="12" y="86" width="396" height="58" rx="8" fill="#fffbeb" stroke="#d97706"/>
+          <text x="210" y="104" font-size="9.8" font-weight="800" text-anchor="middle" fill="#92400e">⚡ QUY HOẠCH ĐIỆN VIỆT NAM (2030 ➔ 2045)</text>
+          <text x="210" y="120" font-size="8.8" font-weight="700" text-anchor="middle" fill="#be123c">📉 GIẢM: Than (28→18%) • Thủy điện (18→9%) • Nhập (5→2%)</text>
+          <text x="210" y="136" font-size="8.8" font-weight="700" text-anchor="middle" fill="#047857">📈 TĂNG: Gió (14→22%) • Mặt trời (13→20%) • Điện KHÍ (19→24%) ★</text>
+        </svg>`
+      },
+      v_func_hdi: {
+        cat: 'Ch.1-3',
+        title: '4 Chức năng MT, Phong hóa Vật lý & Chỉ số HDI / GDP–GNP',
+        cap: 'San lấp bãi bồi = hại Không gian sống. Phong hóa vật lý chỉ đổi kích thước, giữ nguyên chất đá. HDI (0–1): Giáo dục, Sức khỏe, Kinh tế. GDP (địa lý) ≠ GNP (công dân).',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <text x="106" y="20" font-size="9.5" font-weight="800" text-anchor="middle" fill="#065f46">🧩 4 CHỨC NĂNG MT</text>
+          <rect x="10" y="26" width="93" height="34" rx="6" fill="#d1fae5" stroke="#047857"/>
+          <text x="56" y="42" font-size="8.8" font-weight="800" text-anchor="middle" fill="#065f46">1. Không gian ★</text>
+          <text x="56" y="54" font-size="7.8" text-anchor="middle" fill="#047857">(Bẫy san lấp)</text>
+          <rect x="108" y="26" width="93" height="34" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="154" y="42" font-size="8.8" font-weight="800" text-anchor="middle" fill="#0369a1">2. Tài nguyên</text>
+          <text x="154" y="54" font-size="7.8" text-anchor="middle" fill="#0284c7">(Đất, nước, NL)</text>
+          <rect x="10" y="64" width="93" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/>
+          <text x="56" y="80" font-size="8.8" font-weight="800" text-anchor="middle" fill="#92400e">3. Chất thải</text>
+          <text x="56" y="92" font-size="7.8" text-anchor="middle" fill="#b45309">(Chứa, phân hủy)</text>
+          <rect x="108" y="64" width="93" height="34" rx="6" fill="#f3e8ff" stroke="#7e22ce"/>
+          <text x="154" y="80" font-size="8.8" font-weight="800" text-anchor="middle" fill="#6b21a8">4. Thông tin</text>
+          <text x="154" y="92" font-size="7.8" text-anchor="middle" fill="#7e22ce">(Lịch sử, gen)</text>
+          <rect x="10" y="104" width="191" height="40" rx="6" fill="#fff1f2" stroke="#be123c"/>
+          <text x="105" y="120" font-size="8.8" font-weight="800" text-anchor="middle" fill="#9f1239">🪨 PHONG HÓA VẬT LÝ</text>
+          <text x="105" y="135" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1e293b">Đổi kích thước • Giữ nguyên chất</text>
+          <rect x="210" y="12" width="198" height="72" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+          <text x="309" y="29" font-size="9.5" font-weight="800" text-anchor="middle" fill="#1e40af">📊 CHỈ SỐ HDI (0 ≤ HDI ≤ 1)</text>
+          <rect x="218" y="36" width="58" height="24" rx="5" fill="#2563eb"/>
+          <text x="247" y="51" font-size="8.3" font-weight="800" text-anchor="middle" fill="#fff">🎓 Giáo dục</text>
+          <rect x="280" y="36" width="58" height="24" rx="5" fill="#059669"/>
+          <text x="309" y="51" font-size="8.3" font-weight="800" text-anchor="middle" fill="#fff">❤️ Sức khỏe</text>
+          <rect x="342" y="36" width="58" height="24" rx="5" fill="#d97706"/>
+          <text x="371" y="51" font-size="8.3" font-weight="800" text-anchor="middle" fill="#fff">💰 Kinh tế</text>
+          <text x="309" y="76" font-size="8.2" font-weight="700" text-anchor="middle" fill="#1e40af">VN: nhóm cao từ 2019 (2021: 0,703)</text>
+          <rect x="210" y="90" width="96" height="54" rx="7" fill="#ecfdf5" stroke="#047857"/>
+          <text x="258" y="109" font-size="10.5" font-weight="800" text-anchor="middle" fill="#065f46">🗺️ GDP</text>
+          <text x="258" y="124" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1e293b">Trong lãnh thổ</text>
+          <text x="258" y="137" font-size="8.2" text-anchor="middle" fill="#047857">(D = Địa lý)</text>
+          <rect x="312" y="90" width="96" height="54" rx="7" fill="#fef3c7" stroke="#d97706"/>
+          <text x="360" y="109" font-size="10.5" font-weight="800" text-anchor="middle" fill="#92400e">🛂 GNP</text>
+          <text x="360" y="124" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1e293b">Công dân nước</text>
+          <text x="360" y="137" font-size="8.2" text-anchor="middle" fill="#b45309">(N = Người)</text>
+        </svg>`
+      },
+      v_nito4: {
+        cat: 'Ch.1-3',
+        title: 'Chu trình Nitơ (4 Bước Vi khuẩn Đất) & SV Phân giải',
+        cap: '1. Cố định (N2→NH3) → 2. Amon hóa (xác SV→NH4+) → 3. Nitrat hóa (NH4+→NO3-) → 4. Khử nitrat (NO3-→N2). SV phân giải: nấm, vi khuẩn, ĐV không xương sống.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <text x="145" y="19" font-size="9.8" font-weight="800" text-anchor="middle" fill="#065f46">🔄 CHU TRÌNH NITƠ (4 BƯỚC)</text>
+          <rect x="96" y="25" width="98" height="26" rx="13" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/>
+          <text x="145" y="42" font-size="9.5" font-weight="800" text-anchor="middle" fill="#312e81">☁️ Khí N2 (78%)</text>
+          <rect x="198" y="64" width="84" height="28" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="1.5"/>
+          <text x="240" y="77" font-size="8.5" font-weight="800" text-anchor="middle" fill="#065f46">1. Cố định N</text>
+          <text x="240" y="88" font-size="8.2" font-weight="700" text-anchor="middle" fill="#047857">N2 ➔ NH3</text>
+          <rect x="92" y="114" width="106" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="145" y="127" font-size="8.5" font-weight="800" text-anchor="middle" fill="#92400e">2. Amon hóa</text>
+          <text x="145" y="138" font-size="8.2" font-weight="700" text-anchor="middle" fill="#b45309">Xác SV ➔ NH4+</text>
+          <rect x="8" y="64" width="88" height="28" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="52" y="77" font-size="8.5" font-weight="800" text-anchor="middle" fill="#1e40af">3. Nitrat hóa</text>
+          <text x="52" y="88" font-size="8.2" font-weight="700" text-anchor="middle" fill="#1d4ed8">NH4+ ➔ NO3-</text>
+          <line x1="194" y1="38" x2="225" y2="62" stroke="#047857" stroke-width="2"/>
+          <line x1="225" y1="92" x2="198" y2="122" stroke="#d97706" stroke-width="2"/>
+          <line x1="92" y1="122" x2="64" y2="92" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="64" y1="62" x2="96" y2="38" stroke="#be123c" stroke-width="2" stroke-dasharray="4,2"/>
+          <text x="52" y="42" font-size="8.3" font-weight="800" text-anchor="middle" fill="#be123c">4. Khử nitrat</text>
+          <text x="52" y="53" font-size="8" font-weight="700" text-anchor="middle" fill="#be123c">NO3- ➔ N2</text>
+          <rect x="292" y="14" width="118" height="128" rx="8" fill="#ecfdf5" stroke="#047857"/>
+          <text x="351" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#065f46">🍄 SV PHÂN GIẢI</text>
+          <text x="351" y="56" font-size="9.2" font-weight="700" text-anchor="middle" fill="#1e293b">✓ Nấm</text>
+          <text x="351" y="74" font-size="9.2" font-weight="700" text-anchor="middle" fill="#1e293b">✓ Vi khuẩn</text>
+          <text x="351" y="92" font-size="9" font-weight="700" text-anchor="middle" fill="#1e293b">✓ ĐV không</text>
+          <text x="351" y="105" font-size="9" font-weight="700" text-anchor="middle" fill="#1e293b">xương sống</text>
+          <text x="351" y="128" font-size="8.5" font-weight="800" text-anchor="middle" fill="#be123c">❌ KHÔNG chọn virus</text>
+        </svg>`
+      },
+      v_agri_stats: {
+        cat: 'Ch.1-3',
+        title: 'CM Xanh vs NN 4.0 & Bộ Con số Vàng Ch.2–3 (2050, 70%, 95%, Hạng 16)',
+        cap: 'CM Xanh KHÔNG dùng canh tác hữu cơ. 2050: 9,7 tỷ người, 68% đô thị. Nước 70% Nông nghiệp; Đất >95% thực phẩm; 70% rác biển từ du lịch; VN hạng 16 ĐDSH; Trinh Nữ xâm lấn Tràm Chim.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="10" y="10" width="196" height="58" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="108" y="26" font-size="9.5" font-weight="800" text-anchor="middle" fill="#92400e">🌾 CÁCH MẠNG XANH (1950–60)</text>
+          <text x="108" y="42" font-size="8.6" text-anchor="middle" fill="#1e293b">Giống lùn, tưới tiêu, cơ giới, hóa chất</text>
+          <text x="108" y="57" font-size="8.6" font-weight="800" text-anchor="middle" fill="#be123c">❌ KHÔNG dùng canh tác hữu cơ</text>
+          <rect x="214" y="10" width="196" height="58" rx="7" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="312" y="26" font-size="9.5" font-weight="800" text-anchor="middle" fill="#065f46">🤖 NÔNG NGHIỆP 4.0</text>
+          <text x="312" y="42" font-size="8.8" font-weight="700" text-anchor="middle" fill="#1e293b">IoT • AI • Drone • Robot • GPS</text>
+          <text x="312" y="57" font-size="8.5" text-anchor="middle" fill="#047857">Blockchain truy xuất • Giảm lãng phí</text>
+          <rect x="10" y="75" width="96" height="68" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="58" y="92" font-size="9" font-weight="800" text-anchor="middle" fill="#1e40af">🏙️ MỐC 2050</text>
+          <text x="58" y="110" font-size="11.5" font-weight="800" text-anchor="middle" fill="#1d4ed8">9,7 tỷ</text>
+          <text x="58" y="126" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1e293b">68% đô thị</text>
+          <text x="58" y="138" font-size="7.8" text-anchor="middle" fill="#475569">🏖️ 70% rác biển</text>
+          <rect x="111" y="75" width="96" height="68" rx="7" fill="#d1fae5" stroke="#059669"/>
+          <text x="159" y="92" font-size="9" font-weight="800" text-anchor="middle" fill="#065f46">💧 NƯỚC &amp; ĐẤT</text>
+          <text x="159" y="110" font-size="10.5" font-weight="800" text-anchor="middle" fill="#047857">70% NN</text>
+          <text x="159" y="125" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1e293b">30% CN &amp; SH</text>
+          <text x="159" y="138" font-size="8.2" font-weight="800" text-anchor="middle" fill="#065f46">Đất &gt;95% T.phẩm</text>
+          <rect x="212" y="75" width="96" height="68" rx="7" fill="#f3e8ff" stroke="#7e22ce"/>
+          <text x="260" y="92" font-size="9" font-weight="800" text-anchor="middle" fill="#6b21a8">🦴 HÓA THẠCH</text>
+          <text x="260" y="109" font-size="8.8" font-weight="700" text-anchor="middle" fill="#1e293b">Than: 300tr năm</text>
+          <text x="260" y="123" font-size="8.5" text-anchor="middle" fill="#1e293b">Dầu: 50–100tr</text>
+          <text x="260" y="137" font-size="8.3" font-weight="800" text-anchor="middle" fill="#6b21a8">Phân hạch U-235</text>
+          <rect x="313" y="75" width="97" height="68" rx="7" fill="#fff1f2" stroke="#be123c"/>
+          <text x="361" y="92" font-size="9" font-weight="800" text-anchor="middle" fill="#9f1239">🦢 ĐDSH &amp; VN</text>
+          <text x="361" y="108" font-size="8.6" font-weight="800" text-anchor="middle" fill="#be123c">1/8 triệu loài</text>
+          <text x="361" y="122" font-size="8.6" font-weight="800" text-anchor="middle" fill="#047857">VN: 16% • Hạng 16</text>
+          <text x="361" y="136" font-size="7.8" font-weight="700" text-anchor="middle" fill="#1e293b">Trinh Nữ➔Tràm Chim</text>
+        </svg>`
+      },
+      v_plastic7: {
+        cat: 'Ch.4-5',
+        title: '7 Mã Nhựa (1–7) & Ma trận Bio-based vs Biodegradable',
+        cap: 'Bẫy 7 mã nhựa: 5-PP chịu nhiệt microwave; 3-PVC chứa Clo đốt độc; 7-OTHER có thể chứa BPA. Bio-based (gốc thực vật) KHÔNG đồng nghĩa Biodegradable (tự phân hủy).',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <text x="210" y="19" font-size="9.8" font-weight="800" text-anchor="middle" fill="#0f172a">♻️ 7 MÃ NHỰA TRUYỀN THỐNG (CHÚ Ý 3 BẪY MÀU ĐẬM)</text>
+          <rect x="10" y="25" width="53" height="46" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="36" y="42" font-size="11" font-weight="800" text-anchor="middle" fill="#0369a1">1</text>
+          <text x="36" y="54" font-size="8.5" font-weight="800" text-anchor="middle" fill="#1e293b">PET</text>
+          <text x="36" y="65" font-size="7.4" text-anchor="middle" fill="#475569">Chai nước</text>
+          <rect x="68" y="25" width="53" height="46" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="94" y="42" font-size="11" font-weight="800" text-anchor="middle" fill="#0369a1">2</text>
+          <text x="94" y="54" font-size="8.5" font-weight="800" text-anchor="middle" fill="#1e293b">HDPE</text>
+          <text x="94" y="65" font-size="7.4" text-anchor="middle" fill="#475569">Dầu gội</text>
+          <rect x="126" y="25" width="55" height="46" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
+          <text x="153" y="42" font-size="11" font-weight="800" text-anchor="middle" fill="#be123c">3 ★</text>
+          <text x="153" y="54" font-size="8.5" font-weight="800" text-anchor="middle" fill="#9f1239">PVC</text>
+          <text x="153" y="65" font-size="7.4" font-weight="700" text-anchor="middle" fill="#be123c">Clo độc!</text>
+          <rect x="186" y="25" width="53" height="46" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+          <text x="212" y="42" font-size="11" font-weight="800" text-anchor="middle" fill="#334155">4</text>
+          <text x="212" y="54" font-size="8.5" font-weight="800" text-anchor="middle" fill="#1e293b">LDPE</text>
+          <text x="212" y="65" font-size="7.4" text-anchor="middle" fill="#475569">Túi nilon</text>
+          <rect x="244" y="25" width="55" height="46" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+          <text x="271" y="42" font-size="11" font-weight="800" text-anchor="middle" fill="#047857">5 ★</text>
+          <text x="271" y="54" font-size="8.5" font-weight="800" text-anchor="middle" fill="#065f46">PP</text>
+          <text x="271" y="65" font-size="7.3" font-weight="700" text-anchor="middle" fill="#047857">Microwave</text>
+          <rect x="304" y="25" width="50" height="46" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+          <text x="329" y="42" font-size="11" font-weight="800" text-anchor="middle" fill="#334155">6</text>
+          <text x="329" y="54" font-size="8.5" font-weight="800" text-anchor="middle" fill="#1e293b">PS</text>
+          <text x="329" y="65" font-size="7.4" text-anchor="middle" fill="#475569">Hộp xốp</text>
+          <rect x="359" y="25" width="51" height="46" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="384" y="42" font-size="11" font-weight="800" text-anchor="middle" fill="#b45309">7 ★</text>
+          <text x="384" y="54" font-size="8" font-weight="800" text-anchor="middle" fill="#92400e">OTHER</text>
+          <text x="384" y="65" font-size="7.4" font-weight="700" text-anchor="middle" fill="#b45309">Chứa BPA</text>
+          <rect x="10" y="79" width="196" height="65" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="108" y="96" font-size="9.2" font-weight="800" text-anchor="middle" fill="#065f46">✅ PHÂN HỦY SINH HỌC</text>
+          <text x="108" y="114" font-size="9.5" font-weight="800" text-anchor="middle" fill="#047857">PLA (ngô/sắn) • PHA (vi khuẩn)</text>
+          <text x="108" y="131" font-size="8.8" font-weight="700" text-anchor="middle" fill="#1e293b">+ PBS (nhựa phân hủy SH)</text>
+          <rect x="214" y="79" width="196" height="65" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+          <text x="312" y="96" font-size="9.2" font-weight="800" text-anchor="middle" fill="#9f1239">⚠️ BẪY BIO-BASED ≠ TỰ HỦY</text>
+          <text x="312" y="114" font-size="9.5" font-weight="800" text-anchor="middle" fill="#be123c">Bio-PE &amp; Bio-PET</text>
+          <text x="312" y="131" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1e293b">Gốc thực vật nhưng KHÔNG tự hủy!</text>
+        </svg>`
+      },
+      v_air_water4: {
+        cat: 'Ch.4-5',
+        title: 'ONMT vs STMT (5 Tiêu chí), Mưa axit vs Khói mù & Bước 4–5 XLNT',
+        cap: 'ONMT: nhanh, theo chất, lệch QCVN. STMT: từ từ, theo mức độ, quy hoạch khai thác. Mưa axit (SO2, NO2, HNO3): công trình/chua đất; Khói mù QH: tầm nhìn & hô hấp. XLNT: B4 UF/MF → B5 UV/O3/Clo.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="10" y="10" width="196" height="64" rx="7" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+          <text x="108" y="26" font-size="9.3" font-weight="800" text-anchor="middle" fill="#9f1239">⚡ Ô NHIỄM MT (ONMT)</text>
+          <text x="18" y="42" font-size="8.6" fill="#1e293b">• Xả thải • Biểu hiện <tspan font-weight="800">NHANH</tspan></text>
+          <text x="18" y="56" font-size="8.6" fill="#1e293b">• Lệch QCVN • Chia theo <tspan font-weight="800">CHẤT</tspan></text>
+          <text x="18" y="69" font-size="8.2" font-weight="700" fill="#be123c">🫧 Xà phòng ➔ Chất hoạt động BM</text>
+          <rect x="214" y="10" width="196" height="64" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="312" y="26" font-size="9.3" font-weight="800" text-anchor="middle" fill="#92400e">⏳ SUY THOÁI MT (STMT)</text>
+          <text x="222" y="42" font-size="8.6" fill="#1e293b">• Khai thác quá mức • <tspan font-weight="800">TỪ TỪ</tspan></text>
+          <text x="222" y="56" font-size="8.6" fill="#1e293b">• Giảm chất &amp; lượng • Theo <tspan font-weight="800">MỨC ĐỘ</tspan></text>
+          <text x="222" y="69" font-size="8.2" font-weight="700" fill="#b45309">• Khắc phục: Quy hoạch khai thác</text>
+          <rect x="10" y="81" width="196" height="63" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="108" y="97" font-size="9.2" font-weight="800" text-anchor="middle" fill="#1e40af">🌧️ MƯA AXIT vs 🌫️ KHÓI MÙ</text>
+          <text x="18" y="113" font-size="8.5" fill="#1e293b">• <tspan font-weight="800">Mưa axit</tspan> (SO2, NO2, HNO3):</text>
+          <text x="25" y="125" font-size="8.3" fill="#1e293b">Hỏng công trình, chua đất, giảm ĐDSH</text>
+          <text x="18" y="138" font-size="8.5" font-weight="800" fill="#be123c">• Khói mù QH: Tầm nhìn &amp; Hô hấp</text>
+          <rect x="214" y="81" width="196" height="63" rx="7" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="312" y="97" font-size="9.2" font-weight="800" text-anchor="middle" fill="#065f46">💧 XỬ LÝ NƯỚC THẢI (B4 ➔ B5)</text>
+          <rect x="222" y="104" width="84" height="33" rx="5" fill="#d1fae5" stroke="#047857"/>
+          <text x="264" y="118" font-size="8.4" font-weight="800" text-anchor="middle" fill="#065f46">B4. Lọc tinh</text>
+          <text x="264" y="131" font-size="8.2" font-weight="700" text-anchor="middle" fill="#1e293b">Màng UF, MF</text>
+          <text x="312" y="124" font-size="11" font-weight="800" text-anchor="middle" fill="#047857">➔</text>
+          <rect x="319" y="104" width="84" height="33" rx="5" fill="#047857"/>
+          <text x="361" y="118" font-size="8.4" font-weight="800" text-anchor="middle" fill="#fff">B5. Khử trùng</text>
+          <text x="361" y="131" font-size="8.2" font-weight="700" text-anchor="middle" fill="#d1fae5">UV, Ozone, Clo</text>
+        </svg>`
+      },
+      v_ctnh4: {
+        cat: 'Ch.4-5',
+        title: '4 Đặc tính Chất thải Nguy hại (CTNH) & Tách Rác Bệnh viện',
+        cap: '4 đặc tính CTNH: Cháy nổ, Ăn mòn (pH ≤ 2 hoặc ≥ 12.5), Độc tính (Chì, Thủy ngân, Dioxin, PCB), Lây nhiễm. Rác căn tin, thùng giấy thuốc, thức ăn thừa là RÁC THƯỜNG.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <text x="128" y="20" font-size="9.6" font-weight="800" text-anchor="middle" fill="#9f1239">☢️ 4 ĐẶC TÍNH CTNH (XỬ LÝ RIÊNG)</text>
+          <rect x="10" y="27" width="115" height="54" rx="7" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+          <text x="67" y="45" font-size="9.2" font-weight="800" text-anchor="middle" fill="#be123c">🔥 Dễ cháy / nổ</text>
+          <text x="67" y="61" font-size="8.2" text-anchor="middle" fill="#1e293b">Dung môi, dầu mỡ,</text>
+          <text x="67" y="73" font-size="8.2" text-anchor="middle" fill="#1e293b">vỏ thùng sơn, giẻ dầu</text>
+          <rect x="131" y="27" width="115" height="54" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="188" y="45" font-size="9.2" font-weight="800" text-anchor="middle" fill="#92400e">🧪 Ăn mòn</text>
+          <text x="188" y="62" font-size="8.8" font-weight="800" text-anchor="middle" fill="#b45309">pH ≤ 2 hoặc ≥ 12,5</text>
+          <text x="188" y="74" font-size="8" text-anchor="middle" fill="#1e293b">Axit, kiềm, ắc quy</text>
+          <rect x="10" y="88" width="115" height="56" rx="7" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
+          <text x="67" y="105" font-size="9.2" font-weight="800" text-anchor="middle" fill="#6b21a8">☠️ Độc tính</text>
+          <text x="67" y="120" font-size="8.2" font-weight="700" text-anchor="middle" fill="#1e293b">Chì, Hg, Cd, Asen</text>
+          <text x="67" y="133" font-size="8.2" font-weight="700" text-anchor="middle" fill="#6b21a8">Dioxin, PCB, xi mạ</text>
+          <rect x="131" y="88" width="115" height="56" rx="7" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+          <text x="188" y="105" font-size="9.2" font-weight="800" text-anchor="middle" fill="#9f1239">☣️ Lây nhiễm</text>
+          <text x="188" y="120" font-size="8.2" font-weight="700" text-anchor="middle" fill="#1e293b">Kim tiêm, dao mổ,</text>
+          <text x="188" y="133" font-size="8.2" text-anchor="middle" fill="#1e293b">mẫu bệnh phẩm, thuốc</text>
+          <rect x="255" y="14" width="155" height="130" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+          <text x="332" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#065f46">✅ KHÔNG PHẢI CTNH</text>
+          <text x="332" y="49" font-size="8.5" font-weight="700" text-anchor="middle" fill="#047857">(Rác thường ở bệnh viện)</text>
+          <line x1="270" y1="58" x2="395" y2="58" stroke="#a7f3d0"/>
+          <text x="332" y="78" font-size="9" font-weight="700" text-anchor="middle" fill="#1e293b">🍽️ Rác khu căn tin</text>
+          <text x="332" y="99" font-size="9" font-weight="700" text-anchor="middle" fill="#1e293b">📦 Thùng giấy thuốc</text>
+          <text x="332" y="120" font-size="9" font-weight="700" text-anchor="middle" fill="#1e293b">🥗 Thực phẩm thừa</text>
+        </svg>`
+      },
+      v_nz_kyoto: {
+        cat: 'Ch.4-5',
+        title: 'Trung hòa Carbon vs Net Zero, CCS/CCUS & 3 Cơ chế Kyoto (1997)',
+        cap: 'Trung hòa C: chỉ CO2, không bắt cắt. Net Zero: tất cả KNK, bắt cắt 90–95% toàn chuỗi. CCS tách CO2 trước/trong/sau đốt. Kyoto: JI (PT↔PT), CDM (PT→Đang PT), Kinh doanh PT.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="10" y="10" width="202" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="111" y="26" font-size="9.2" font-weight="800" text-anchor="middle" fill="#0f172a">⚖️ TRUNG HÒA C vs NET ZERO</text>
+          <rect x="18" y="33" width="186" height="26" rx="5" fill="#fef3c7" stroke="#d97706"/>
+          <text x="24" y="45" font-size="8.3" font-weight="800" fill="#92400e">Trung hòa C: Chỉ CO2 • 0% bắt cắt</text>
+          <text x="24" y="55" font-size="7.8" fill="#1e293b">Mua tín chỉ bù 100% (trực tiếp + NL)</text>
+          <rect x="18" y="63" width="154" height="26" rx="5" fill="#047857"/>
+          <text x="95" y="75" font-size="8.3" font-weight="800" text-anchor="middle" fill="#fff">Net Zero: All KNK • Cắt 90–95%</text>
+          <text x="95" y="85" font-size="7.6" text-anchor="middle" fill="#d1fae5">Bắt buộc toàn chuỗi cung ứng</text>
+          <rect x="174" y="63" width="30" height="26" rx="5" fill="#f59e0b"/>
+          <text x="189" y="79" font-size="8" font-weight="800" text-anchor="middle" fill="#0f172a">5–10%</text>
+          <rect x="218" y="10" width="192" height="90" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+          <text x="314" y="26" font-size="9.2" font-weight="800" text-anchor="middle" fill="#1e40af">📜 NGHỊ ĐỊNH THƯ KYOTO (1997)</text>
+          <text x="225" y="43" font-size="8.5" fill="#1e293b">1. <tspan font-weight="800" fill="#1d4ed8">JI (Đồng TH):</tspan> PT ↔ Nước PT</text>
+          <text x="225" y="59" font-size="8.5" fill="#1e293b">2. <tspan font-weight="800" fill="#047857">CDM (PT sạch):</tspan> PT ➔ Đang PT ★</text>
+          <text x="225" y="75" font-size="8.5" fill="#1e293b">3. <tspan font-weight="800">Kinh doanh phát thải</tspan></text>
+          <text x="225" y="91" font-size="8.3" font-weight="800" fill="#be123c">❌ Sản xuất sạch hơn ≠ Kyoto</text>
+          <rect x="10" y="106" width="196" height="38" rx="6" fill="#ecfdf5" stroke="#059669"/>
+          <text x="108" y="122" font-size="8.6" font-weight="800" text-anchor="middle" fill="#065f46">🏭 CCS/CCUS (Tách CO2)</text>
+          <text x="108" y="136" font-size="8.5" font-weight="700" text-anchor="middle" fill="#047857">Trước • Trong • Sau khi đốt</text>
+          <rect x="214" y="106" width="196" height="38" rx="6" fill="#f3e8ff" stroke="#7e22ce"/>
+          <text x="312" y="122" font-size="8.5" font-weight="800" text-anchor="middle" fill="#6b21a8">⚡ Hydro xanh • CBAM (Thuế biên)</text>
+          <text x="312" y="136" font-size="8.3" font-weight="700" text-anchor="middle" fill="#1e293b">Khí hậu = 30 năm ≠ Thời tiết</text>
+        </svg>`
+      },
+      v_bs10: {
+        cat: 'Ch.6-7',
+        title: '10 Chỉ thị Đơn Thước đo BS — Chốt Bẫy Ie2 & Ie3',
+        cap: 'Lòng đỏ (Ih1–5): Xã hội (BHYT, thu nhập, >15t biết chữ, ko phạm pháp, nữ cán bộ). Lòng trắng (Ie1–5): Sinh thái — CỰC CHÚ Ý Ie2 (Hộ nước sạch) & Ie3 (Trẻ <5t không viêm phổi cấp)!',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="10" y="12" width="192" height="131" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+          <text x="106" y="30" font-size="9.6" font-weight="800" text-anchor="middle" fill="#92400e">🟡 PHÚC LỢI XÃ HỘI (Ih × 20)</text>
+          <text x="18" y="50" font-size="8.8" fill="#1e293b"><tspan font-weight="800">Ih1:</tspan> Dân số có Bảo hiểm y tế</text>
+          <text x="18" y="69" font-size="8.8" fill="#1e293b"><tspan font-weight="800">Ih2:</tspan> Thu nhập ngoài ăn uống</text>
+          <text x="18" y="88" font-size="8.8" fill="#1e293b"><tspan font-weight="800">Ih3:</tspan> Người lớn &gt;15t biết chữ</text>
+          <text x="18" y="107" font-size="8.8" fill="#1e293b"><tspan font-weight="800">Ih4:</tspan> Không phạm pháp / tệ nạn</text>
+          <text x="18" y="126" font-size="8.8" fill="#1e293b"><tspan font-weight="800">Ih5:</tspan> Nữ cán bộ / nam cấp xã</text>
+          <rect x="208" y="12" width="202" height="131" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+          <text x="309" y="30" font-size="9.6" font-weight="800" text-anchor="middle" fill="#065f46">🟢 PHÚC LỢI SINH THÁI (Ie × 20)</text>
+          <text x="216" y="48" font-size="8.8" fill="#1e293b"><tspan font-weight="800">Ie1:</tspan> Diện tích đất không ô nhiễm</text>
+          <rect x="213" y="54" width="192" height="44" rx="5" fill="#fff1f2" stroke="#be123c" stroke-width="1.6"/>
+          <text x="218" y="70" font-size="8.8" font-weight="800" fill="#be123c">⚠️ Ie2: Hộ cấp nước sạch ★</text>
+          <text x="218" y="88" font-size="8.6" font-weight="800" fill="#be123c">⚠️ Ie3: Trẻ &lt;5t ko viêm phổi ★</text>
+          <text x="216" y="114" font-size="8.8" fill="#1e293b"><tspan font-weight="800">Ie4:</tspan> Cây/con bản địa bảo tồn</text>
+          <text x="216" y="132" font-size="8.8" fill="#1e293b"><tspan font-weight="800">Ie5:</tspan> Đất dùng hợp lý (trừ trọc)</text>
+        </svg>`
+      },
+      v_psdgi4: {
+        cat: 'Ch.6-7',
+        title: 'Thang 4 Màu PSDGI, Công thức Nghịch biến & 3 PP Đánh giá VN',
+        cap: 'Nghịch biến (càng thấp càng tốt): (x_max - x_i)/(x_max - x_min)×100. 4 màu: Đỏ <40 Khẩn cấp • Cam 40–59.9 Ngân sách/QH • Vàng 60–79.9 Rà soát • Xanh 80+ Duy trì. AHP áp dụng cho 145 chỉ tiêu TT 02/2025.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <text x="210" y="19" font-size="9.6" font-weight="800" text-anchor="middle" fill="#0f172a">🚦 THANG 4 MÀU CHÍNH SÁCH PSDGI (0 – 100 ĐIỂM)</text>
+          <rect x="10" y="25" width="97" height="40" rx="6" fill="#be123c"/>
+          <text x="58" y="42" font-size="9.5" font-weight="800" text-anchor="middle" fill="#fff">ĐỎ (&lt;40)</text>
+          <text x="58" y="56" font-size="8.2" font-weight="700" text-anchor="middle" fill="#ffe4e6">Can thiệp khẩn cấp</text>
+          <rect x="111" y="25" width="98" height="40" rx="6" fill="#ea580c"/>
+          <text x="160" y="42" font-size="9.5" font-weight="800" text-anchor="middle" fill="#fff">CAM (40–59,9)</text>
+          <text x="160" y="56" font-size="8.2" font-weight="700" text-anchor="middle" fill="#ffedd5">Ngân sách &amp; Q.hoạch</text>
+          <rect x="213" y="25" width="97" height="40" rx="6" fill="#eab308"/>
+          <text x="261" y="42" font-size="9.5" font-weight="800" text-anchor="middle" fill="#0f172a">VÀNG (60–79,9)</text>
+          <text x="261" y="56" font-size="8.2" font-weight="700" text-anchor="middle" fill="#422006">Rà soát chỉ tiêu thấp</text>
+          <rect x="314" y="25" width="96" height="40" rx="6" fill="#047857"/>
+          <text x="362" y="42" font-size="9.5" font-weight="800" text-anchor="middle" fill="#fff">XANH (80–100)</text>
+          <text x="362" y="56" font-size="8.2" font-weight="700" text-anchor="middle" fill="#d1fae5">Duy trì &amp; chia sẻ</text>
+          <rect x="10" y="73" width="206" height="71" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+          <text x="113" y="90" font-size="9.2" font-weight="800" text-anchor="middle" fill="#9f1239">🧮 CHUẨN HÓA NGHỊCH BIẾN ★</text>
+          <text x="113" y="108" font-size="9.5" font-weight="800" text-anchor="middle" fill="#be123c">S = (Max − x) / (Max − Min) × 100</text>
+          <text x="113" y="124" font-size="8.4" font-weight="700" text-anchor="middle" fill="#1e293b">VD: (80 − 35)/(80 − 10)×100 = 64,29</text>
+          <text x="113" y="138" font-size="8" text-anchor="middle" fill="#475569">(Đồng biến dùng tử: x − Min)</text>
+          <rect x="222" y="73" width="188" height="71" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="316" y="90" font-size="9.2" font-weight="800" text-anchor="middle" fill="#065f46">🇻🇳 3 PP ĐỊNH LƯỢNG SDGs</text>
+          <text x="230" y="107" font-size="8.4" fill="#1e293b">1. <tspan font-weight="800">SDG Index Score</tspan> (0–100)</text>
+          <text x="230" y="122" font-size="8.4" font-weight="800" fill="#047857">2. AHP: 145 chỉ tiêu TT 02/2025</text>
+          <text x="230" y="137" font-size="8.4" fill="#1e293b">3. <tspan font-weight="800">Scorecard ESG</tspan> (doanh nghiệp)</text>
+        </svg>`
+      },
+      v_ocean_ch7: {
+        cat: 'Ch.6-7',
+        title: 'Acid hóa Đại dương, Dấu chân C & Mục tiêu Chất ô nhiễm (Ch.7)',
+        cap: 'CO2 khí tăng → CO2 biển tăng → Acid hóa hại loài biên độ pH hẹp. Dấu chân C: 3 cấp độ & 3 lợi ích DN. Ch.7: Dệt nhuộm/thuộc da hạ chì, crom; SH/BV hạ E.coli, coliform; Đất giảm mặn/phèn.',
+        svg: `<svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="10" fill="#f8fafc"/>
+          <rect x="10" y="12" width="196" height="74" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="108" y="28" font-size="9.3" font-weight="800" text-anchor="middle" fill="#1e40af">🌊 ACID HÓA ĐẠI DƯƠNG</text>
+          <text x="108" y="46" font-size="8.8" font-weight="800" text-anchor="middle" fill="#0369a1">CO2 khí ↑ ➔ CO2 nước biển ↑</text>
+          <text x="108" y="62" font-size="8.8" font-weight="800" text-anchor="middle" fill="#be123c">⬇ pH biển giảm (Acid hóa)</text>
+          <text x="108" y="78" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1e293b">Hại loài <tspan font-weight="800" fill="#be123c">biên độ pH hẹp</tspan> (san hô)</text>
+          <rect x="10" y="92" width="196" height="52" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="108" y="109" font-size="9.2" font-weight="800" text-anchor="middle" fill="#92400e">👣 DẤU CHÂN CARBON (Online 2)</text>
+          <text x="108" y="124" font-size="8.4" font-weight="700" text-anchor="middle" fill="#1e293b">3 cấp: Cá nhân • Tổ chức • DN</text>
+          <text x="108" y="138" font-size="8.2" font-weight="700" text-anchor="middle" fill="#047857">3 lợi ích DN: Tín chỉ • Chi phí • Lãng phí</text>
+          <rect x="214" y="12" width="196" height="132" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="312" y="30" font-size="9.5" font-weight="800" text-anchor="middle" fill="#065f46">🎯 MỤC TIÊU Ô NHIỄM (CH.7)</text>
+          <rect x="222" y="38" width="180" height="30" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+          <text x="312" y="51" font-size="8.5" font-weight="800" text-anchor="middle" fill="#047857">🏭 Dệt nhuộm, thuộc da, luyện kim</text>
+          <text x="312" y="63" font-size="8.4" font-weight="700" text-anchor="middle" fill="#1e293b">Hạ kim loại nặng: Chì, Crom</text>
+          <rect x="222" y="72" width="180" height="30" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+          <text x="312" y="85" font-size="8.5" font-weight="800" text-anchor="middle" fill="#0284c7">🏥 Nước sinh hoạt &amp; bệnh viện</text>
+          <text x="312" y="97" font-size="8.4" font-weight="700" text-anchor="middle" fill="#1e293b">Hạ E.coli, Coliform, N, P tổng</text>
+          <rect x="222" y="106" width="180" height="30" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+          <text x="312" y="119" font-size="8.5" font-weight="800" text-anchor="middle" fill="#92400e">🌱 Bảo vệ Môi trường Đất</text>
+          <text x="312" y="131" font-size="8.3" font-weight="700" text-anchor="middle" fill="#1e293b">Giảm mặn/phèn • Lớp phủ trung du</text>
         </svg>`
       }
     };
@@ -3958,7 +4310,7 @@
   {
     "id": "day2",
     "title": "📅 Ngày 2 (17/12 • 1.5–2 giờ + Trưa 18/12)",
-    "desc": "Chốt mỏ điểm Ch.6 (17 SDGs + bấm Casio BS/LSI + Phản xạ 10s), làm 1 đề 60 câu trộn tính bấm giờ, xóa sạch sổ câu sai và đọc 15 sơ đồ trưa 18/12."
+    "desc": "Chốt mỏ điểm Ch.6 (17 SDGs + bấm Casio BS/LSI + Phản xạ 10s), làm 1 đề 60 câu trộn tính bấm giờ, xóa sạch sổ câu sai và đọc 25 sơ đồ trưa 18/12."
   }
 ];
 
@@ -4355,11 +4707,11 @@
       f21: 'v_bs', f22: 'v_bs', f23: 'v_qlmt', f24: 'v_qlmt', f25: 'v_qlmt',
       f26: 'v_3sys', f27: 'v_pyramid', f28: 'v_num4', f29: 'v_pyramid', f30: 'v_invasive',
       f31: 'v_ccact', f32: 'v_qlmt',
-      f33: 'v_atmo', f34: 'v_3sys', f35: 'v_3sys', f36: 'v_econ',
-      f37: 'v_water5r', f38: 'v_water5r', f39: 'v_ccact', f40: 'v_ccact',
-      f41: 'v_bs', f42: 'v_sdg3', f43: 'v_sdg3', f44: 'v_qlmt',
-      f45: 'v_atmo', f46: 'v_flow', f47: 'v_econ', f48: 'v_water5r',
-      f49: 'v_water5r', f50: 'v_cc3'
+      f33: 'v_atmo', f34: 'v_func_hdi', f35: 'v_func_hdi', f36: 'v_agri_stats',
+      f37: 'v_plastic7', f38: 'v_air_water4', f39: 'v_nz_kyoto', f40: 'v_nz_kyoto',
+      f41: 'v_bs10', f42: 'v_psdgi4', f43: 'v_psdgi4', f44: 'v_qlmt',
+      f45: 'v_atmo', f46: 'v_nito4', f47: 'v_agri_stats', f48: 'v_air_water4',
+      f49: 'v_ctnh4', f50: 'v_ocean_ch7'
     };
 
     function getVisualForMcq(q) {
@@ -4368,27 +4720,43 @@
       if (q.dyn === 'sdg') return 'v_sdg3';
       const t = (q.q + ' ' + q.exp).toLowerCase();
       if (q.cat === 'Ch.1-3') {
+        if (/cách mạng xanh|rác thải biển|2050|tràm chim|sếu đầu đỏ|95% thực phẩm|1 triệu/.test(t)) return 'v_agri_stats';
+        if (/chức năng|phong hóa|hdi|gdp|gnp/.test(t)) return 'v_func_hdi';
+        if (/nitrat hóa|amon hóa|sinh vật phân giải/.test(t)) return 'v_nito4';
+        if (/nhiệt điện khí|2045|nước ngọt.*thủy quyển/.test(t)) return 'v_num4';
         if (/phân hệ|nhân tạo|xã hội.*kinh tế/.test(t)) return 'v_3sys';
-        if (/ozon|o3|bình lưu|đối lưu/.test(t)) return 'v_atmo';
+        if (/ozon|o3|bình lưu|đối lưu|thuận nhiệt|sinh quyển|bước sóng/.test(t)) return 'v_atmo';
         if (/dòng năng lượng|chu trình|hoàn hảo|photpho/.test(t)) return 'v_flow';
         if (/ngoại lai/.test(t)) return 'v_invasive';
         if (/hái lượm|săn bắt|loại rừng/.test(t)) return 'v_econ';
         if (/không tái tạo|sơ cấp|thứ cấp|hạt nhân/.test(t)) return 'v_energy';
-        if (/kim tự tháp|thủy điện|địa nhiệt|sinh khối|2045/.test(t)) return 'v_pyramid';
+        if (/kim tự tháp|thủy điện|địa nhiệt|sinh khối/.test(t)) return 'v_pyramid';
         return 'v_num4';
       }
-      if (q.cat === 'Ch.4') return 'v_water5r';
+      if (q.cat === 'Ch.4') {
+        if (/7 mã nhựa|bio-pet|bio-based|5-pp|3-pvc/.test(t)) return 'v_plastic7';
+        if (/mưa axit|khói mù|hno3|bước 04|onmt|suy thoái môi trường/.test(t)) return 'v_air_water4';
+        if (/bệnh viện|dioxin|ăn mòn|căn tin/.test(t)) return 'v_ctnh4';
+        return 'v_water5r';
+      }
       if (q.cat === 'Ch.5') {
         if (/ozon|uv-b/.test(t)) return 'v_atmo';
-        if (/giảm thiểu|thích ứng|net zero|trung hòa|ai phân luồng|50\.000/.test(t)) return 'v_ccact';
+        if (/acid hóa|dấu chân carbon/.test(t)) return 'v_ocean_ch7';
+        if (/kyoto|cdm|ccs|ccus|cbam|hydro xanh|bảng slide chương 5/.test(t)) return 'v_nz_kyoto';
+        if (/giảm thiểu|thích ứng|net zero|trung hòa|ai phân luồng|50\.000|tiết kiệm/.test(t)) return 'v_ccact';
         return 'v_cc3';
       }
       if (q.cat === 'Ch.6') {
+        if (/nghịch biến|4 màu|psdgi|ahp|02\/2025/.test(t)) return 'v_psdgi4';
+        if (/ie3|viêm phổi|10 chỉ thị/.test(t)) return 'v_bs10';
         if (/sdg/.test(t)) return 'v_sdg3';
         if (/lsi|nath|trọng số|nước sạch/.test(t)) return 'v_lsi';
         return 'v_bs';
       }
-      if (q.cat === 'Ch.7') return 'v_qlmt';
+      if (q.cat === 'Ch.7') {
+        if (/dệt nhuộm|e\.coli|coliform|mục tiêu đối với chất ô nhiễm/.test(t)) return 'v_ocean_ch7';
+        return 'v_qlmt';
+      }
       return null;
     }
 
@@ -4475,6 +4843,7 @@
       lsiStreak: 0,
       fastStreak: 0,
       autoNext: false,
+      hideMasteredCards: false,
       beginnerChecked: {}
     };
 
@@ -4540,6 +4909,7 @@
       state.dark = typeof p.dark === 'boolean' ? p.dark : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
       state.fx = typeof p.fx === 'boolean' ? p.fx : true;
       state.autoNext = p.autoNext === true;
+      state.hideMasteredCards = p.hideMasteredCards === true;
       state.lsiStreak = Number.isFinite(Number(p.lsiStreak)) ? Math.max(0, Math.floor(Number(p.lsiStreak))) : 0;
       state.fastStreak = Number.isFinite(Number(p.fastStreak)) ? Math.max(0, Math.floor(Number(p.fastStreak))) : 0;
 
@@ -5404,16 +5774,32 @@
       }, { passive: true });
     }
 
+    function getFcPool(cat) {
+      let list;
+      if (cat === 'ALL') list = [...FLASHCARDS];
+      else if (cat === 'FINAL5') list = FLASHCARDS.filter(c => c.pack === 'final');
+      else if (cat === 'TIER10') list = FLASHCARDS.filter(c => c.tier === '10');
+      else if (cat === 'DUE') list = FLASHCARDS.filter(isDue).sort((a, b) => ((appState.srs[b.id] || {}).miss || 0) - ((appState.srs[a.id] || {}).miss || 0));
+      else if (cat === 'Lỗi sai cũ') list = FLASHCARDS.filter(c => c.trapCat);
+      else list = FLASHCARDS.filter(c => c.cat === cat);
+      if (appState.hideMasteredCards) list = list.filter(c => !appState.flashMastered[c.id]);
+      return list;
+    }
+
+    function toggleHideMastered() {
+      appState.hideMasteredCards = !appState.hideMasteredCards;
+      saveState();
+      setFlashFilter(flashFilter);
+      showToast(appState.hideMasteredCards
+        ? '🙈 Đã BẬT ẩn thẻ đã thuộc — chỉ hiện thẻ chưa thuộc!'
+        : '👁️ Đã TẮT ẩn thẻ đã thuộc — hiện lại toàn bộ thẻ');
+    }
+
     function setFlashFilter(cat) {
       clearTimeout(fcChangeTimer); fcChangeTimer = null;
       fcTransitioning = false;
       flashFilter = cat;
-      if (cat === 'ALL') filteredCards = [...FLASHCARDS];
-      else if (cat === 'FINAL5') filteredCards = FLASHCARDS.filter(c => c.pack === 'final');
-      else if (cat === 'TIER10') filteredCards = FLASHCARDS.filter(c => c.tier === '10');
-      else if (cat === 'DUE') filteredCards = FLASHCARDS.filter(isDue).sort((a, b) => ((appState.srs[b.id] || {}).miss || 0) - ((appState.srs[a.id] || {}).miss || 0));
-      else if (cat === 'Lỗi sai cũ') filteredCards = FLASHCARDS.filter(c => c.trapCat);
-      else filteredCards = FLASHCARDS.filter(c => c.cat === cat);
+      filteredCards = getFcPool(cat);
       flashIdx = 0; isFlipped = false; fcTransitioning = false;
       renderFlashcard();
     }
@@ -5426,7 +5812,9 @@
       const hint = document.getElementById('fc-srs-hint');
       if (!hasCard) {
         flipBtn.classList.add('btn-locked'); againBtn.classList.add('btn-locked'); goodBtn.classList.add('btn-locked');
-        hint.textContent = 'Đã hoàn thành hết thẻ trong mục này!';
+        hint.textContent = appState.hideMasteredCards
+          ? 'Chế độ Ẩn đã thuộc đang BẬT — bạn đã thuộc hết thẻ mục này!'
+          : 'Đã hoàn thành hết thẻ trong mục này!';
         return;
       }
       flipBtn.classList.remove('btn-locked');
@@ -5435,24 +5823,39 @@
       goodBtn.classList.toggle('btn-locked', !isFlipped);
       const st = srs(filteredCards[flashIdx].id);
       const nextBox = Math.min(st.box + 1, 3);
-      hint.textContent = isFlipped
-        ? `Nếu Đã thuộc: hẹn ôn lại sau ${SRS_LABELS[nextBox]} • Cần ôn lại: sau 10 phút`
-        : 'Tự nhẩm rồi lật thẻ trước khi chấm thuộc (tránh thuộc ảo)';
+      hint.textContent = appState.hideMasteredCards
+        ? 'Chế độ Ẩn đã thuộc đang BẬT: bấm ✅ sẽ ẩn thẻ khỏi bộ học ngay lập tức'
+        : (isFlipped
+          ? `Nếu Đã thuộc: hẹn ôn lại sau ${SRS_LABELS[nextBox]} • Cần ôn lại: sau 10 phút`
+          : 'Tự nhẩm rồi lật thẻ trước khi chấm thuộc (tránh thuộc ảo)');
     }
 
     function renderFlashcard() {
       const masteredCount = FLASHCARDS.filter(c => appState.flashMastered[c.id]).length;
-      document.getElementById('flash-stats').textContent = `Đã thuộc: ${masteredCount} / ${FLASHCARDS.length} • Đến hạn: ${FLASHCARDS.filter(isDue).length}`;
+      const unmasteredCount = FLASHCARDS.length - masteredCount;
+      const hideMode = !!appState.hideMasteredCards;
+      const hideBtn = document.getElementById('btn-fc-hide-mastered');
+      if (hideBtn) {
+        hideBtn.className = 'btn btn-sm ' + (hideMode ? 'btn-primary' : 'btn-soft');
+        hideBtn.textContent = hideMode ? '🙈 Ẩn đã thuộc: BẬT' : '🙈 Ẩn đã thuộc: TẮT';
+        hideBtn.setAttribute('aria-pressed', hideMode ? 'true' : 'false');
+      }
+      document.getElementById('flash-stats').textContent = hideMode
+        ? `Chưa thuộc: ${unmasteredCount} / ${FLASHCARDS.length} (Đã ẩn ${masteredCount})`
+        : `Đã thuộc: ${masteredCount} / ${FLASHCARDS.length} • Đến hạn: ${FLASHCARDS.filter(isDue).length}`;
       document.querySelectorAll('.fc-filter-btn').forEach(b => {
         const c = b.dataset.fcat;
-        b.textContent = c === 'ALL' ? `Tất cả (${FLASHCARDS.length})` : c === 'FINAL5' ? `🎯 Vét 5% (${FLASHCARDS.filter(x => x.pack === 'final').length})` : c === 'TIER10' ? `🌟 Gói 10đ (${FLASHCARDS.filter(x => x.tier === '10').length})` : c === 'DUE' ? `⏰ Đến hạn (${FLASHCARDS.filter(isDue).length})` : c;
+        const cnt = getFcPool(c).length;
+        b.textContent = c === 'ALL' ? `Tất cả (${cnt})` : c === 'FINAL5' ? `🎯 Vét 5% (${cnt})` : c === 'TIER10' ? `🌟 Gói 10đ (${cnt})` : c === 'DUE' ? `⏰ Đến hạn (${cnt})` : (hideMode ? `${c} (${cnt})` : c);
         b.className = 'fc-filter-btn btn btn-sm ' + (c === flashFilter ? 'btn-primary' : 'btn-soft');
       });
       document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', isFlipped);
       if (!filteredCards.length) {
         document.getElementById('fc-tag').textContent = '🎉 Xong';
         document.getElementById('fc-counter').textContent = '0 / 0';
-        document.getElementById('fc-front').textContent = 'Hết thẻ đến hạn! Chọn "Tất cả" để ôn thêm hoặc qua Phòng thi Trắc nghiệm.';
+        document.getElementById('fc-front').textContent = hideMode
+          ? "🎉 Bạn đã thuộc hết thẻ trong mục này! Tắt công tắc 'Ẩn đã thuộc' để ôn lại hoặc chuyển chương khác."
+          : 'Hết thẻ đến hạn! Chọn "Tất cả" để ôn thêm hoặc qua Phòng thi Trắc nghiệm.';
         document.getElementById('fc-back').textContent = '';
         const vs = document.getElementById('fc-vis-slot'); if (vs) vs.innerHTML = '';
         const ds = document.getElementById('fc-deep-slot'); if (ds) ds.innerHTML = '';
@@ -5517,8 +5920,11 @@
       else { s.box = 0; s.miss++; s.due = Date.now() + SRS_STEPS[0]; appState.flashMastered[card.id] = false; }
       saveState();
       fx(status ? 'ok' : 'bad');
-      showToast(status ? `Đã thuộc ✅ — hẹn ôn lại sau ${SRS_LABELS[s.box]}` : 'Cần ôn lại 🔄 — đưa về cuối vòng');
-      if (flashFilter === 'DUE') {
+      const hideMode = !!appState.hideMasteredCards;
+      showToast(status
+        ? (hideMode ? 'Đã thuộc ✅ — đã ẩn thẻ này (tắt công tắc để xem lại)' : `Đã thuộc ✅ — hẹn ôn lại sau ${SRS_LABELS[s.box]}`)
+        : 'Cần ôn lại 🔄 — đưa về cuối vòng');
+      if (hideMode || flashFilter === 'DUE') {
         changeCard(() => {
           filteredCards.splice(flashIdx, 1);
           if (!status) filteredCards.push(card);
